@@ -139,3 +139,4 @@ Includes 21 automated tests spanning:
 - Date-effective salary structure lookups.
 - Exact boundary-date verification (Dec 31 vs Jan 1).
 - Decimal financial arithmetic (no floating point errors).
+# Ledgerforge
