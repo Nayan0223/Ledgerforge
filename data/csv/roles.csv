@@ -1,0 +1,59 @@
+role_id,role_title,job_family,level,overtime_eligible,min_annual_ctc,max_annual_ctc,description,is_billable,grade
+R01,Junior Software Engineer,Software Engineering,1,N,400000.00,700000.00,,Y,A1
+R02,Software Engineer,Software Engineering,2,N,700000.00,1100000.00,,Y,A2
+R03,Senior Software Engineer,Software Engineering,3,N,1100000.00,1800000.00,,Y,B1
+R04,Staff Engineer,Software Engineering,4,N,1800000.00,2800000.00,,Y,B2
+R05,Principal Engineer,Software Engineering,5,N,2800000.00,4200000.00,,Y,C1
+R06,Engineering Manager,Software Engineering,4,N,2000000.00,3500000.00,,N,B2
+R07,Senior Engineering Manager,Software Engineering,5,N,3000000.00,5000000.00,,N,C1
+R08,Director of Engineering,Software Engineering,6,N,4500000.00,7000000.00,,N,C2
+R09,Associate Product Manager,Product Management,2,N,600000.00,1000000.00,,N,A2
+R10,Product Manager,Product Management,3,N,1000000.00,1800000.00,,N,B1
+R11,Senior Product Manager,Product Management,4,N,1800000.00,2800000.00,,N,B2
+R12,Director of Product,Product Management,5,N,3000000.00,4500000.00,,N,C1
+R13,Data Analyst,Data & Analytics,1,N,400000.00,700000.00,,N,A1
+R14,Data Scientist,Data & Analytics,3,N,1200000.00,2000000.00,,N,B1
+R15,Senior Data Scientist,Data & Analytics,4,N,2000000.00,3200000.00,,N,B2
+R16,ML Engineer,Data & Analytics,3,N,1200000.00,2200000.00,,Y,B1
+R17,Data Engineering Lead,Data & Analytics,4,N,2000000.00,3000000.00,,Y,B2
+R18,Head of Data Science,Data & Analytics,5,N,3500000.00,5500000.00,,N,C1
+R19,QA Engineer,Quality Assurance,1,Y,350000.00,600000.00,,N,A1
+R20,Senior QA Engineer,Quality Assurance,2,Y,600000.00,1000000.00,,N,A2
+R21,QA Automation Lead,Quality Assurance,3,N,1000000.00,1600000.00,,N,B1
+R22,QA Manager,Quality Assurance,4,N,1400000.00,2200000.00,,N,B2
+R23,HR Executive,Human Resources,1,N,350000.00,600000.00,,N,A1
+R24,HR Business Partner,Human Resources,3,N,900000.00,1500000.00,,N,B1
+R25,Talent Acquisition Specialist,Human Resources,2,N,500000.00,900000.00,,N,A2
+R26,HR Manager,Human Resources,4,N,1500000.00,2500000.00,,N,B2
+R27,Head of HR,Human Resources,5,N,2500000.00,4000000.00,,N,C1
+R28,Accounts Executive,Finance & Accounting,1,N,350000.00,550000.00,,N,A1
+R29,Senior Accountant,Finance & Accounting,2,N,600000.00,1000000.00,,N,A2
+R30,Payroll Specialist,Finance & Accounting,2,N,500000.00,900000.00,,N,A2
+R31,Finance Manager,Finance & Accounting,4,N,1500000.00,2500000.00,,N,B2
+R32,Financial Analyst,Finance & Accounting,3,N,1000000.00,1800000.00,,N,B1
+R33,CFO,Finance & Accounting,6,N,5000000.00,8000000.00,,N,D1
+R34,Sales Development Rep,Sales,1,N,400000.00,700000.00,,N,A1
+R35,Account Executive,Sales,2,N,700000.00,1200000.00,,N,A2
+R36,Senior Account Executive,Sales,3,N,1200000.00,2000000.00,,N,B1
+R37,Sales Manager,Sales,4,N,2000000.00,3200000.00,,N,B2
+R38,VP Sales,Sales,5,N,3500000.00,5500000.00,,N,C1
+R39,Marketing Executive,Marketing,1,N,350000.00,600000.00,,N,A1
+R40,Content Strategist,Marketing,2,N,500000.00,900000.00,,N,A2
+R41,Digital Marketing Manager,Marketing,3,N,1000000.00,1700000.00,,N,B1
+R42,Brand Manager,Marketing,3,N,1000000.00,1800000.00,,N,B1
+R43,Marketing Director,Marketing,5,N,2800000.00,4500000.00,,N,C1
+R44,Systems Administrator,IT Operations,1,Y,400000.00,700000.00,,Y,A1
+R45,DevOps Engineer,IT Operations,2,N,700000.00,1200000.00,,Y,A2
+R46,Senior DevOps Engineer,IT Operations,3,N,1200000.00,2000000.00,,Y,B1
+R47,Cloud Architect,IT Operations,4,N,2200000.00,3500000.00,,Y,B2
+R48,IT Manager,IT Operations,4,N,1600000.00,2600000.00,,N,B2
+R49,Legal Associate,Legal,2,N,600000.00,1000000.00,,N,A2
+R50,Senior Legal Counsel,Legal,3,N,1200000.00,2000000.00,,N,B1
+R51,Compliance Officer,Legal,3,N,1000000.00,1800000.00,,N,B1
+R52,Head of Legal,Legal,5,N,3000000.00,5000000.00,,N,C1
+R53,Support Engineer,Customer Success,1,Y,350000.00,600000.00,,N,A1
+R54,Customer Success Associate,Customer Success,1,N,350000.00,600000.00,,N,A1
+R55,Customer Success Manager,Customer Success,3,N,1000000.00,1700000.00,,N,B1
+R56,Technical Account Manager,Customer Success,3,N,1200000.00,2000000.00,,N,B1
+R57,Head of Customer Success,Customer Success,5,N,2500000.00,4000000.00,,N,C1
+R58,CEO,Executive,7,N,8000000.00,15000000.00,,N,E1
