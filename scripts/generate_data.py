@@ -608,7 +608,7 @@ with open(f"{DATA_DIR}/salary_structures.csv", "w", newline="") as f:
     w.writeheader()
     w.writerows(structures)
 
-print("\n✅ All CSV files generated successfully!")
+print("\nAll CSV files generated successfully!")
 print(f"   departments.csv:          11 rows")
 print(f"   roles.csv:                58 rows")
 print(f"   employees.csv:            {len(employees)} rows")

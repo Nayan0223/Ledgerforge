@@ -24,7 +24,7 @@ from app.models import (
 
 def run_checks():
     print("=" * 70)
-    print("🛡️  LEDGERFORGE DATA INTEGRITY & VALIDATION VAULT")
+    print("LEDGERFORGE DATA INTEGRITY & VALIDATION VAULT")
     print("=" * 70)
 
     results = []
@@ -49,7 +49,7 @@ def run_checks():
             "Check 1: Row Counts",
             "Protects against incomplete imports and missing data tables",
             c1_desc,
-            "PASS ✅" if c1_pass else "FAIL ❌"
+            "PASS" if c1_pass else "FAIL"
         ])
 
         # ─────────────────────────────────────────────────────────────
@@ -70,7 +70,7 @@ def run_checks():
             "Check 2: Identity Uniqueness",
             "Protects against duplicate employee IDs and email collisions",
             c2_desc,
-            "PASS ✅" if c2_pass else "FAIL ❌"
+            "PASS" if c2_pass else "FAIL"
         ])
 
         # ─────────────────────────────────────────────────────────────
@@ -97,7 +97,7 @@ def run_checks():
             "Check 3: Reporting Hierarchy",
             "Protects against orphan manager references and circular reporting trees",
             c3_desc,
-            "PASS ✅" if c3_pass else "FAIL ❌"
+            "PASS" if c3_pass else "FAIL"
         ])
 
         # ─────────────────────────────────────────────────────────────
@@ -132,7 +132,7 @@ def run_checks():
             "Check 4: Salary Reconciliation",
             "Protects against orphaned salary records and unpaid/unconfigured staff",
             c4_desc,
-            "PASS ✅" if c4_pass else "FAIL ❌"
+            "PASS" if c4_pass else "FAIL"
         ])
 
         # ─────────────────────────────────────────────────────────────
@@ -159,7 +159,7 @@ def run_checks():
             "Check 5: Temporal Validity",
             "Protects against backwards dates and inverted chronological history",
             c5_desc,
-            "PASS ✅" if c5_pass else "FAIL ❌"
+            "PASS" if c5_pass else "FAIL"
         ])
 
     print(tabulate(
@@ -171,9 +171,9 @@ def run_checks():
     all_passed = all("PASS" in r[3] for r in results)
     print("\n" + ("=" * 70))
     if all_passed:
-        print("🎉 ALL 5 INTEGRITY CHECKS PASSED PERFECTLY!")
+        print("ALL 5 INTEGRITY CHECKS PASSED PERFECTLY!")
     else:
-        print("⚠️ SOME INTEGRITY CHECKS FAILED. Please review the table above.")
+        print("WARNING: SOME INTEGRITY CHECKS FAILED. Please review the table above.")
     print("=" * 70 + "\n")
     return all_passed
 

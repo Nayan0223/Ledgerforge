@@ -4,7 +4,7 @@
 
 ---
 
-## 🏃 Run This Project in 10 Steps
+## Run This Project in 10 Steps
 
 Anyone can replicate, build, and test this entire repository from scratch in under 5 minutes:
 
@@ -49,7 +49,7 @@ Open **[http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)** to explore and
 
 ---
 
-## 🏛️ Architecture & Database Design
+## Architecture & Database Design
 
 LedgerForge uses SQLAlchemy 2.0 declarative models and Alembic migrations.
 
@@ -66,7 +66,7 @@ Detailed ER diagram and documentation: **[`docs/ER_DIAGRAM.md`](docs/ER_DIAGRAM.
 
 ---
 
-## 🛡️ Validation Vault: What the 5 Integrity Checks Protect
+## Validation Vault: What the 5 Integrity Checks Protect
 
 Run: `python verify_ledgerforge.py`
 
@@ -80,7 +80,7 @@ Run: `python verify_ledgerforge.py`
 
 ---
 
-## 🌐 API Endpoints Reference
+## API Endpoints Reference
 
 ### 1. System
 - `GET /health` — Service health check.
@@ -104,7 +104,7 @@ Run: `python verify_ledgerforge.py`
 
 ---
 
-## 💡 Key Design Decisions & "Think For Yourself" Insights
+## Key Design Decisions & "Think For Yourself" Insights
 
 ### 1. Why `employees.manager_id` points to `employees`
 Every manager is an employee with their own contract, salary, department, and tax filing. Modeling the reporting tree as a self-referential adjacency list avoids table duplication and enables recursive query traversal.
@@ -123,7 +123,7 @@ If a raise takes effect on January 1:
 
 ---
 
-## 🧪 Test Suite
+## Test Suite
 
 Run all tests with:
 ```bash

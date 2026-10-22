@@ -216,7 +216,7 @@
 </head>
 <body>
 
-<button class="print-btn no-print" onclick="window.print()">🖨️ Save as PDF</button>
+<button class="print-btn no-print" onclick="window.print()">Save as PDF</button>
 
 <!-- HEADER -->
 <div class="header-block">
@@ -236,7 +236,7 @@
 </div>
 
 <!-- TASK COMPLETION TABLE -->
-<h2>📋 Task Completion Summary</h2>
+<h2>Task Completion Summary</h2>
 <table>
   <thead>
     <tr>
@@ -250,38 +250,38 @@
     <tr>
       <td><strong>Day 1</strong></td>
       <td><strong>Task 1: Workspace, First API &amp; Testing</strong></td>
-      <td><span class="status-done">DONE ✅</span></td>
+      <td><span class="status-done">DONE</span></td>
       <td><code>/health</code> and <code>/departments</code> endpoints live. README with 10-step setup. Tag <code>v0.0.1</code> committed and pushed.</td>
     </tr>
     <tr>
       <td><strong>Day 2</strong></td>
       <td><strong>Task 2: Company Model &amp; Alembic Migrations</strong></td>
-      <td><span class="status-done">DONE ✅</span></td>
+      <td><span class="status-done">DONE</span></td>
       <td>Models: <code>Department</code>, <code>Role</code>, <code>Employee</code>, <code>EmployeeAssignment</code>. Migration <code>dfdf63f603f6_initial_schema.py</code>. ER Diagram in <code>docs/ER_DIAGRAM.md</code>.</td>
     </tr>
     <tr>
       <td><strong>Day 3</strong></td>
       <td><strong>Task 3: Safe, Repeatable Data Loader</strong></td>
-      <td><span class="status-done">DONE ✅</span></td>
+      <td><span class="status-done">DONE</span></td>
       <td><code>scripts/load_all.py</code> loads 11 depts, 58 roles, 745 employees atomically. Idempotent — same result every run. All 5 integrity checks pass.</td>
     </tr>
     <tr>
       <td><strong>Day 4</strong></td>
       <td><strong>Task 4: Employee &amp; Team REST API</strong></td>
-      <td><span class="status-done">DONE ✅</span></td>
+      <td><span class="status-done">DONE</span></td>
       <td>GET/POST/PATCH/DELETE <code>/employees</code> with search, pagination, department filter. Soft delete via <code>exit_date</code>. <code>/employees/{id}/team</code> hierarchy. 12 automated tests.</td>
     </tr>
     <tr>
       <td><strong>Day 5</strong></td>
       <td><strong>Task 5: Salary Structures &amp; Revisions</strong></td>
-      <td><span class="status-done">DONE ✅</span></td>
+      <td><span class="status-done">DONE</span></td>
       <td>Date-effective pay history with Python <code>Decimal</code> precision. <code>revise_salary()</code> closes old records and opens new ones. Boundary-tested (Dec 31 vs Jan 1). 7 salary tests.</td>
     </tr>
   </tbody>
 </table>
 
 <!-- PROOF IT WORKS -->
-<h2>🛡️ Proof It Works: Automated Verification</h2>
+<h2>Proof It Works: Automated Verification</h2>
 
 <h3>1. Data Integrity Vault — <code>python verify_ledgerforge.py</code></h3>
 <div class="vault-table">
@@ -299,31 +299,31 @@
         <td>Row Counts</td>
         <td>Against incomplete imports and missing tables</td>
         <td>Dept=11/11, Roles=58/58, Emp=745/745, Asg=797, Rev=987, Struct=5922</td>
-        <td style="color:#3fb950;font-weight:700">PASS ✅</td>
+        <td style="color:#3fb950;font-weight:700">PASS</td>
       </tr>
       <tr>
         <td>Identity Uniqueness</td>
         <td>Against duplicate IDs and email collisions</td>
         <td>0 duplicate emails, 0 duplicate IDs</td>
-        <td style="color:#3fb950;font-weight:700">PASS ✅</td>
+        <td style="color:#3fb950;font-weight:700">PASS</td>
       </tr>
       <tr>
         <td>Reporting Hierarchy</td>
         <td>Against orphan managers and circular trees</td>
         <td>0 orphan managers, 1 root executive</td>
-        <td style="color:#3fb950;font-weight:700">PASS ✅</td>
+        <td style="color:#3fb950;font-weight:700">PASS</td>
       </tr>
       <tr>
         <td>Salary Reconciliation</td>
         <td>Against orphaned salary records</td>
         <td>0 orphan structures, 0 unassigned employees</td>
-        <td style="color:#3fb950;font-weight:700">PASS ✅</td>
+        <td style="color:#3fb950;font-weight:700">PASS</td>
       </tr>
       <tr>
         <td>Temporal Validity</td>
         <td>Against inverted / backwards dates</td>
         <td>0 invalid exits, 0 asg inversions, 0 struct inversions</td>
-        <td style="color:#3fb950;font-weight:700">PASS ✅</td>
+        <td style="color:#3fb950;font-weight:700">PASS</td>
       </tr>
     </tbody>
   </table>
@@ -362,7 +362,7 @@ tests/test_salary.py::test_revise_salary_closes_old_structures   PASSED [100%]
 </pre>
 
 <!-- WHAT I LEARNED -->
-<h2>🧠 What I Learned (In My Own Words)</h2>
+<h2>What I Learned (In My Own Words)</h2>
 
 <div class="learned-item">
   <div class="learned-num">1</div>
@@ -384,7 +384,7 @@ tests/test_salary.py::test_revise_salary_closes_old_structures   PASSED [100%]
 <div class="page-break"></div>
 
 <!-- PROBLEMS HIT -->
-<h2>🛠️ Problems Hit &amp; How They Were Solved</h2>
+<h2>Problems Hit &amp; How They Were Solved</h2>
 
 <div class="problem-block">
   <strong>1. Ambiguous Foreign Keys in SQLAlchemy</strong><br>
@@ -405,18 +405,18 @@ tests/test_salary.py::test_revise_salary_closes_old_structures   PASSED [100%]
 </div>
 
 <!-- PHASE 2 PLAN -->
-<h2>🚀 Plan for Phase 2</h2>
+<h2>Plan for Phase 2</h2>
 
 <div class="phase2-item">
-  <div class="phase2-icon">📅</div>
+  <div class="phase2-icon">*</div>
   <div><strong>Attendance, Leave &amp; Time Tracking:</strong> Model daily attendance logs, shift records, and leave balances (Sick Leave, Casual Leave, Earned Leave) using date-effective intervals consistent with the salary model.</div>
 </div>
 <div class="phase2-item">
-  <div class="phase2-icon">⚙️</div>
+  <div class="phase2-icon">*</div>
   <div><strong>Time-Weighted Payroll Engine:</strong> Calculate monthly payable days (<em>Days in Month − Unpaid Leave − Loss of Pay</em>) and prorate gross salary against actual worked hours.</div>
 </div>
 <div class="phase2-item">
-  <div class="phase2-icon">📒</div>
+  <div class="phase2-icon">*</div>
   <div><strong>Statutory Deductions &amp; Double-Entry Ledger:</strong> Implement Indian TDS tax slabs (New vs Old Regime), EPF 12%, ESI 0.75%, and Professional Tax. Generate balanced debit/credit journal entries per payroll run.</div>
 </div>
 

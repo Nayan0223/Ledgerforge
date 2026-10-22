@@ -214,7 +214,7 @@ def load_all_data():
     ]
 
     print("=" * 60)
-    print("🚀 LEDGERFORGE SAFE COMPANY DATA LOADER")
+    print("LEDGERFORGE SAFE COMPANY DATA LOADER")
     print(f"Data source directory: {data_dir.resolve()}")
     print("=" * 60)
 
@@ -245,7 +245,7 @@ def load_all_data():
 
                 # Verify count in database
                 actual_count = db.query(model_cls).count()
-                status = "MATCH ✅" if actual_count == expected_count else "MISMATCH ❌"
+                status = "MATCH" if actual_count == expected_count else "MISMATCH"
 
                 report.append([
                     table_name,
@@ -256,10 +256,10 @@ def load_all_data():
                 ])
 
             db.commit()
-            print("\n✅ Transaction committed successfully!\n")
+            print("\nTransaction committed successfully!\n")
         except Exception as e:
             db.rollback()
-            print(f"\n❌ ERROR during loading! Transaction rolled back completely: {e}")
+            print(f"\nERROR during loading! Transaction rolled back completely: {e}")
             raise
 
     # Print summary table
