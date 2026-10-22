@@ -1,9 +1,3 @@
-"""Seed script for LedgerForge.
-Calls the safe transactional data loader.
-Usage:
-    python -m scripts.seed_example
-"""
-
 from scripts.load_all import load_all_data
 
 

@@ -1,10 +1,3 @@
-"""LedgerForge Data & Model Verification Vault.
-Runs 5 critical business & data integrity checks against the database.
-
-Usage:
-    python verify_ledgerforge.py
-"""
-
 import sys
 from decimal import Decimal
 from tabulate import tabulate
@@ -30,11 +23,6 @@ def run_checks():
     results = []
 
     with SessionLocal() as db:
-        # ─────────────────────────────────────────────────────────────
-        # Check 1: Table Row Counts & Presence
-        # What it protects: Guarantees complete data loading and prevents
-        # running payroll or org queries on partial/truncated datasets.
-        # ─────────────────────────────────────────────────────────────
         dept_cnt = db.query(Department).count()
         role_cnt = db.query(Role).count()
         emp_cnt = db.query(Employee).count()
@@ -52,11 +40,6 @@ def run_checks():
             "PASS" if c1_pass else "FAIL"
         ])
 
-        # ─────────────────────────────────────────────────────────────
-        # Check 2: Primary Key & Email Uniqueness
-        # What it protects: Prevents identity collisions, duplicate payroll
-        # processing, and duplicate user logins.
-        # ─────────────────────────────────────────────────────────────
         dup_emails = db.execute(
             text("SELECT work_email, COUNT(*) FROM employees GROUP BY work_email HAVING COUNT(*) > 1")
         ).fetchall()
@@ -73,11 +56,6 @@ def run_checks():
             "PASS" if c2_pass else "FAIL"
         ])
 
-        # ─────────────────────────────────────────────────────────────
-        # Check 3: Manager Hierarchy & Orphan Foreign Keys
-        # What it protects: Ensures all managers exist in employees, no orphan
-        # reporting lines, exactly one root (CEO), and no circular hierarchy.
-        # ─────────────────────────────────────────────────────────────
         orphan_managers = db.execute(
             text("""
                 SELECT e.employee_id, e.manager_id
@@ -100,12 +78,6 @@ def run_checks():
             "PASS" if c3_pass else "FAIL"
         ])
 
-        # ─────────────────────────────────────────────────────────────
-        # Check 4: Salary Revision & Structure Reconciliation
-        # What it protects: Ensures salary component sums match revised gross,
-        # no unlinked structure components, and Decimal precision.
-        # ─────────────────────────────────────────────────────────────
-        # Find any structures with invalid revision or component foreign keys
         orphan_structs = db.execute(
             text("""
                 SELECT s.structure_id
@@ -116,7 +88,6 @@ def run_checks():
             """)
         ).fetchall()
 
-        # Check that active employees have at least one revision
         emp_without_rev = db.execute(
             text("""
                 SELECT e.employee_id
@@ -135,11 +106,6 @@ def run_checks():
             "PASS" if c4_pass else "FAIL"
         ])
 
-        # ─────────────────────────────────────────────────────────────
-        # Check 5: Temporal Validity & Non-Inverted Date Ranges
-        # What it protects: Guarantees chronological consistency:
-        # hire_date <= exit_date, effective_from <= effective_to.
-        # ─────────────────────────────────────────────────────────────
         bad_emp_dates = db.execute(
             text("SELECT employee_id FROM employees WHERE exit_date IS NOT NULL AND exit_date < hire_date")
         ).fetchall()

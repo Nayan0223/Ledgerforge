@@ -1,5 +1,3 @@
-"""SQLAlchemy models for the Zenith Nova organisation and salary history."""
-
 from datetime import date, datetime
 from decimal import Decimal
 

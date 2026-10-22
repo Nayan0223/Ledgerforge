@@ -1,8 +1,3 @@
-"""One safe, repeatable command to load all company data into the database.
-Usage:
-    python -m scripts.load_all
-"""
-
 import sys
 from datetime import date
 from decimal import Decimal
@@ -199,7 +194,6 @@ def load_salary_structures(csv_path: Path, db) -> int:
 
 
 def load_all_data():
-    """Loads all tables in dependency order within a single atomic transaction."""
     Base.metadata.create_all(engine)
     data_dir = Path(settings.data_dir)
 
@@ -222,7 +216,6 @@ def load_all_data():
 
     with SessionLocal() as db:
         try:
-            # Clear each table in reverse foreign key order (Day 3 requirement: clear it, then load it)
             db.query(SalaryStructure).delete()
             db.query(SalaryRevision).delete()
             db.query(EmployeeAssignment).delete()
@@ -243,7 +236,6 @@ def load_all_data():
                 loaded_count = loader_func(filepath, db)
                 db.flush()
 
-                # Verify count in database
                 actual_count = db.query(model_cls).count()
                 status = "MATCH" if actual_count == expected_count else "MISMATCH"
 
@@ -262,7 +254,6 @@ def load_all_data():
             print(f"\nERROR during loading! Transaction rolled back completely: {e}")
             raise
 
-    # Print summary table
     headers = ["Table Name", "CSV Rows", "Processed", "DB Count", "Status"]
     print(tabulate(report, headers=headers, tablefmt="github"))
     print("\nAll data loaded and validated safely.")

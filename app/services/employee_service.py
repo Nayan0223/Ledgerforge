@@ -1,5 +1,3 @@
-"""Service layer for employee business logic."""
-
 from datetime import date
 from math import ceil
 from sqlalchemy import or_, select
@@ -18,7 +16,6 @@ def list_employees(
     page: int = 1,
     size: int = 20,
 ) -> EmployeeListOut:
-    """Lists employees with optional search, department filter, active status, and pagination."""
     query = db.query(Employee)
 
     if search:
@@ -53,7 +50,6 @@ def list_employees(
 
 
 def get_employee(db: Session, employee_id: str) -> Employee:
-    """Fetches an employee by ID or raises 404."""
     emp = db.get(Employee, employee_id.strip())
     if not emp:
         raise HTTPException(status_code=404, detail=f"Employee '{employee_id}' not found")
@@ -61,29 +57,23 @@ def get_employee(db: Session, employee_id: str) -> Employee:
 
 
 def create_employee(db: Session, data: EmployeeCreate) -> Employee:
-    """Creates a new employee record after validating departments and roles."""
-    # Check department exists
     dept = db.get(Department, data.department_id)
     if not dept:
         raise HTTPException(status_code=422, detail=f"Department '{data.department_id}' does not exist")
 
-    # Check role exists
     role = db.get(Role, data.role_id)
     if not role:
         raise HTTPException(status_code=422, detail=f"Role '{data.role_id}' does not exist")
 
-    # Check manager if provided
     if data.manager_id:
         mgr = db.get(Employee, data.manager_id)
         if not mgr:
             raise HTTPException(status_code=422, detail=f"Manager '{data.manager_id}' does not exist")
 
-    # Check email uniqueness
     existing_email = db.query(Employee).filter(Employee.work_email == data.work_email).first()
     if existing_email:
         raise HTTPException(status_code=400, detail=f"Work email '{data.work_email}' is already in use")
 
-    # Generate employee_id if not supplied
     employee_id = data.employee_id
     if not employee_id:
         max_emp = db.query(Employee.employee_id).order_by(Employee.employee_id.desc()).first()
@@ -96,7 +86,6 @@ def create_employee(db: Session, data: EmployeeCreate) -> Employee:
         else:
             employee_id = f"EMP{db.query(Employee).count() + 1:04d}"
 
-    # Split full name into first and last
     parts = data.full_name.strip().split(maxsplit=1)
     first_name = parts[0]
     last_name = parts[1] if len(parts) > 1 else ""
@@ -129,7 +118,6 @@ def create_employee(db: Session, data: EmployeeCreate) -> Employee:
 
 
 def update_employee(db: Session, employee_id: str, data: EmployeeUpdate) -> Employee:
-    """Updates selected fields of an existing employee."""
     emp = get_employee(db, employee_id)
 
     update_dict = data.model_dump(exclude_unset=True)
@@ -170,7 +158,6 @@ def update_employee(db: Session, employee_id: str, data: EmployeeUpdate) -> Empl
 
 
 def soft_delete_employee(db: Session, employee_id: str, exit_date: date | None = None) -> Employee:
-    """Safely removes an employee via soft delete, preserving all payroll and assignment history."""
     emp = get_employee(db, employee_id)
 
     effective_exit = exit_date or date.today()
@@ -184,11 +171,6 @@ def soft_delete_employee(db: Session, employee_id: str, exit_date: date | None =
 
 
 def get_employee_team(db: Session, employee_id: str, include_inactive: bool = False) -> list[Employee]:
-    """Returns direct reports for a manager.
-    By default returns active employees only to reflect the current operating team,
-    while permitting auditors to include former team members via include_inactive=True.
-    """
-    # Verify manager exists
     get_employee(db, employee_id)
 
     query = db.query(Employee).filter(Employee.manager_id == employee_id)

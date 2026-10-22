@@ -1,5 +1,3 @@
-"""Router for salary structure lookups, revision histories, and salary changes."""
-
 from datetime import date
 from fastapi import APIRouter, Depends, Query, status
 from sqlalchemy.orm import Session
@@ -18,9 +16,6 @@ def get_salary_structure(
     as_of: date | None = Query(None, description="Target date (defaults to demo today)"),
     db: Session = Depends(get_db),
 ):
-    """Answers: 'What was this person's pay on any date?'
-    Returns all active salary components and the exact monthly fixed gross on that calendar date.
-    """
     target_date = as_of or settings.demo_today
     return salary_service.get_structure(employee_id=employee_id, as_of=target_date, db=db)
 
@@ -30,7 +25,6 @@ def list_salary_revisions(
     employee_id: str,
     db: Session = Depends(get_db),
 ):
-    """Returns chronological audit trail of all pay changes, raises, and effective dates."""
     return salary_service.get_revisions(employee_id=employee_id, db=db)
 
 
@@ -40,5 +34,4 @@ def create_salary_revision(
     data: SalaryRevisionCreate,
     db: Session = Depends(get_db),
 ):
-    """Closes previous salary structure records and opens new component amounts effective on the specified date."""
     return salary_service.revise_salary(employee_id=employee_id, data=data, db=db)

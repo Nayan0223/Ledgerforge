@@ -66,8 +66,6 @@ class EmployeeUpdate(BaseModel):
 
 
 class EmployeeOut(BaseModel):
-    """Public employee payload. Date of birth is never included."""
-
     model_config = ConfigDict(from_attributes=True)
 
     employee_id: str

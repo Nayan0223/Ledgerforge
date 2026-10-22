@@ -1,18 +1,14 @@
-"""Generate all CSV data for Zenith Nova Technologies.
-Run: python -m scripts.generate_data
-"""
 import csv
 import os
 import random
 from datetime import date, timedelta
 from decimal import Decimal
 
-random.seed(42)  # Reproducible data
+random.seed(42)
 
 DATA_DIR = "data/csv"
 os.makedirs(DATA_DIR, exist_ok=True)
 
-# ── Helper data ──
 FIRST_NAMES_M = [
     "Aarav", "Vivaan", "Aditya", "Vihaan", "Arjun", "Sai", "Reyansh", "Ayaan",
     "Krishna", "Ishaan", "Shaurya", "Atharva", "Advik", "Pranav", "Advaith",
@@ -64,7 +60,6 @@ LOCATIONS = [
     ("Chennai", "Tamil Nadu", "HYBRID"),
 ]
 
-# Department -> role mapping
 DEPT_ROLES = {
     "D01": ["R01", "R02", "R03", "R04", "R05", "R06", "R07", "R08"],
     "D02": ["R09", "R10", "R11", "R12"],
@@ -79,9 +74,8 @@ DEPT_ROLES = {
     "D11": ["R53", "R54", "R55", "R56", "R57"],
 }
 
-# Target sizes per department to reach 745 total
 DEPT_SIZES = {
-    "D01": 210,  # Engineering - biggest
+    "D01": 210,
     "D02": 45,
     "D03": 85,
     "D04": 60,
@@ -94,7 +88,6 @@ DEPT_SIZES = {
     "D11": 75,
 }
 
-# Role salary ranges (from roles.csv)
 ROLE_SALARY = {}
 with open(f"{DATA_DIR}/roles.csv") as f:
     reader = csv.DictReader(f)
@@ -123,12 +116,10 @@ def generate_email(first: str, last: str, used_emails: set) -> str:
     return base
 
 
-# ── Generate employees ──
 employees = []
 used_emails: set[str] = set()
 emp_counter = 0
 
-# CEO first
 emp_counter += 1
 eid = f"EMP{emp_counter:04d}"
 ceo = {
@@ -142,7 +133,7 @@ ceo = {
     "date_of_birth": "1975-03-15",
     "gender": "M",
     "department_id": "D01",
-    "role_id": "R58",  # CEO
+    "role_id": "R58",
     "manager_id": "",
     "hire_date": "2018-01-15",
     "exit_date": "",
@@ -160,19 +151,17 @@ ceo = {
 employees.append(ceo)
 used_emails.add(ceo["work_email"])
 
-# Department heads (managers)
 dept_heads = {}
 for dept_id in sorted(DEPT_ROLES.keys()):
     roles = DEPT_ROLES[dept_id]
-    # Pick a senior role for the head
-    head_role = roles[-1]  # last = most senior
+    head_role = roles[-1]
     emp_counter += 1
     eid = f"EMP{emp_counter:04d}"
     gender = random.choice(["M", "F"])
     first = random.choice(FIRST_NAMES_M if gender == "M" else FIRST_NAMES_F)
     last = random.choice(LAST_NAMES)
     email = generate_email(first, last, used_emails)
-    loc = random.choice(LOCATIONS[:3])  # HQ in Bengaluru
+    loc = random.choice(LOCATIONS[:3])
     hire = random_date(date(2018, 2, 1), date(2020, 12, 31))
     dob = random_date(date(1970, 1, 1), date(1985, 12, 31))
 
@@ -188,7 +177,7 @@ for dept_id in sorted(DEPT_ROLES.keys()):
         "gender": gender,
         "department_id": dept_id,
         "role_id": head_role,
-        "manager_id": "EMP0001",  # CEO
+        "manager_id": "EMP0001",
         "hire_date": hire.isoformat(),
         "exit_date": "",
         "employment_status": "ACTIVE",
@@ -205,17 +194,14 @@ for dept_id in sorted(DEPT_ROLES.keys()):
     employees.append(emp)
     dept_heads[dept_id] = eid
 
-# Sub-managers per department
 dept_sub_managers = {}
 for dept_id in sorted(DEPT_ROLES.keys()):
     roles = DEPT_ROLES[dept_id]
     target = DEPT_SIZES[dept_id]
-    # 1 sub-manager per 15 employees
     n_sub = max(1, target // 15)
     sub_roles = [r for r in roles if r not in [roles[-1]]]
     if not sub_roles:
         sub_roles = roles
-    # Pick mid-senior roles
     mid_senior = sub_roles[len(sub_roles) // 2 :]
     if not mid_senior:
         mid_senior = sub_roles
@@ -262,7 +248,6 @@ for dept_id in sorted(DEPT_ROLES.keys()):
         employees.append(emp)
         dept_sub_managers[dept_id].append(eid)
 
-# Regular employees
 for dept_id in sorted(DEPT_ROLES.keys()):
     roles = DEPT_ROLES[dept_id]
     target = DEPT_SIZES[dept_id]
@@ -270,7 +255,6 @@ for dept_id in sorted(DEPT_ROLES.keys()):
     remaining = target - current_in_dept
 
     managers_pool = [dept_heads[dept_id]] + dept_sub_managers[dept_id]
-    # Weight toward junior/mid roles
     junior_roles = roles[: max(len(roles) // 2, 2)]
 
     for _ in range(remaining):
@@ -286,8 +270,7 @@ for dept_id in sorted(DEPT_ROLES.keys()):
         role = random.choice(junior_roles) if random.random() < 0.7 else random.choice(roles[:-1] if len(roles) > 1 else roles)
         manager = random.choice(managers_pool)
 
-        # Some employees have left
-        is_exited = random.random() < 0.05  # 5% attrition
+        is_exited = random.random() < 0.05
         exit_dt = ""
         status = "ACTIVE"
         is_active = "TRUE"
@@ -298,20 +281,17 @@ for dept_id in sorted(DEPT_ROLES.keys()):
             status = "RESIGNED"
             is_active = "FALSE"
 
-        # Some contractors
         emp_type = "PERMANENT"
         if random.random() < 0.08:
             emp_type = "CONTRACT"
 
         ot = "N"
-        # Check role OT eligibility
         for rd in ROLE_SALARY:
             if rd == role:
                 break
 
         pf = "Y"
         esi = "N"
-        # ESI applicable for lower salaries
         min_sal, _ = ROLE_SALARY.get(role, (500000, 1000000))
         if min_sal < 500000:
             esi = random.choice(["Y", "N"])
@@ -350,13 +330,11 @@ for dept_id in sorted(DEPT_ROLES.keys()):
 
 print(f"employees.csv: {len(employees)} rows")
 
-# Write employees
 with open(f"{DATA_DIR}/employees.csv", "w", newline="") as f:
     w = csv.DictWriter(f, fieldnames=list(employees[0].keys()))
     w.writeheader()
     w.writerows(employees)
 
-# ── Employee assignments ──
 assignments = []
 assign_counter = 0
 for emp in employees:
@@ -375,15 +353,13 @@ for emp in employees:
             "notes": "",
         }
     )
-    # Some employees transferred departments
     if random.random() < 0.06 and emp["employment_status"] == "ACTIVE":
         new_dept = random.choice([d for d in DEPT_ROLES if d != emp["department_id"]])
-        new_role = random.choice(DEPT_ROLES[new_dept][:3])  # junior roles
+        new_role = random.choice(DEPT_ROLES[new_dept][:3])
         transfer_date = random_date(
             date.fromisoformat(emp["hire_date"]) + timedelta(days=365),
             date(2026, 6, 30),
         )
-        # Close old assignment
         assignments[-1]["effective_to"] = (
             transfer_date - timedelta(days=1)
         ).isoformat()
@@ -410,7 +386,6 @@ with open(f"{DATA_DIR}/employee_assignments.csv", "w", newline="") as f:
     w.writeheader()
     w.writerows(assignments)
 
-# ── Salary components ──
 components = [
     ("SC01", "BASIC", "Basic Salary", "EARNING", "Y", 1),
     ("SC02", "HRA", "House Rent Allowance", "EARNING", "Y", 2),
@@ -440,7 +415,6 @@ with open(f"{DATA_DIR}/salary_components.csv", "w", newline="") as f:
         w.writerow(c)
 print(f"salary_components.csv: {len(components)} rows")
 
-# ── Salary structures and revisions ──
 structures = []
 revisions = []
 struct_counter = 0
@@ -452,11 +426,9 @@ for emp in employees:
     hire = date.fromisoformat(emp["hire_date"])
 
     min_ctc, max_ctc = ROLE_SALARY.get(role, (500000, 1000000))
-    # Pick a salary within range (monthly)
     annual = round(random.uniform(min_ctc, max_ctc), 2)
     monthly_gross = round(Decimal(str(annual)) / 12, 2)
 
-    # Initial revision
     rev_counter += 1
     rid = f"REV{rev_counter:05d}"
     revisions.append(
@@ -473,7 +445,6 @@ for emp in employees:
         }
     )
 
-    # Break into components
     basic = round(monthly_gross * Decimal("0.40"), 2)
     hra = round(monthly_gross * Decimal("0.20"), 2)
     conv = Decimal("1600.00")
@@ -482,7 +453,6 @@ for emp in employees:
     special = monthly_gross - basic - hra - conv - medical - lta
     if special < 0:
         special = Decimal("0")
-        # Adjust basic to balance
         basic = monthly_gross - hra - conv - medical - lta
         if basic < 0:
             basic = monthly_gross * Decimal("0.50")
@@ -501,8 +471,6 @@ for emp in employees:
         "SC06": lta,
     }
 
-    # Determine effective_to for initial structure (might be replaced by raise)
-    # Check if employee gets a raise
     has_raise = (
         emp["employment_status"] == "ACTIVE"
         and hire < date(2026, 1, 1)
@@ -510,7 +478,6 @@ for emp in employees:
     )
     raise_date = None
     if has_raise:
-        # Annual raise in January or April
         raise_month = random.choice([1, 4])
         raise_year = random.choice([2025, 2026])
         raise_date = date(raise_year, raise_month, 1)
@@ -538,7 +505,6 @@ for emp in employees:
             }
         )
 
-    # Raise revision
     if has_raise and raise_date:
         pct_increase = round(Decimal(str(random.uniform(5, 25))), 4)
         new_monthly = round(monthly_gross * (1 + pct_increase / 100), 2)
@@ -559,7 +525,6 @@ for emp in employees:
             }
         )
 
-        # New component breakdown
         basic2 = round(new_monthly * Decimal("0.40"), 2)
         hra2 = round(new_monthly * Decimal("0.20"), 2)
         conv2 = Decimal("1600.00")

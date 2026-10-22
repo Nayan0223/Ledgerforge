@@ -1,5 +1,3 @@
-"""Service layer for salary structures, date-effective lookups, and revision management."""
-
 from datetime import date, timedelta
 from decimal import Decimal
 from sqlalchemy.orm import Session
@@ -10,14 +8,10 @@ from app.schemas import SalaryComponentAmount, SalaryStructureOut, SalaryRevisio
 
 
 def get_structure(employee_id: str, as_of: date, db: Session) -> SalaryStructureOut:
-    """Answers: 'What was this person's pay on any date?'
-    Filters active components effective on the requested date using Decimal precision.
-    """
     emp = db.get(Employee, employee_id)
     if not emp:
         raise HTTPException(status_code=404, detail=f"Employee '{employee_id}' not found")
 
-    # Find structures active on date `as_of`
     structures = (
         db.query(SalaryStructure)
         .join(SalaryComponent, SalaryStructure.component_id == SalaryComponent.component_id)
@@ -63,7 +57,6 @@ def get_structure(employee_id: str, as_of: date, db: Session) -> SalaryStructure
 
 
 def get_revisions(employee_id: str, db: Session) -> list[SalaryRevision]:
-    """Retrieves full salary revision history for an employee in reverse chronological order."""
     emp = db.get(Employee, employee_id)
     if not emp:
         raise HTTPException(status_code=404, detail=f"Employee '{employee_id}' not found")
@@ -81,14 +74,10 @@ def revise_salary(
     data: SalaryRevisionCreate,
     db: Session,
 ) -> SalaryRevision:
-    """Closes old salary structure rows and opens new ones on effective date.
-    Performs boundary checks, calculates percentage changes, and preserves audit trail.
-    """
     emp = db.get(Employee, employee_id)
     if not emp:
         raise HTTPException(status_code=404, detail=f"Employee '{employee_id}' not found")
 
-    # Fetch latest revision to determine previous gross
     latest_rev = (
         db.query(SalaryRevision)
         .filter(SalaryRevision.employee_id == employee_id)
@@ -110,7 +99,6 @@ def revise_salary(
             diff = data.monthly_fixed_gross - previous_gross
             percent_change = round((diff / previous_gross) * Decimal("100"), 4)
 
-    # Close old open structures: set effective_to = effective_date - 1 day
     closing_date = data.effective_date - timedelta(days=1)
     open_structures = (
         db.query(SalaryStructure)
@@ -124,7 +112,6 @@ def revise_salary(
     for st in open_structures:
         st.effective_to = closing_date
 
-    # Generate revision ID
     rev_count = db.query(SalaryRevision).count() + 1
     revision_id = f"REV{rev_count:05d}"
 
@@ -142,8 +129,6 @@ def revise_salary(
     db.add(new_rev)
     db.flush()
 
-    # Calculate standard Indian salary component breakdown
-    # Basic = 40%, HRA = 20%, Conv = 1600, Medical = 1250, LTA = 5%, Special = remainder
     gross = data.monthly_fixed_gross
     basic = round(gross * Decimal("0.40"), 2)
     hra = round(gross * Decimal("0.20"), 2)
