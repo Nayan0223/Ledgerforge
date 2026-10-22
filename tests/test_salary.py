@@ -13,7 +13,9 @@ client = TestClient(app)
 
 @pytest.fixture(scope="module", autouse=True)
 def setup_database():
-    """Ensure database is seeded before running salary tests."""
+    """Ensure database is seeded before running salary tests and restored after."""
+    load_all_data()
+    yield
     load_all_data()
 
 

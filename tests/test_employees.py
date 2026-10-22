@@ -11,7 +11,9 @@ client = TestClient(app)
 
 @pytest.fixture(scope="module", autouse=True)
 def setup_database():
-    """Ensure database is loaded before running employee tests."""
+    """Ensure database is loaded before running employee tests and restored after."""
+    load_all_data()
+    yield
     load_all_data()
 
 
