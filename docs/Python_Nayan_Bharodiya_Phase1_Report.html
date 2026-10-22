@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phase 1: Foundation Report — LedgerForge</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', Arial, sans-serif;
+    font-size: 11pt;
+    line-height: 1.6;
+    color: #1a1a2e;
+    background: white;
+    padding: 40px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  @page {
+    size: A4;
+    margin: 12mm 14mm;
+  }
+
+  /* Print styles */
+  @media print {
+    body { padding: 0 !important; max-width: 100% !important; font-size: 9.5pt; line-height: 1.45; }
+    .no-print { display: none !important; }
+    pre { white-space: pre-wrap; word-break: break-all; font-size: 7.5pt !important; padding: 10px 12px !important; margin: 6px 0 10px !important; }
+    .header-block { padding: 18px 22px !important; margin-bottom: 16px !important; }
+    .header-block h1 { font-size: 17pt !important; margin-bottom: 8px !important; }
+    h2 { font-size: 12pt !important; margin: 16px 0 8px !important; padding-bottom: 3px !important; }
+    h3 { font-size: 10pt !important; margin: 10px 0 6px !important; }
+    table { font-size: 8.5pt !important; margin: 6px 0 12px !important; }
+    th { padding: 6px 8px !important; }
+    td { padding: 5px 8px !important; }
+    .vault-table { padding: 10px 12px !important; margin: 6px 0 10px !important; }
+    .problem-block { padding: 8px 12px !important; margin: 6px 0 !important; font-size: 9pt; }
+    .learned-item { margin: 6px 0 !important; font-size: 9pt; }
+    .phase2-item { margin: 6px 0 !important; font-size: 9pt; }
+    .page-break { page-break-before: always; }
+    .avoid-break { page-break-inside: avoid; }
+  }
+
+  /* Header block */
+  .header-block {
+    background: linear-gradient(135deg, #0f3460 0%, #16213e 100%);
+    color: white;
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin-bottom: 22px;
+  }
+  .header-block h1 {
+    font-size: 19pt;
+    font-weight: 700;
+    margin-bottom: 10px;
+    letter-spacing: -0.3px;
+  }
+  .header-block .meta { font-size: 9.5pt; opacity: 0.95; line-height: 1.8; }
+  .header-block a { color: #7ec8e3; text-decoration: none; }
+  .tag-pill {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 4px;
+    padding: 1px 7px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8.5pt;
+    margin: 0 2px;
+  }
+
+  h2 {
+    font-size: 14pt;
+    font-weight: 700;
+    color: #0f3460;
+    margin: 26px 0 12px;
+    padding-bottom: 5px;
+    border-bottom: 2.5px solid #e8eef6;
+  }
+  h3 {
+    font-size: 11pt;
+    font-weight: 600;
+    color: #16213e;
+    margin: 16px 0 8px;
+  }
+
+  /* Task completion table */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 9.5pt;
+    margin: 10px 0 18px;
+  }
+  th {
+    background: #0f3460;
+    color: white;
+    padding: 8px 10px;
+    text-align: left;
+    font-weight: 600;
+  }
+  td { padding: 7px 10px; border-bottom: 1px solid #e8eef6; vertical-align: top; }
+  tr:nth-child(even) td { background: #f8fafd; }
+  tr:last-child td { border-bottom: none; }
+  .status-done {
+    background: #d4edda;
+    color: #155724;
+    border-radius: 4px;
+    padding: 2px 8px;
+    font-weight: 600;
+    font-size: 9pt;
+    white-space: nowrap;
+  }
+
+  /* Code blocks */
+  pre {
+    background: #0d1117;
+    color: #e6edf3;
+    border-radius: 8px;
+    padding: 14px 16px;
+    font-family: 'JetBrains Mono', 'Courier New', monospace;
+    font-size: 8pt;
+    line-height: 1.5;
+    margin: 10px 0 16px;
+    overflow-x: auto;
+    border-left: 3px solid #0f3460;
+  }
+  .pass { color: #3fb950; font-weight: 600; }
+  .check-label { color: #79c0ff; }
+
+  /* Vault summary table */
+  .vault-table { background: #0d1117; border-radius: 8px; padding: 16px; margin: 10px 0 16px; border-left: 3px solid #3fb950; }
+  .vault-table table { color: #e6edf3; }
+  .vault-table th { background: #161b22; color: #79c0ff; }
+  .vault-table td { border-bottom: 1px solid #21262d; }
+  .vault-table tr:nth-child(even) td { background: #161b22; }
+
+  /* Numbered sections */
+  .problem-block {
+    background: #f8fafd;
+    border-left: 4px solid #0f3460;
+    border-radius: 0 6px 6px 0;
+    padding: 12px 16px;
+    margin: 10px 0;
+  }
+  .problem-block strong { color: #0f3460; }
+  .problem-label { font-size: 9pt; font-style: italic; color: #555; }
+
+  .learned-item {
+    display: flex;
+    gap: 12px;
+    margin: 8px 0;
+    align-items: flex-start;
+  }
+  .learned-num {
+    background: #0f3460;
+    color: white;
+    border-radius: 50%;
+    width: 22px;
+    height: 22px;
+    min-width: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9pt;
+    font-weight: 700;
+    margin-top: 2px;
+  }
+
+  .phase2-item {
+    display: flex;
+    gap: 10px;
+    margin: 8px 0;
+    align-items: flex-start;
+  }
+  .phase2-icon { font-size: 14pt; min-width: 24px; }
+
+  code {
+    font-family: 'JetBrains Mono', monospace;
+    background: #eef2f8;
+    border-radius: 3px;
+    padding: 1px 5px;
+    font-size: 9pt;
+    color: #0f3460;
+  }
+  a { color: #0f3460; }
+
+  .footer {
+    margin-top: 32px;
+    padding-top: 14px;
+    border-top: 2px solid #e8eef6;
+    font-size: 9pt;
+    color: #888;
+    text-align: center;
+  }
+
+  /* Print button */
+  .print-btn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: #0f3460;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-size: 11pt;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(15,52,96,0.3);
+    z-index: 999;
+  }
+  .print-btn:hover { background: #16213e; }
+</style>
+</head>
+<body>
+
+<button class="print-btn no-print" onclick="window.print()">🖨️ Save as PDF</button>
+
+<!-- HEADER -->
+<div class="header-block">
+  <h1>Phase 1: Foundation Report — LedgerForge</h1>
+  <div class="meta">
+    <strong>Author:</strong> Nayan Bharodiya &nbsp;|&nbsp;
+    <strong>Track:</strong> Python &amp; Backend Engineering &nbsp;|&nbsp;
+    <strong>Phase:</strong> 1 (Days 1 – 5: Foundation)<br>
+    <strong>Repository:</strong>
+    <a href="https://github.com/Nayan0223/Ledgerforge" target="_blank">
+      https://github.com/Nayan0223/Ledgerforge
+    </a><br>
+    <strong>Git Tags:</strong>
+    <span class="tag-pill">v0.0.1</span> (Day 1 Starter) &nbsp;
+    <span class="tag-pill">phase-1</span> (Phase 1 Complete)
+  </div>
+</div>
+
+<!-- TASK COMPLETION TABLE -->
+<h2>📋 Task Completion Summary</h2>
+<table>
+  <thead>
+    <tr>
+      <th style="width:6%">Day</th>
+      <th style="width:30%">Task</th>
+      <th style="width:10%">Status</th>
+      <th>Evidence / Artifact</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Day 1</strong></td>
+      <td><strong>Task 1: Workspace, First API &amp; Testing</strong></td>
+      <td><span class="status-done">DONE ✅</span></td>
+      <td><code>/health</code> and <code>/departments</code> endpoints live. README with 10-step setup. Tag <code>v0.0.1</code> committed and pushed.</td>
+    </tr>
+    <tr>
+      <td><strong>Day 2</strong></td>
+      <td><strong>Task 2: Company Model &amp; Alembic Migrations</strong></td>
+      <td><span class="status-done">DONE ✅</span></td>
+      <td>Models: <code>Department</code>, <code>Role</code>, <code>Employee</code>, <code>EmployeeAssignment</code>. Migration <code>dfdf63f603f6_initial_schema.py</code>. ER Diagram in <code>docs/ER_DIAGRAM.md</code>.</td>
+    </tr>
+    <tr>
+      <td><strong>Day 3</strong></td>
+      <td><strong>Task 3: Safe, Repeatable Data Loader</strong></td>
+      <td><span class="status-done">DONE ✅</span></td>
+      <td><code>scripts/load_all.py</code> loads 11 depts, 58 roles, 745 employees atomically. Idempotent — same result every run. All 5 integrity checks pass.</td>
+    </tr>
+    <tr>
+      <td><strong>Day 4</strong></td>
+      <td><strong>Task 4: Employee &amp; Team REST API</strong></td>
+      <td><span class="status-done">DONE ✅</span></td>
+      <td>GET/POST/PATCH/DELETE <code>/employees</code> with search, pagination, department filter. Soft delete via <code>exit_date</code>. <code>/employees/{id}/team</code> hierarchy. 12 automated tests.</td>
+    </tr>
+    <tr>
+      <td><strong>Day 5</strong></td>
+      <td><strong>Task 5: Salary Structures &amp; Revisions</strong></td>
+      <td><span class="status-done">DONE ✅</span></td>
+      <td>Date-effective pay history with Python <code>Decimal</code> precision. <code>revise_salary()</code> closes old records and opens new ones. Boundary-tested (Dec 31 vs Jan 1). 7 salary tests.</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- PROOF IT WORKS -->
+<h2>🛡️ Proof It Works: Automated Verification</h2>
+
+<h3>1. Data Integrity Vault — <code>python verify_ledgerforge.py</code></h3>
+<div class="vault-table">
+  <table>
+    <thead>
+      <tr>
+        <th>Check</th>
+        <th>What It Protects</th>
+        <th>Details</th>
+        <th>Result</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Row Counts</td>
+        <td>Against incomplete imports and missing tables</td>
+        <td>Dept=11/11, Roles=58/58, Emp=745/745, Asg=797, Rev=987, Struct=5922</td>
+        <td style="color:#3fb950;font-weight:700">PASS ✅</td>
+      </tr>
+      <tr>
+        <td>Identity Uniqueness</td>
+        <td>Against duplicate IDs and email collisions</td>
+        <td>0 duplicate emails, 0 duplicate IDs</td>
+        <td style="color:#3fb950;font-weight:700">PASS ✅</td>
+      </tr>
+      <tr>
+        <td>Reporting Hierarchy</td>
+        <td>Against orphan managers and circular trees</td>
+        <td>0 orphan managers, 1 root executive</td>
+        <td style="color:#3fb950;font-weight:700">PASS ✅</td>
+      </tr>
+      <tr>
+        <td>Salary Reconciliation</td>
+        <td>Against orphaned salary records</td>
+        <td>0 orphan structures, 0 unassigned employees</td>
+        <td style="color:#3fb950;font-weight:700">PASS ✅</td>
+      </tr>
+      <tr>
+        <td>Temporal Validity</td>
+        <td>Against inverted / backwards dates</td>
+        <td>0 invalid exits, 0 asg inversions, 0 struct inversions</td>
+        <td style="color:#3fb950;font-weight:700">PASS ✅</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="page-break"></div>
+
+<h3>2. Full Test Suite — <code>pytest -v</code></h3>
+<pre>
+platform darwin -- Python 3.12.3, pytest-9.1.1
+collected 21 items
+
+tests/test_departments.py::test_health                           PASSED [  4%]
+tests/test_departments.py::test_departments_after_seed           PASSED [  9%]
+tests/test_employees.py::test_list_employees_pagination          PASSED [ 14%]
+tests/test_employees.py::test_list_employees_no_sensitive_fields PASSED [ 19%]
+tests/test_employees.py::test_list_employees_search              PASSED [ 23%]
+tests/test_employees.py::test_list_employees_department_filter   PASSED [ 28%]
+tests/test_employees.py::test_get_employee_success               PASSED [ 33%]
+tests/test_employees.py::test_get_employee_not_found_404         PASSED [ 38%]
+tests/test_employees.py::test_create_employee_success            PASSED [ 42%]
+tests/test_employees.py::test_create_employee_validation_422     PASSED [ 47%]
+tests/test_employees.py::test_update_employee_patch              PASSED [ 52%]
+tests/test_employees.py::test_soft_delete_preserves_history      PASSED [ 57%]
+tests/test_employees.py::test_get_team_direct_reports            PASSED [ 61%]
+tests/test_employees.py::test_get_team_unknown_manager_404       PASSED [ 66%]
+tests/test_salary.py::test_get_salary_structure_success          PASSED [ 71%]
+tests/test_salary.py::test_salary_structure_not_found_404        PASSED [ 76%]
+tests/test_salary.py::test_salary_decimal_precision              PASSED [ 80%]
+tests/test_salary.py::test_salary_revisions_history              PASSED [ 85%]
+tests/test_salary.py::test_salary_boundary_dates                 PASSED [ 90%]
+tests/test_salary.py::test_revise_salary_validation              PASSED [ 95%]
+tests/test_salary.py::test_revise_salary_closes_old_structures   PASSED [100%]
+
+======================== 21 passed in 4.04s ========================
+</pre>
+
+<!-- WHAT I LEARNED -->
+<h2>🧠 What I Learned (In My Own Words)</h2>
+
+<div class="learned-item">
+  <div class="learned-num">1</div>
+  <div><strong>Date-Effective Historical Modeling:</strong> Real payroll requires strict temporal validity using <code>effective_from</code> and <code>effective_to</code>. Overwriting records destroys audit history. Closing old structures with <code>effective_to = new_date − 1 day</code> lets you reconstruct any past payslip exactly.</div>
+</div>
+<div class="learned-item">
+  <div class="learned-num">2</div>
+  <div><strong>Financial Precision with <code>Decimal</code>:</strong> Floating-point numbers introduce rounding artifacts that break accounting ledgers. Using Python <code>Decimal</code> with SQL <code>Numeric(14,2)</code> guarantees exact cent-level arithmetic for Indian payroll allowances.</div>
+</div>
+<div class="learned-item">
+  <div class="learned-num">3</div>
+  <div><strong>Transactional Safety &amp; Idempotent Seeding:</strong> Wrapping CSV imports inside a database transaction ensures zero orphaned rows on failure. Clearing tables in reverse foreign-key dependency order before reloading makes the script safe to run unlimited times.</div>
+</div>
+<div class="learned-item">
+  <div class="learned-num">4</div>
+  <div><strong>API Privacy with Pydantic:</strong> Pydantic schemas cleanly decouple private database fields (<code>date_of_birth</code>, personal phone) from public REST output — preventing accidental data leaks without extra filtering logic in route handlers.</div>
+</div>
+
+<div class="page-break"></div>
+
+<!-- PROBLEMS HIT -->
+<h2>🛠️ Problems Hit &amp; How They Were Solved</h2>
+
+<div class="problem-block">
+  <strong>1. Ambiguous Foreign Keys in SQLAlchemy</strong><br>
+  <span class="problem-label">Problem:</span> <code>EmployeeAssignment</code> references <code>employees</code> twice (<code>employee_id</code> and <code>manager_id</code>). SQLAlchemy threw <code>AmbiguousForeignKeysError</code> when auto-configuring the relationship.<br>
+  <span class="problem-label">Solution:</span> Added explicit <code>foreign_keys="[EmployeeAssignment.employee_id]"</code> on the parent relationship to tell SQLAlchemy which FK to use as the primary join.
+</div>
+
+<div class="problem-block">
+  <strong>2. Pandas NaN in Date Parsing</strong><br>
+  <span class="problem-label">Problem:</span> Empty CSV cells were imported as <code>np.nan</code> floats, causing <code>ValueError: Invalid isoformat string: 'nan'</code> when parsing date strings.<br>
+  <span class="problem-label">Solution:</span> Built a <code>parse_date()</code> utility that checks <code>pd.isna()</code> first and normalizes <code>'nan'</code>, whitespace, and <code>None</code> uniformly into Python <code>None</code>.
+</div>
+
+<div class="problem-block">
+  <strong>3. Test Database Contamination Across Runs</strong><br>
+  <span class="problem-label">Problem:</span> Tests that created employees with fixed emails failed on re-runs with <code>400 Bad Request</code> (email already exists).<br>
+  <span class="problem-label">Solution:</span> Added <code>yield</code>-based fixture teardowns in <code>test_employees.py</code> and <code>test_salary.py</code> that call <code>load_all_data()</code> after each module, resetting the database to exactly 745 employees.
+</div>
+
+<!-- PHASE 2 PLAN -->
+<h2>🚀 Plan for Phase 2</h2>
+
+<div class="phase2-item">
+  <div class="phase2-icon">📅</div>
+  <div><strong>Attendance, Leave &amp; Time Tracking:</strong> Model daily attendance logs, shift records, and leave balances (Sick Leave, Casual Leave, Earned Leave) using date-effective intervals consistent with the salary model.</div>
+</div>
+<div class="phase2-item">
+  <div class="phase2-icon">⚙️</div>
+  <div><strong>Time-Weighted Payroll Engine:</strong> Calculate monthly payable days (<em>Days in Month − Unpaid Leave − Loss of Pay</em>) and prorate gross salary against actual worked hours.</div>
+</div>
+<div class="phase2-item">
+  <div class="phase2-icon">📒</div>
+  <div><strong>Statutory Deductions &amp; Double-Entry Ledger:</strong> Implement Indian TDS tax slabs (New vs Old Regime), EPF 12%, ESI 0.75%, and Professional Tax. Generate balanced debit/credit journal entries per payroll run.</div>
+</div>
+
+<div class="footer">
+  LedgerForge — Phase 1 Report &nbsp;|&nbsp; Nayan Bharodiya &nbsp;|&nbsp;
+  <a href="https://github.com/Nayan0223/Ledgerforge">github.com/Nayan0223/Ledgerforge</a> &nbsp;|&nbsp;
+  Tags: <code>v0.0.1</code>, <code>phase-1</code>
+</div>
+
+</body>
+</html>
