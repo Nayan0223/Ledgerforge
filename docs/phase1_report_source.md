@@ -1,22 +1,3 @@
----
-title: "Phase 1: Foundation Report — LedgerForge"
-author: "Nayan Bharodiya"
-date: "October 2026"
-geometry: margin=2cm
-fontsize: 11pt
-linkcolor: blue
-urlcolor: blue
-colorlinks: true
-header-includes:
-  - \usepackage{booktabs}
-  - \usepackage{longtable}
-  - \usepackage{array}
-  - \usepackage{fancyhdr}
-  - \pagestyle{fancy}
-  - \fancyhead[L]{LedgerForge — Phase 1 Report}
-  - \fancyhead[R]{Nayan Bharodiya}
----
-
 # Phase 1: Foundation Report — LedgerForge
 
 **Author:** Nayan Bharodiya  
