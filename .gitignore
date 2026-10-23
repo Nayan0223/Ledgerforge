@@ -12,3 +12,5 @@ tests/_test.db
 *.egg-info/
 dist/
 build/
+03_Data/
+05_Starter_Project/
