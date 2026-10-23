@@ -10,7 +10,7 @@ Anyone can replicate, build, and test this entire repository from scratch in und
 
 ```bash
 # Step 1: Clone the repository
-git clone https://github.com/nayanbharodiya/ledgerforge.git
+git clone https://github.com/Nayan0223/Ledgerforge.git
 cd ledgerforge
 
 # Step 2: Create a clean Python 3.11+ virtual environment
