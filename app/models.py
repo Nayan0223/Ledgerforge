@@ -1,7 +1,7 @@
-from datetime import date, datetime
+from datetime import date, datetime, time
 from decimal import Decimal
 
-from sqlalchemy import Date, DateTime, ForeignKey, Index, Numeric, String, Text, func
+from sqlalchemy import CheckConstraint, Date, DateTime, ForeignKey, Index, Numeric, String, Text, Time, UniqueConstraint, func
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from .database import Base
@@ -122,6 +122,128 @@ class EmployeeAssignment(Base):
     employee: Mapped["Employee"] = relationship(
         back_populates="assignments", foreign_keys=[employee_id]
     )
+
+
+class Shift(Base):
+    __tablename__ = "shifts"
+    __table_args__ = (
+        CheckConstraint("break_minutes >= 0", name="ck_shifts_break_minutes_nonnegative"),
+        CheckConstraint("expected_work_minutes > 0", name="ck_shifts_expected_minutes_positive"),
+    )
+
+    shift_id: Mapped[str] = mapped_column(String(20), primary_key=True)
+    shift_name: Mapped[str] = mapped_column(String(80), nullable=False, unique=True)
+    start_time: Mapped[time] = mapped_column(Time, nullable=False)
+    end_time: Mapped[time] = mapped_column(Time, nullable=False)
+    break_minutes: Mapped[int] = mapped_column(nullable=False, default=60)
+    expected_work_minutes: Mapped[int] = mapped_column(nullable=False, default=480)
+    is_active: Mapped[bool] = mapped_column(nullable=False, default=True)
+
+
+class AttendanceRecord(Base):
+    __tablename__ = "attendance_records"
+    __table_args__ = (
+        UniqueConstraint("employee_id", "attendance_date", name="uq_attendance_employee_date"),
+        CheckConstraint(
+            "status IN ('PRESENT', 'ABSENT', 'HALF_DAY', 'HOLIDAY', 'WEEKLY_OFF', 'LEAVE', 'WFH', 'REMOTE')",
+            name="ck_attendance_status",
+        ),
+        CheckConstraint("worked_minutes >= 0", name="ck_attendance_worked_minutes_nonnegative"),
+    )
+
+    attendance_id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    employee_id: Mapped[str] = mapped_column(ForeignKey("employees.employee_id"), nullable=False)
+    attendance_date: Mapped[date] = mapped_column(Date, nullable=False)
+    shift_id: Mapped[str | None] = mapped_column(ForeignKey("shifts.shift_id"), nullable=True)
+    status: Mapped[str] = mapped_column(String(20), nullable=False)
+    clock_in_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    clock_out_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    worked_minutes: Mapped[int] = mapped_column(nullable=False, default=0)
+    notes: Mapped[str | None] = mapped_column(String(500), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime, server_default=func.now(), nullable=False)
+    updated_at: Mapped[datetime] = mapped_column(DateTime, server_default=func.now(), onupdate=func.now(), nullable=False)
+
+    employee: Mapped["Employee"] = relationship()
+    shift: Mapped["Shift | None"] = relationship()
+
+
+class LeaveType(Base):
+    __tablename__ = "leave_types"
+    __table_args__ = (
+        CheckConstraint("annual_quota >= 0", name="ck_leave_types_quota_nonnegative"),
+        CheckConstraint("carry_forward_limit >= 0", name="ck_leave_types_carry_nonnegative"),
+    )
+
+    leave_type_id: Mapped[str] = mapped_column(String(20), primary_key=True)
+    code: Mapped[str] = mapped_column(String(20), unique=True, nullable=False)
+    name: Mapped[str] = mapped_column(String(80), nullable=False)
+    annual_quota: Mapped[Decimal] = mapped_column(Numeric(6, 2), nullable=False, default=Decimal("0"))
+    carry_forward_limit: Mapped[Decimal] = mapped_column(Numeric(6, 2), nullable=False, default=Decimal("0"))
+    is_paid: Mapped[bool] = mapped_column(nullable=False, default=True)
+    is_active: Mapped[bool] = mapped_column(nullable=False, default=True)
+
+
+class LeaveRequest(Base):
+    __tablename__ = "leave_requests"
+    __table_args__ = (
+        CheckConstraint("end_date >= start_date", name="ck_leave_requests_date_order"),
+        CheckConstraint("requested_days > 0", name="ck_leave_requests_days_positive"),
+        CheckConstraint("status IN ('PENDING', 'APPROVED', 'REJECTED', 'CANCELLED')", name="ck_leave_requests_status"),
+        Index("ix_leave_requests_employee_dates", "employee_id", "start_date", "end_date"),
+    )
+
+    request_id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    employee_id: Mapped[str] = mapped_column(ForeignKey("employees.employee_id"), nullable=False)
+    leave_type_id: Mapped[str] = mapped_column(ForeignKey("leave_types.leave_type_id"), nullable=False)
+    start_date: Mapped[date] = mapped_column(Date, nullable=False)
+    end_date: Mapped[date] = mapped_column(Date, nullable=False)
+    requested_days: Mapped[Decimal] = mapped_column(Numeric(6, 2), nullable=False)
+    half_day: Mapped[bool] = mapped_column(nullable=False, default=False)
+    half_day_period: Mapped[str | None] = mapped_column(String(2), nullable=True)
+    reason: Mapped[str] = mapped_column(String(500), nullable=False)
+    status: Mapped[str] = mapped_column(String(20), nullable=False, default="PENDING")
+    decided_by: Mapped[str | None] = mapped_column(ForeignKey("employees.employee_id"), nullable=True)
+    decision_note: Mapped[str | None] = mapped_column(String(500), nullable=True)
+    decided_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime, server_default=func.now(), nullable=False)
+
+    employee: Mapped["Employee"] = relationship(foreign_keys=[employee_id])
+    leave_type: Mapped["LeaveType"] = relationship()
+    approver: Mapped["Employee | None"] = relationship(foreign_keys=[decided_by])
+
+
+class LeaveBalance(Base):
+    __tablename__ = "leave_balances"
+    __table_args__ = (
+        UniqueConstraint("employee_id", "leave_type_id", "year", name="uq_leave_balance_employee_type_year"),
+        CheckConstraint("year >= 2000", name="ck_leave_balance_year"),
+        CheckConstraint("entitled_days >= 0", name="ck_leave_balance_entitled_nonnegative"),
+        CheckConstraint("used_days >= 0", name="ck_leave_balance_used_nonnegative"),
+        CheckConstraint("used_days <= entitled_days", name="ck_leave_balance_used_lte_entitled"),
+    )
+
+    balance_id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    employee_id: Mapped[str] = mapped_column(ForeignKey("employees.employee_id"), nullable=False)
+    leave_type_id: Mapped[str] = mapped_column(ForeignKey("leave_types.leave_type_id"), nullable=False)
+    year: Mapped[int] = mapped_column(nullable=False)
+    entitled_days: Mapped[Decimal] = mapped_column(Numeric(6, 2), nullable=False)
+    used_days: Mapped[Decimal] = mapped_column(Numeric(6, 2), nullable=False, default=Decimal("0"))
+
+    employee: Mapped["Employee"] = relationship()
+    leave_type: Mapped["LeaveType"] = relationship()
+
+
+class Holiday(Base):
+    __tablename__ = "holidays"
+    __table_args__ = (
+        UniqueConstraint("holiday_date", "name", "state", name="uq_holidays_date_name_state"),
+        Index("ix_holidays_date_state", "holiday_date", "state"),
+    )
+
+    holiday_id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    holiday_date: Mapped[date] = mapped_column(Date, nullable=False)
+    name: Mapped[str] = mapped_column(String(120), nullable=False)
+    state: Mapped[str | None] = mapped_column(String(80), nullable=True)
 
 
 class SalaryComponent(Base):

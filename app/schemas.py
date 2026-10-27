@@ -1,5 +1,6 @@
-from datetime import date
+from datetime import date, datetime, time
 from decimal import Decimal
+from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator
 
@@ -128,3 +129,135 @@ class SalaryRevisionCreate(BaseModel):
     reason: str = Field(..., min_length=1, max_length=80)
     notes: str | None = None
     approved_by: str | None = None
+
+
+class ShiftCreate(BaseModel):
+    shift_id: str = Field(min_length=1, max_length=20)
+    shift_name: str = Field(min_length=1, max_length=80)
+    start_time: time
+    end_time: time
+    break_minutes: int = Field(default=60, ge=0, le=720)
+    expected_work_minutes: int = Field(default=480, gt=0, le=1440)
+
+
+class ShiftOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    shift_id: str
+    shift_name: str
+    start_time: time
+    end_time: time
+    break_minutes: int
+    expected_work_minutes: int
+    is_active: bool
+
+
+AttendanceStatus = Literal[
+    "PRESENT", "ABSENT", "HALF_DAY", "HOLIDAY", "WEEKLY_OFF", "LEAVE", "WFH", "REMOTE"
+]
+
+
+class AttendanceCreate(BaseModel):
+    attendance_date: date
+    shift_id: str | None = None
+    status: AttendanceStatus
+    clock_in_at: datetime | None = None
+    clock_out_at: datetime | None = None
+    worked_minutes: int = Field(default=0, ge=0, le=1440)
+    notes: str | None = Field(None, max_length=500)
+
+
+class AttendanceOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    attendance_id: str
+    employee_id: str
+    attendance_date: date
+    shift_id: str | None
+    status: AttendanceStatus
+    clock_in_at: datetime | None
+    clock_out_at: datetime | None
+    worked_minutes: int
+    notes: str | None
+
+
+class LeaveTypeCreate(BaseModel):
+    leave_type_id: str = Field(min_length=1, max_length=20)
+    code: str = Field(min_length=1, max_length=20)
+    name: str = Field(min_length=1, max_length=80)
+    annual_quota: Decimal = Field(ge=0, max_digits=6, decimal_places=2)
+    carry_forward_limit: Decimal = Field(default=Decimal("0"), ge=0, max_digits=6, decimal_places=2)
+    is_paid: bool = True
+
+
+class LeaveTypeOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    leave_type_id: str
+    code: str
+    name: str
+    annual_quota: Decimal
+    carry_forward_limit: Decimal
+    is_paid: bool
+    is_active: bool
+
+
+class LeaveRequestCreate(BaseModel):
+    leave_type_id: str
+    start_date: date
+    end_date: date
+    half_day: bool = False
+    half_day_period: Literal["AM", "PM"] | None = None
+    reason: str = Field(min_length=1, max_length=500)
+
+
+class LeaveRequestOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    request_id: str
+    employee_id: str
+    leave_type_id: str
+    start_date: date
+    end_date: date
+    requested_days: Decimal
+    half_day: bool
+    half_day_period: Literal["AM", "PM"] | None
+    reason: str
+    status: Literal["PENDING", "APPROVED", "REJECTED", "CANCELLED"]
+    decided_by: str | None
+    decision_note: str | None
+    decided_at: datetime | None
+    created_at: datetime
+
+
+class LeaveDecision(BaseModel):
+    status: Literal["APPROVED", "REJECTED"]
+    decided_by: str
+    decision_note: str | None = Field(None, max_length=500)
+
+
+class LeaveBalanceOut(BaseModel):
+    employee_id: str
+    leave_type_id: str
+    leave_code: str
+    leave_name: str
+    year: int
+    annual_quota: Decimal
+    carry_forward_days: Decimal
+    approved_days: Decimal
+    pending_days: Decimal
+    available_days: Decimal
+
+
+class MonthlyAttendanceSummary(BaseModel):
+    employee_id: str
+    year: int
+    month: int
+    working_days: Decimal
+    days_present: Decimal
+    work_from_home_days: Decimal
+    absent_days: Decimal
+    leave_days: Decimal
+    late_days: int
+    overtime_hours: Decimal
+    missing_checkout_days: int

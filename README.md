@@ -25,8 +25,9 @@ pip install -r requirements.txt
 # Step 5: Configure your local environment
 cp .env.example .env
 
-# Step 6: Generate or verify company CSV seed data
+# Step 6: Generate or verify company and Phase 2 CSV seed data
 python -m scripts.generate_data
+python -m scripts.generate_time_tracking_sample
 
 # Step 7: Apply database migrations with Alembic
 alembic upgrade head
@@ -102,6 +103,23 @@ Run: `python verify_ledgerforge.py`
 - `GET /employees/{employee_id}/salary/revisions` — Full chronological revision history with percentages and reasons.
 - `POST /employees/{employee_id}/salary/revisions` — Executes a salary raise: automatically closes previous open structures (`effective_to = effective_date - 1`) and instantiates new component breakdowns.
 
+### 5. Attendance, Shifts & Leave (Phase 2 foundation)
+- `GET/POST /shifts` — Configure work shifts and their expected work and break minutes.
+- `POST /employees/{employee_id}/attendance` — Record one attendance status per employee per date. When clock-in and clock-out are supplied, worked minutes are calculated using the shift break duration.
+- `GET /employees/{employee_id}/attendance?start_date=YYYY-MM-DD&end_date=YYYY-MM-DD` — Retrieve an employee's attendance in a date range.
+- `GET /employees/{employee_id}/attendance/monthly-summary?year=YYYY&month=M` — Summarize working days, present, WFH, absent, leave, late arrivals, overtime, and missing checkouts.
+- `GET/POST /leave-types` — Read or configure leave categories and annual quota/carry-forward policy values.
+- `POST /employees/{employee_id}/leave-requests` — Submit a pending request with explicit requested days.
+- `GET /employees/{employee_id}/leave-requests` — Review requests, optionally filtered by dates.
+- `GET /employees/{employee_id}/leave-balances?year=YYYY` — Review annual balances by leave type.
+- `PATCH /leave-requests/{request_id}/decision` — Approve or reject a pending request and record the approver.
+
+The CSV loader imports attendance in 5,000-row chunks. Weekdays are Monday through Friday; Saturday and Sunday are non-working days. A leave day is counted only on a weekday that is not a global or employee-state holiday. Leave requests support half days (`half_day=true`, `half_day_period=AM|PM`). An arrival after shift start is late (no grace period). A missing checkout is retained for review and credits zero worked minutes and no overtime; the clock-in can still count toward late arrivals.
+
+The sample data is intentionally small and hand-auditable. For September 2026, EMP0001 has 21 company working days, 17.5 present days, 1 WFH day, 1.5 absent days, 1 approved leave day, 3 late arrivals, 1.33 overtime hours, and 1 missing checkout. The leave request reduces the Casual Leave balance from 12 to 11 days.
+
+See the [Phase 2 Day 6 hand-count report](docs/phase2_day6_report.md) for the three employee checks and expected API output.
+
 ---
 
 ## Key Design Decisions & "Think For Yourself" Insights
@@ -137,5 +155,5 @@ Includes 21 automated tests spanning:
 - Soft-deletion mechanics.
 - Manager direct reports and 404 checks.
 - Date-effective salary structure lookups.
-- Exact boundary-date verification (Dec 31 vs Jan 1).
+- Exact boundaryV-date verification (Dec 31 vs Jan 1).
 - Decimal financial arithmetic (no floating point errors).

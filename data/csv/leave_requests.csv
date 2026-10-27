@@ -1,0 +1,2 @@
+request_id,employee_id,leave_type_id,start_date,end_date,requested_days,half_day,half_day_period,reason,status,decided_by,decision_note,decided_at
+LR-EMP0001-20260915,EMP0001,LT_CL,2026-09-15,2026-09-15,1.00,FALSE,,Approved sample leave,APPROVED,EMP0002,Sample data,2026-09-01T12:00:00

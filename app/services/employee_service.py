@@ -8,6 +8,33 @@ from app.models import Employee, Department, Role
 from app.schemas import EmployeeCreate, EmployeeUpdate, EmployeeListOut, EmployeeOut
 
 
+def _validate_manager_assignment(
+    db: Session, employee_id: str, manager_id: str | None
+) -> None:
+    if manager_id is None:
+        return
+
+    manager = db.get(Employee, manager_id)
+    if not manager:
+        raise HTTPException(status_code=422, detail=f"Manager '{manager_id}' does not exist")
+
+    visited: set[str] = set()
+    current: Employee | None = manager
+    while current is not None:
+        if current.employee_id == employee_id:
+            raise HTTPException(
+                status_code=422,
+                detail="The manager assignment would create a reporting hierarchy cycle",
+            )
+        if current.employee_id in visited:
+            raise HTTPException(
+                status_code=422,
+                detail="The manager's reporting chain already contains a cycle",
+            )
+        visited.add(current.employee_id)
+        current = current.manager
+
+
 def list_employees(
     db: Session,
     search: str | None = None,
@@ -65,11 +92,6 @@ def create_employee(db: Session, data: EmployeeCreate) -> Employee:
     if not role:
         raise HTTPException(status_code=422, detail=f"Role '{data.role_id}' does not exist")
 
-    if data.manager_id:
-        mgr = db.get(Employee, data.manager_id)
-        if not mgr:
-            raise HTTPException(status_code=422, detail=f"Manager '{data.manager_id}' does not exist")
-
     existing_email = db.query(Employee).filter(Employee.work_email == data.work_email).first()
     if existing_email:
         raise HTTPException(status_code=400, detail=f"Work email '{data.work_email}' is already in use")
@@ -85,6 +107,8 @@ def create_employee(db: Session, data: EmployeeCreate) -> Employee:
                 employee_id = f"EMP{db.query(Employee).count() + 1:04d}"
         else:
             employee_id = f"EMP{db.query(Employee).count() + 1:04d}"
+
+    _validate_manager_assignment(db, employee_id, data.manager_id)
 
     parts = data.full_name.strip().split(maxsplit=1)
     first_name = parts[0]
@@ -130,11 +154,8 @@ def update_employee(db: Session, employee_id: str, data: EmployeeUpdate) -> Empl
         if not db.get(Role, update_dict["role_id"]):
             raise HTTPException(status_code=422, detail=f"Role '{update_dict['role_id']}' does not exist")
 
-    if "manager_id" in update_dict and update_dict["manager_id"]:
-        if update_dict["manager_id"] == employee_id:
-            raise HTTPException(status_code=422, detail="An employee cannot be their own manager")
-        if not db.get(Employee, update_dict["manager_id"]):
-            raise HTTPException(status_code=422, detail=f"Manager '{update_dict['manager_id']}' does not exist")
+    if "manager_id" in update_dict:
+        _validate_manager_assignment(db, employee_id, update_dict["manager_id"])
 
     if "work_email" in update_dict and update_dict["work_email"]:
         clash = db.query(Employee).filter(

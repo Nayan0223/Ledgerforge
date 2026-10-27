@@ -1,0 +1,2 @@
+balance_id,employee_id,leave_type_id,year,entitled_days,used_days
+BAL-EMP0001-CL-2026,EMP0001,LT_CL,2026,12.00,1.00
