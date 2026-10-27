@@ -1,0 +1,132 @@
+from decimal import Decimal, ROUND_HALF_UP
+from collections.abc import Mapping
+
+
+ZERO = Decimal("0")
+CENT = Decimal("0.01")
+
+
+def money(value: Decimal | str | int) -> Decimal:
+    return Decimal(str(value)).quantize(CENT, rounding=ROUND_HALF_UP)
+
+
+def prorate(monthly_amount: Decimal, payable_days: Decimal, calendar_days: int) -> Decimal:
+    if calendar_days < 1:
+        raise ValueError("calendar_days must be positive")
+    if payable_days < ZERO or payable_days > calendar_days:
+        raise ValueError("payable_days must be within the calendar month")
+    return money(monthly_amount * payable_days / Decimal(calendar_days))
+
+
+def loss_of_pay_days(statuses: list[str]) -> Decimal:
+    days = ZERO
+    for status in statuses:
+        if status in {"ABSENT_LOP", "UNPAID_LEAVE"}:
+            days += Decimal("1")
+        elif status == "HALF_DAY_UNPAID":
+            days += Decimal("0.5")
+    return days
+
+
+def overtime_hours(hours: Decimal, eligible: bool, cap: Decimal) -> Decimal:
+    if hours < ZERO:
+        raise ValueError("overtime hours cannot be negative")
+    return min(hours, cap) if eligible else ZERO
+
+
+def calculate_overtime_pay(monthly_fixed_gross: Decimal, hours: Decimal, divisor: Decimal, multiplier: Decimal) -> Decimal:
+    if divisor <= ZERO or min(monthly_fixed_gross, hours, multiplier) < ZERO:
+        raise ValueError("overtime inputs must be non-negative and divisor must be positive")
+    return money(monthly_fixed_gross / divisor * hours * multiplier)
+
+
+def calculate_percentage_deduction(wage_base: Decimal, rate: Decimal, ceiling: Decimal | None = None) -> Decimal:
+    base = min(wage_base, ceiling) if ceiling is not None else wage_base
+    return money(base * rate)
+
+
+def calculate_esi(gross_pay: Decimal, rate: Decimal, wage_limit: Decimal, eligible: bool) -> Decimal:
+    if not eligible or gross_pay > wage_limit:
+        return ZERO
+    return calculate_percentage_deduction(gross_pay, rate)
+
+
+def calculate_professional_tax(gross_pay: Decimal, threshold: Decimal, amount: Decimal) -> Decimal:
+    return money(amount) if gross_pay >= threshold else ZERO
+
+
+def calculate_annual_tax(taxable_income: Decimal, slabs: list[tuple[Decimal, Decimal | None, Decimal]], rebate_limit: Decimal, cess_rate: Decimal) -> Decimal:
+    tax = ZERO
+    for lower, upper, rate in sorted(slabs, key=lambda slab: slab[0]):
+        upper_bound = taxable_income if upper is None else min(taxable_income, upper)
+        tax += max(ZERO, upper_bound - lower) * rate
+    tax = money(tax)
+    if taxable_income <= rebate_limit:
+        tax = ZERO
+    elif taxable_income > rebate_limit:
+        tax = min(tax, taxable_income - rebate_limit)
+    return money(tax + tax * cess_rate)
+
+
+def calculate_monthly_tax_withholding(monthly_taxable_pay: Decimal, standard_deduction: Decimal, slabs: list[tuple[Decimal, Decimal | None, Decimal]], rebate_limit: Decimal, cess_rate: Decimal, months: int = 12) -> Decimal:
+    if months < 1:
+        raise ValueError("months must be positive")
+    annual_income = max(ZERO, monthly_taxable_pay * Decimal("12") - standard_deduction)
+    return money(calculate_annual_tax(annual_income, slabs, rebate_limit, cess_rate) / Decimal(months))
+
+
+def calculate_employee_month(
+    monthly_components: Mapping[str, Decimal],
+    payable_days: Decimal,
+    calendar_days: int,
+    overtime_hours_paid: Decimal,
+    overtime_eligible: bool,
+    pf_applicable: bool,
+    esi_eligible: bool,
+    variable_pay: Decimal,
+    rates: Mapping[str, Decimal],
+    slabs: list[tuple[Decimal, Decimal | None, Decimal]],
+    tax_parameters: Mapping[str, Decimal],
+) -> dict[str, Decimal]:
+    earned_components = {
+        name: prorate(amount, payable_days, calendar_days)
+        for name, amount in monthly_components.items()
+    }
+    monthly_fixed = sum(monthly_components.values(), ZERO)
+    earned_fixed = sum(earned_components.values(), ZERO)
+    basic = earned_components.get("BASIC", ZERO)
+    paid_hours = overtime_hours(overtime_hours_paid, overtime_eligible, rates["OT_MONTHLY_CAP_HOURS"])
+    overtime_pay = calculate_overtime_pay(
+        monthly_fixed, paid_hours, rates["WORKING_HOURS_PER_MONTH"], rates["OT_MULTIPLIER"]
+    )
+    gross = money(earned_fixed + overtime_pay + variable_pay)
+    pf = calculate_percentage_deduction(
+        basic, rates["PF_EMPLOYEE_RATE"] / 100, rates["PF_WAGE_CEILING"]
+    ) if pf_applicable else ZERO
+    esi = calculate_esi(gross, rates["ESI_EMPLOYEE_RATE"] / 100, rates["ESI_WAGE_LIMIT"], esi_eligible)
+    professional_tax = calculate_professional_tax(
+        gross, rates["PT_GROSS_THRESHOLD"], rates["PT_MONTHLY"]
+    )
+    income_tax = calculate_monthly_tax_withholding(
+        gross,
+        tax_parameters["standard_deduction"],
+        slabs,
+        tax_parameters["rebate_threshold_taxable"],
+        tax_parameters["health_education_cess_percent"] / 100,
+    )
+    deductions = money(pf + esi + professional_tax + income_tax)
+    return {
+        **{f"earned_{name.lower()}": amount for name, amount in earned_components.items()},
+        "monthly_fixed_gross": money(monthly_fixed),
+        "earned_fixed_pay": money(earned_fixed),
+        "overtime_hours_paid": paid_hours,
+        "overtime_pay": overtime_pay,
+        "variable_pay": money(variable_pay),
+        "gross_pay": gross,
+        "pf_employee": pf,
+        "esi_employee": esi,
+        "professional_tax": professional_tax,
+        "tds": income_tax,
+        "total_deductions": deductions,
+        "net_pay": money(gross - deductions),
+    }

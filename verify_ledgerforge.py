@@ -1,5 +1,8 @@
 import sys
+import argparse
+import csv
 from decimal import Decimal
+from pathlib import Path
 from tabulate import tabulate
 from sqlalchemy import text
 
@@ -144,6 +147,47 @@ def run_checks():
     return all_passed
 
 
+def run_payroll_check(candidate_path: Path, answer_path: Path) -> bool:
+    with candidate_path.open(newline="", encoding="utf-8-sig") as source:
+        candidate_rows = list(csv.DictReader(source))
+    with answer_path.open(newline="", encoding="utf-8-sig") as source:
+        answer_rows = list(csv.DictReader(source))
+
+    key = lambda row: (row["run_id"], row["employee_id"])
+    candidate = {key(row): row for row in candidate_rows}
+    answer = {key(row): row for row in answer_rows}
+    fields = ("gross_pay", "total_deductions", "net_pay")
+    mismatch_counts = {field: 0 for field in fields}
+    matched = 0
+    unmatched_keys = set(candidate) ^ set(answer)
+
+    for row_key in set(candidate) & set(answer):
+        row_matches = True
+        for field in fields:
+            if Decimal(candidate[row_key][field]) != Decimal(answer[row_key][field]):
+                mismatch_counts[field] += 1
+                row_matches = False
+        if row_matches:
+            matched += 1
+
+    total = len(answer_rows)
+    percent = matched * 100 / total if total else 0
+    print(f"Payroll rows matched: {matched}/{total} ({percent:.2f}%)")
+    print(f"Candidate rows: {len(candidate_rows)}; key mismatches: {len(unmatched_keys)}")
+    print("Field mismatches: " + ", ".join(f"{field}={count}" for field, count in mismatch_counts.items()))
+    return not unmatched_keys and matched == total
+
+
 if __name__ == "__main__":
-    success = run_checks()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("mode", nargs="?", choices=("payroll",))
+    parser.add_argument("candidate", nargs="?")
+    parser.add_argument("--answer-key", type=Path, default=Path("03_Data/csv/payroll_items.csv"))
+    arguments = parser.parse_args()
+    if arguments.mode == "payroll":
+        if not arguments.candidate:
+            parser.error("payroll mode requires a candidate CSV path")
+        success = run_payroll_check(Path(arguments.candidate), arguments.answer_key)
+    else:
+        success = run_checks()
     sys.exit(0 if success else 1)
