@@ -114,6 +114,12 @@ Run: `python verify_ledgerforge.py`
 - `GET /employees/{employee_id}/leave-balances?year=YYYY` — Review annual balances by leave type.
 - `PATCH /leave-requests/{request_id}/decision` — Approve or reject a pending request and record the approver.
 
+### 6. Payslips
+- `GET /payslips/{employee_id}/{run_id}` — Returns a payslip calculated by the payroll engine. The employee or an HR bearer token can access it.
+- `GET /payslips/{employee_id}/{run_id}/pdf` — Downloads the same figures as a formatted PDF.
+
+Set `PAYROLL_DATA_DIR` in your local `.env` to the folder containing the payroll input CSV files. For local API practice, create a short-lived signed token with `python -m scripts.make_payslip_token EMP-0011`, then paste the printed token into Swagger's Authorize box. See [`docs/phase2_day8_payslips.md`](docs/phase2_day8_payslips.md) for the PDF sample, authorization details, and three-row comparison.
+
 The CSV loader imports attendance in 5,000-row chunks. Weekdays are Monday through Friday; Saturday and Sunday are non-working days. A leave day is counted only on a weekday that is not a global or employee-state holiday. Leave requests support half days (`half_day=true`, `half_day_period=AM|PM`). An arrival after shift start is late (no grace period). A missing checkout is retained for review and credits zero worked minutes and no overtime; the clock-in can still count toward late arrivals.
 
 The sample data is intentionally small and hand-auditable. For September 2026, EMP0001 has 21 company working days, 17.5 present days, 1 WFH day, 1.5 absent days, 1 approved leave day, 3 late arrivals, 1.33 overtime hours, and 1 missing checkout. The leave request reduces the Casual Leave balance from 12 to 11 days.

@@ -261,3 +261,16 @@ class MonthlyAttendanceSummary(BaseModel):
     late_days: int
     overtime_hours: Decimal
     missing_checkout_days: int
+
+
+class PayslipOut(BaseModel):
+    run_id: str
+    employee_id: str
+    employee_name: str
+    period_start: date
+    period_end: date
+    earnings: dict[str, Decimal]
+    deductions: dict[str, Decimal]
+    gross_pay: Decimal
+    total_deductions: Decimal
+    net_pay: Decimal

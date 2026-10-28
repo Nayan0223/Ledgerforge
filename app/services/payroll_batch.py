@@ -135,7 +135,26 @@ def calculate_rows(data_dir: Path) -> list[dict[str, str]]:
             outputs.append({
                 "run_id": run["run_id"],
                 "employee_id": employee_id,
+                "employee_name": employee["full_name"],
+                "period_start": run["period_start"],
+                "period_end": run["period_end"],
+                "loss_of_pay_days": str(lop),
+                "monthly_fixed_gross": str(result["monthly_fixed_gross"]),
+                "earned_fixed_pay": str(result["earned_fixed_pay"]),
+                "basic": str(result.get("earned_basic", ZERO)),
+                "hra": str(result.get("earned_hra", ZERO)),
+                "conveyance": str(result.get("earned_conv", ZERO)),
+                "medical": str(result.get("earned_med", ZERO)),
+                "special_allowance": str(result.get("earned_special", ZERO)),
+                "overtime_hours_paid": str(result["overtime_hours_paid"]),
+                "overtime_pay": str(result["overtime_pay"]),
+                "variable_pay": str(result["variable_pay"]),
                 "gross_pay": str(result["gross_pay"]),
+                "pf_employee": str(result["pf_employee"]),
+                "esi_employee": str(result["esi_employee"]),
+                "professional_tax": str(result["professional_tax"]),
+                "tds": str(result["tds"]),
+                "other_deductions": str(other_deductions),
                 "total_deductions": str(total),
                 "net_pay": str(result["gross_pay"] - total),
             })
@@ -145,7 +164,11 @@ def calculate_rows(data_dir: Path) -> list[dict[str, str]]:
 def write_csv(path: Path, rows: list[dict[str, str]]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", newline="", encoding="utf-8") as output:
-        writer = csv.DictWriter(output, fieldnames=["run_id", "employee_id", "gross_pay", "total_deductions", "net_pay"])
+        writer = csv.DictWriter(
+            output,
+            fieldnames=["run_id", "employee_id", "gross_pay", "total_deductions", "net_pay"],
+            extrasaction="ignore",
+        )
         writer.writeheader()
         writer.writerows(rows)
 
