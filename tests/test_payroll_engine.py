@@ -1,4 +1,5 @@
 from decimal import Decimal
+from datetime import date
 
 import pytest
 
@@ -6,7 +7,9 @@ from app.services.payroll_engine import (
     calculate_annual_tax,
     calculate_employee_month,
     calculate_esi,
+    calculate_festival_bonus,
     calculate_overtime_pay,
+    calculate_performance_bonus,
     calculate_percentage_deduction,
     calculate_professional_tax,
     loss_of_pay_days,
@@ -73,15 +76,27 @@ def test_pf_uses_basic_and_caps_the_wage_base():
     assert calculate_percentage_deduction(Decimal("20000"), Decimal("0.12"), Decimal("15000")) == Decimal("1800.00")
 
 
-def test_esi_checks_eligibility_and_wage_limit():
-    assert calculate_esi(Decimal("20000"), Decimal("0.0075"), Decimal("21000"), True) == Decimal("150.00")
-    assert calculate_esi(Decimal("21000.01"), Decimal("0.0075"), Decimal("21000"), True) == Decimal("0")
-    assert calculate_esi(Decimal("20000"), Decimal("0.0075"), Decimal("21000"), False) == Decimal("0")
+def test_esi_uses_gross_pay_when_monthly_fixed_pay_qualifies():
+    assert calculate_esi(Decimal("25000"), Decimal("0.0075"), True) == Decimal("187.50")
+    assert calculate_esi(Decimal("20000"), Decimal("0.0075"), False) == Decimal("0")
 
 
 def test_professional_tax_uses_gross_threshold():
     assert calculate_professional_tax(Decimal("25000"), Decimal("25000"), Decimal("200")) == Decimal("200.00")
     assert calculate_professional_tax(Decimal("24999.99"), Decimal("25000"), Decimal("200")) == Decimal("0")
+
+
+def test_performance_bonus_uses_rating_and_one_year_service():
+    assert calculate_performance_bonus(Decimal("144460"), "3", date(2012, 1, 19), date(2025, 4, 30)) == Decimal("34670.40")
+    assert calculate_performance_bonus(Decimal("100000"), "4", date(2024, 5, 1), date(2025, 4, 30)) == Decimal("0")
+    assert calculate_performance_bonus(Decimal("100000"), "5", date(2012, 1, 19), date(2025, 4, 30)) == Decimal("78000.00")
+
+
+def test_festival_bonus_uses_employment_tenure_and_role_level():
+    assert calculate_festival_bonus("Permanent", date(2018, 9, 26), 2, date(2025, 10, 1)) == Decimal("5000")
+    assert calculate_festival_bonus("Permanent", date(2018, 9, 26), 3, date(2025, 10, 1)) == Decimal("7500")
+    assert calculate_festival_bonus("Permanent", date(2025, 8, 1), 2, date(2025, 10, 1)) == Decimal("0")
+    assert calculate_festival_bonus("Fixed-Term Contract", date(2018, 9, 26), 2, date(2025, 10, 1)) == Decimal("0")
 
 
 def test_tax_uses_marginal_slabs_rebate_and_cess():
@@ -97,7 +112,7 @@ def test_employee_month_returns_gross_deductions_and_net():
         Decimal("2"),
         True,
         True,
-        True,
+        False,
         Decimal("0"),
         sample_rates(),
         sample_slabs(),

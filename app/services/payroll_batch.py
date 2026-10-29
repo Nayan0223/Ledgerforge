@@ -7,6 +7,8 @@ from pathlib import Path
 
 from app.services.payroll_engine import (
     ZERO,
+    calculate_festival_bonus,
+    calculate_performance_bonus,
     calculate_employee_month,
     loss_of_pay_days,
     money,
@@ -57,15 +59,32 @@ def active_salary_components(rows: list[dict[str, str]], period_start: date, per
     return dict(components)
 
 
-def calculate_variable_pay(run: dict[str, str], employee_id: str, monthly_fixed: Decimal, reviews: dict[tuple[str, str], dict[str, str]]) -> Decimal:
+def calculate_variable_pay(
+    run: dict[str, str],
+    employee_id: str,
+    monthly_fixed: Decimal,
+    reviews: dict[tuple[str, str], dict[str, str]],
+    employee: dict[str, str],
+    role: dict[str, str],
+) -> Decimal:
     period_start = date.fromisoformat(run["period_start"])
-    if period_start.month != 4:
-        return ZERO
-    review = reviews.get((employee_id, str(period_start.year)))
-    rates = {"3": Decimal("0.24"), "4": Decimal("0.54"), "5": Decimal("0.78")}
-    if review is None or review["performance_rating"] not in rates:
-        return ZERO
-    return money(monthly_fixed * rates[review["performance_rating"]])
+    period_end = date.fromisoformat(run["period_end"])
+    if period_start.month == 4:
+        review = reviews.get((employee_id, str(period_start.year)))
+        if review is None:
+            return ZERO
+        return calculate_performance_bonus(
+            monthly_fixed,
+            review["performance_rating"],
+            date.fromisoformat(employee["hire_date"]),
+            period_end,
+        )
+    return calculate_festival_bonus(
+        employee["employment_type"],
+        date.fromisoformat(employee["hire_date"]),
+        int(role["level"]),
+        period_start,
+    )
 
 
 def calculate_rows(data_dir: Path) -> list[dict[str, str]]:
@@ -112,7 +131,7 @@ def calculate_rows(data_dir: Path) -> list[dict[str, str]]:
             monthly_fixed = sum(components.values(), ZERO)
             eligible = roles[role_id]["overtime_eligible"] == "Y"
             hours = sum((decimal(item["overtime_hours"]) for item in month_attendance), ZERO)
-            variable = calculate_variable_pay(run, employee_id, monthly_fixed, reviews)
+            variable = calculate_variable_pay(run, employee_id, monthly_fixed, reviews, employee, roles[role_id])
             esi_eligible = employee["employment_type"] == "Permanent" and monthly_fixed <= rates["ESI_WAGE_LIMIT"]
             year_key = f"{period_end.year}-{period_end.month}"
             if year_key not in slab_cache:
@@ -168,6 +187,7 @@ def write_csv(path: Path, rows: list[dict[str, str]]) -> None:
             output,
             fieldnames=["run_id", "employee_id", "gross_pay", "total_deductions", "net_pay"],
             extrasaction="ignore",
+            lineterminator="\n",
         )
         writer.writeheader()
         writer.writerows(rows)

@@ -1,5 +1,6 @@
 from decimal import Decimal, ROUND_HALF_UP
 from collections.abc import Mapping
+from datetime import date
 
 
 ZERO = Decimal("0")
@@ -45,14 +46,31 @@ def calculate_percentage_deduction(wage_base: Decimal, rate: Decimal, ceiling: D
     return money(base * rate)
 
 
-def calculate_esi(gross_pay: Decimal, rate: Decimal, wage_limit: Decimal, eligible: bool) -> Decimal:
-    if not eligible or gross_pay > wage_limit:
+def calculate_esi(gross_pay: Decimal, rate: Decimal, eligible: bool) -> Decimal:
+    if not eligible:
         return ZERO
     return calculate_percentage_deduction(gross_pay, rate)
 
 
 def calculate_professional_tax(gross_pay: Decimal, threshold: Decimal, amount: Decimal) -> Decimal:
     return money(amount) if gross_pay >= threshold else ZERO
+
+
+def calculate_performance_bonus(monthly_fixed_gross: Decimal, rating: str, hire_date: date, period_end: date) -> Decimal:
+    rates = {"3": Decimal("0.24"), "4": Decimal("0.54"), "5": Decimal("0.78")}
+    if period_end.month != 4 or rating not in rates:
+        return ZERO
+    anniversary = period_end.replace(year=period_end.year - 1)
+    if hire_date > anniversary:
+        return ZERO
+    return money(monthly_fixed_gross * rates[rating])
+
+
+def calculate_festival_bonus(employment_type: str, hire_date: date, role_level: int, period_start: date) -> Decimal:
+    if period_start != date(2025, 10, 1) or employment_type != "Permanent" or hire_date >= date(2025, 8, 1):
+        return ZERO
+    amounts = {1: Decimal("5000"), 2: Decimal("5000"), 3: Decimal("7500"), 4: Decimal("10000"), 5: Decimal("10000"), 6: Decimal("10000"), 7: Decimal("10000")}
+    return amounts.get(role_level, ZERO)
 
 
 def calculate_annual_tax(taxable_income: Decimal, slabs: list[tuple[Decimal, Decimal | None, Decimal]], rebate_limit: Decimal, cess_rate: Decimal) -> Decimal:
@@ -103,7 +121,7 @@ def calculate_employee_month(
     pf = calculate_percentage_deduction(
         basic, rates["PF_EMPLOYEE_RATE"] / 100, rates["PF_WAGE_CEILING"]
     ) if pf_applicable else ZERO
-    esi = calculate_esi(gross, rates["ESI_EMPLOYEE_RATE"] / 100, rates["ESI_WAGE_LIMIT"], esi_eligible)
+    esi = calculate_esi(gross, rates["ESI_EMPLOYEE_RATE"] / 100, esi_eligible)
     professional_tax = calculate_professional_tax(
         gross, rates["PT_GROSS_THRESHOLD"], rates["PT_MONTHLY"]
     )

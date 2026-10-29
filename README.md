@@ -126,6 +126,17 @@ The sample data is intentionally small and hand-auditable. For September 2026, E
 
 See the [Phase 2 Day 6 hand-count report](docs/phase2_day6_report.md) for the three employee checks and expected API output.
 
+## Payroll Calculation Engine (Phase 2, Day 7)
+
+Run the monthly payroll calculation and compare its 7,340 rows with the supplied answer key:
+
+```bash
+python -m app.services.payroll_batch
+python verify_ledgerforge.py payroll reports/payroll_calculated.csv
+```
+
+The calculator uses `Decimal` and reads the source CSV files from `03_Data/csv`. It does not load `payroll_items.csv`; that file is used by the verifier only. The latest run matches 6,074 of 7,340 rows (82.75%). The remaining gap comes from missing sales-incentive and spot-award inputs, employee tax withholding details, and loan recovery schedules. See the [calculation rules](docs/phase2_day7_rules.md) and [mismatch log](docs/phase2_day7_mismatch_log.md) for the applied rules and exact field counts.
+
 ## Accounting Ledger (Phase 2, Day 9)
 
 The ledger tools are available from `verify_ledgerforge.py`. The chart of accounts is loaded from `03_Data/csv/chart_of_accounts.csv`. Debits record expenses or assets; credits record liabilities, income, or equity. Every posted entry must have equal debit and credit totals.
