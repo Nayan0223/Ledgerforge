@@ -126,6 +126,35 @@ The sample data is intentionally small and hand-auditable. For September 2026, E
 
 See the [Phase 2 Day 6 hand-count report](docs/phase2_day6_report.md) for the three employee checks and expected API output.
 
+## Accounting Ledger (Phase 2, Day 9)
+
+The ledger tools are available from `verify_ledgerforge.py`. The chart of accounts is loaded from `03_Data/csv/chart_of_accounts.csv`. Debits record expenses or assets; credits record liabilities, income, or equity. Every posted entry must have equal debit and credit totals.
+
+Post the April 2025 payroll run from the Task 7 calculation engine and export the ledger tables:
+
+```bash
+python verify_ledgerforge.py ledger --run PR-2025-04
+```
+
+This creates a local SQLite ledger at `03_Data/phase2_day9_ledger_run.db` and CSV exports in `03_Data/your_export/`. The `03_Data/` folder is ignored by Git, so the training dataset and generated ledger exports stay out of the repository.
+
+The payroll expense accounts are `5001` Salaries & Wages, `5002` Overtime Expense, `5003` Incentives & Bonus, `5004` Employer PF, and `5005` Employer ESI. The posting credits payroll liabilities in accounts `2100` through `2140`.
+
+Check the export, or get an account balance through a date:
+
+```bash
+python verify_ledgerforge.py checks --data 03_Data/your_export
+python verify_ledgerforge.py balance --account 5001 --as-of 2025-04-30
+```
+
+Posted journal entries and their lines cannot be edited or deleted. To correct one, create a reversing entry that swaps each debit and credit, then post the corrected entry. For example:
+
+```bash
+python verify_ledgerforge.py reverse --entry JE-LEDGER-000001 --date 2025-05-01 --reason "Correction"
+```
+
+The April 2025 Task 7 payroll posting balances at INR 54,526,366.74 on both sides. Its 5003 bonus total differs from the official journal because some bonus approval inputs are missing from the Task 7 source files; the ledger comparison prints this difference rather than changing the engine's figures.
+
 ---
 
 ## Key Design Decisions & "Think For Yourself" Insights
@@ -154,7 +183,7 @@ Run all tests with:
 pytest -v
 ```
 
-Includes 21 automated tests spanning:
+Includes 43 automated tests spanning:
 - Health check and department lookups.
 - Employee pagination, search, department filters, and privacy masking.
 - Validation rejection (422) for bad emails, empty names, and non-existent departments.
@@ -163,3 +192,4 @@ Includes 21 automated tests spanning:
 - Date-effective salary structure lookups.
 - Exact boundaryV-date verification (Dec 31 vs Jan 1).
 - Decimal financial arithmetic (no floating point errors).
+- Payroll rules, payslip calculations, PDF generation, and owner/HR access checks.
