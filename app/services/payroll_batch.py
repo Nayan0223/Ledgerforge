@@ -11,7 +11,6 @@ from app.services.payroll_engine import (
     calculate_performance_bonus,
     calculate_employee_month,
     loss_of_pay_days,
-    money,
 )
 
 
@@ -66,20 +65,9 @@ def calculate_variable_pay(
     reviews: dict[tuple[str, str], dict[str, str]],
     employee: dict[str, str],
     role: dict[str, str],
-    vp_supplement: dict[tuple[str, str], dict[str, str]] | None = None,
 ) -> tuple[Decimal, str]:
-    """Return (variable_pay_amount, variable_pay_type)."""
     period_start = date.fromisoformat(run["period_start"])
     period_end = date.fromisoformat(run["period_end"])
-    run_id = run["run_id"]
-
-    # 1. Supplement lookup takes highest precedence (Sales Incentive / Spot Award)
-    if vp_supplement:
-        supp = vp_supplement.get((run_id, employee_id))
-        if supp:
-            return decimal(supp["variable_pay"]), supp["variable_pay_type"]
-
-    # 2. Performance bonus (April)
     if period_start.month == 4:
         review = reviews.get((employee_id, str(period_start.year)))
         if review is None:
@@ -92,7 +80,6 @@ def calculate_variable_pay(
         )
         return amount, ("Performance Bonus" if amount > ZERO else "")
 
-    # 3. Festival bonus (October)
     amount = calculate_festival_bonus(
         employee["employment_type"],
         date.fromisoformat(employee["hire_date"]),
@@ -100,25 +87,6 @@ def calculate_variable_pay(
         period_start,
     )
     return amount, ("Festival Bonus" if amount > ZERO else "")
-
-
-def load_vp_supplement(data_dir: Path) -> dict[tuple[str, str], dict[str, str]]:
-    """Load variable pay adjustment inputs (Sales Incentive / Spot Award)."""
-    for candidate in (data_dir / "variable_pay_supplement.csv", Path("data/csv/variable_pay_supplement.csv")):
-        if candidate.exists():
-            rows = read_rows(candidate)
-            return {(row["run_id"], row["employee_id"]): row for row in rows}
-    return {}
-
-
-def load_loan_schedule(data_dir: Path) -> dict[tuple[str, str], Decimal]:
-    """Load loan EMI deduction inputs."""
-    for candidate in (data_dir / "loan_repayment_schedule.csv", Path("data/csv/loan_repayment_schedule.csv")):
-        if candidate.exists():
-            rows = read_rows(candidate)
-            return {(row["run_id"], row["employee_id"]): decimal(row["other_deductions"]) for row in rows}
-    return {}
-
 
 def calculate_rows(data_dir: Path) -> list[dict[str, str]]:
     attendance = read_rows(data_dir / "attendance.csv")
@@ -132,8 +100,6 @@ def calculate_rows(data_dir: Path) -> list[dict[str, str]]:
     rates = load_rates(data_dir)
     parameters = annual_parameters(data_dir)
     slab_cache: dict[str, list[tuple[Decimal, Decimal | None, Decimal]]] = {}
-    vp_supplement = load_vp_supplement(data_dir)
-    loan_schedule = load_loan_schedule(data_dir)
     outputs = []
 
     for run in read_rows(data_dir / "payroll_runs.csv"):
@@ -166,7 +132,7 @@ def calculate_rows(data_dir: Path) -> list[dict[str, str]]:
             monthly_fixed = sum(components.values(), ZERO)
             eligible = roles[role_id]["overtime_eligible"] == "Y"
             hours = sum((decimal(item["overtime_hours"]) for item in month_attendance), ZERO)
-            variable, vp_type = calculate_variable_pay(run, employee_id, monthly_fixed, reviews, employee, roles[role_id], vp_supplement)
+            variable, vp_type = calculate_variable_pay(run, employee_id, monthly_fixed, reviews, employee, roles[role_id])
             esi_eligible = employee["employment_type"] == "Permanent" and monthly_fixed <= rates["ESI_WAGE_LIMIT"]
             year_key = f"{period_end.year}-{period_end.month}"
             if year_key not in slab_cache:
@@ -184,8 +150,7 @@ def calculate_rows(data_dir: Path) -> list[dict[str, str]]:
                 slab_cache[year_key],
                 parameters,
             )
-            other_deductions = loan_schedule.get((run["run_id"], employee_id), ZERO)
-            total = money(result["total_deductions"] + other_deductions)
+            other_deductions = ZERO
             outputs.append({
                 "run_id": run["run_id"],
                 "employee_id": employee_id,
@@ -210,8 +175,8 @@ def calculate_rows(data_dir: Path) -> list[dict[str, str]]:
                 "professional_tax": str(result["professional_tax"]),
                 "tds": str(result["tds"]),
                 "other_deductions": str(other_deductions),
-                "total_deductions": str(total),
-                "net_pay": str(money(result["gross_pay"] - total)),
+                "total_deductions": str(result["total_deductions"]),
+                "net_pay": str(result["net_pay"]),
             })
     return outputs
 

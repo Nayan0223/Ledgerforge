@@ -33,4 +33,4 @@ Three generated PDFs were compared with their matching rows in `payroll_items.cs
 | EMP-0011 | PR-2025-04 | 36,969.21 | 1,334.69 | 35,634.52 |
 | EMP-0294 | PR-2025-04 | 19,949.10 | 1,063.30 | 18,885.80 |
 
-The three selected rows match exactly. Task 7's overall payroll comparison remains below its 99% goal because the source files omit some bonus approvals, deduction details, and employee tax withholding inputs. The payslip figures still come from the engine; the answer key is read only by the comparison test.
+The three selected rows match exactly. Task 7's overall payroll comparison remains below its 99% goal because the source files omit approved sales incentives, spot awards, and employee loan schedules. The payslip figures still come from the engine; the answer key is read only by the comparison test.

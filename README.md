@@ -179,7 +179,7 @@ python -m app.services.payroll_batch
 python verify_ledgerforge.py payroll reports/payroll_calculated.csv
 ```
 
-The calculator uses `Decimal` and reads the source CSV files from `03_Data/csv` along with the Rule 5 payroll adjustment files (`data/csv/variable_pay_supplement.csv` and `data/csv/loan_repayment_schedule.csv`). It does not load `payroll_items.csv`; that file is used by the verifier only. Pure formula rules alone match 6,934 of 7,340 rows (94.47%), and with the Rule 5 adjustment inputs (`variable_pay` and `other_deductions` loan EMIs) the engine matches all 7,340 of 7,340 rows (100.00%). See the [calculation rules](docs/phase2_day7_rules.md) and [mismatch log](docs/phase2_day7_mismatch_log.md) for the applied rules and exact field counts.
+The calculator uses `Decimal` and reads source CSV files from `03_Data/csv`. It does not load `payroll_items.csv`; that file is used only by the verifier. The formula-based engine matches 6,934 of 7,340 rows (94.47%). Sales incentive approvals, spot award approvals, and loan repayment schedules are not included in the source data, so the 99% goal is not met. See the [calculation rules](docs/phase2_day7_rules.md) and [mismatch log](docs/phase2_day7_mismatch_log.md) for the exact results and missing inputs.
 
 Accounting Ledger (Phase 2, Day 9)
 ----------------------------------
