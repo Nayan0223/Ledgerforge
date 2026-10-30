@@ -16,6 +16,8 @@ from app.models import (
     Role,
     Employee,
     EmployeeAssignment,
+    Invoice,
+    InvoicePayment,
     SalaryComponent,
     SalaryRevision,
     SalaryStructure,
@@ -586,14 +588,178 @@ def post_payroll_run(data_dir: Path, db_path: Path, export_dir: Path, run_id: st
         return verify_export(export_dir)
 
 
+def invoice_journal_lines(invoice: dict[str, str], items: list[dict[str, str]]) -> list[dict]:
+    revenue = Counter()
+    for item in items:
+        revenue[item["revenue_account"]] += amount(item["amount"])
+    subtotal = amount(invoice["subtotal"])
+    if not revenue or sum(revenue.values(), Decimal("0.00")) != subtotal:
+        raise ValueError(f"Invoice {invoice['invoice_id']} item totals do not match its subtotal")
+    lines = [{
+        "account_code": "1100",
+        "debit": amount(invoice["total_amount"]),
+        "credit": Decimal("0"),
+        "line_description": f"Accounts receivable - {invoice['invoice_number']}",
+    }]
+    lines.extend({
+        "account_code": account,
+        "debit": Decimal("0"),
+        "credit": total,
+        "line_description": f"Invoice revenue - {invoice['invoice_number']}",
+    } for account, total in sorted(revenue.items()) if total > 0)
+    gst = amount(invoice["gst_amount"])
+    if gst > 0:
+        lines.append({
+            "account_code": "2200",
+            "debit": Decimal("0"),
+            "credit": gst,
+            "line_description": f"Output GST - {invoice['invoice_number']}",
+        })
+    return lines
+
+
+def post_invoice_history(data_dir: Path, db_path: Path, export_dir: Path, receivables_path: Path, as_of: str) -> bool:
+    date.fromisoformat(as_of)
+    db_path.parent.mkdir(parents=True, exist_ok=True)
+    receivables_path.parent.mkdir(parents=True, exist_ok=True)
+    with (data_dir / "clients.csv").open(newline="", encoding="utf-8-sig") as source:
+        clients = {row["client_id"]: row for row in csv.DictReader(source)}
+    with (data_dir / "invoices.csv").open(newline="", encoding="utf-8-sig") as source:
+        invoices = list(csv.DictReader(source))
+    with (data_dir / "invoice_items.csv").open(newline="", encoding="utf-8-sig") as source:
+        items_by_invoice = {}
+        for item in csv.DictReader(source):
+            items_by_invoice.setdefault(item["invoice_id"], []).append(item)
+    with (data_dir / "invoice_payments.csv").open(newline="", encoding="utf-8-sig") as source:
+        payments = list(csv.DictReader(source))
+
+    invoice_sources = {row["invoice_id"] for row in invoices}
+    eligible_invoices = [
+        row for row in invoices
+        if row["status"] not in {"DRAFT", "CANCELLED"} and row["invoice_date"] <= as_of
+    ]
+    eligible_payments = [row for row in payments if row["payment_date"] <= as_of]
+    receivables = Counter()
+    invoice_counts = Counter()
+    oldest_due_dates = {}
+    for row in invoices:
+        if row["status"] in {"DRAFT", "CANCELLED"} or row["invoice_date"] > as_of:
+            continue
+        balance = amount(row["balance_due"])
+        if balance <= 0:
+            continue
+        client_id = row["client_id"]
+        receivables[client_id] += balance
+        invoice_counts[client_id] += 1
+        due_date = row["due_date"]
+        oldest_due_dates[client_id] = min(oldest_due_dates.get(client_id, due_date), due_date)
+    expected_open_balance = sum(receivables.values(), Decimal("0.00"))
+
+    with sqlite3.connect(db_path) as db:
+        create_ledger_tables(db)
+        load_chart_of_accounts(db, data_dir)
+        for invoice in eligible_invoices:
+            source_id = invoice["invoice_id"]
+            if _ledger_source_exists(db, "SALES_INVOICE", source_id):
+                continue
+            lines = invoice_journal_lines(invoice, items_by_invoice.get(source_id, []))
+            create_journal_entry(
+                db, lines, invoice["invoice_date"], f"Sales invoice {invoice['invoice_number']}",
+                "SALES_INVOICE", source_id, created_by=invoice.get("created_by") or "LEDGERFORGE",
+            )
+        for payment in eligible_payments:
+            if payment["invoice_id"] not in invoice_sources:
+                raise ValueError(f"Payment {payment['payment_id']} refers to a missing invoice")
+            if _ledger_source_exists(db, "CUSTOMER_PAYMENT", payment["payment_id"]):
+                continue
+            invoice = next(row for row in invoices if row["invoice_id"] == payment["invoice_id"])
+            bank_account = "1002" if payment["payment_mode"] == "CASH" else "1001"
+            value = amount(payment["amount"])
+            create_journal_entry(
+                db,
+                [
+                    {"account_code": bank_account, "debit": value, "credit": 0, "line_description": f"Customer receipt - {invoice['invoice_number']}"},
+                    {"account_code": "1100", "debit": 0, "credit": value, "line_description": f"Receivable settled - {invoice['invoice_number']}"},
+                ],
+                payment["payment_date"],
+                f"Payment {payment['payment_id']} for {invoice['invoice_number']}",
+                "CUSTOMER_PAYMENT", payment["payment_id"],
+                created_by=payment.get("received_by") or "LEDGERFORGE",
+            )
+
+        invoice_entries = {
+            row[1]: row[0]
+            for row in db.execute("SELECT entry_id, source_id FROM journal_entries WHERE source_type = 'SALES_INVOICE'")
+        }
+        payment_entries = {
+            row[1]: row[0]
+            for row in db.execute("SELECT entry_id, source_id FROM journal_entries WHERE source_type = 'CUSTOMER_PAYMENT'")
+        }
+
+        posted_invoice_ids = {
+            row[0] for row in db.execute("SELECT source_id FROM journal_entries WHERE source_type = 'SALES_INVOICE'")
+        }
+        posted_draft_or_cancelled = posted_invoice_ids & {
+            row["invoice_id"] for row in invoices if row["status"] in {"DRAFT", "CANCELLED"}
+        }
+        missing_invoice_posts = {row["invoice_id"] for row in eligible_invoices} - posted_invoice_ids
+        actual_open_balance = account_balance(db, "1100", as_of)
+        passed = not posted_draft_or_cancelled and not missing_invoice_posts and actual_open_balance == expected_open_balance
+        counts = export_ledger(db, export_dir)
+        with receivables_path.open("w", newline="", encoding="utf-8") as output:
+            writer = csv.writer(output, lineterminator="\n")
+            writer.writerow(["client_id", "client_name", "open_invoice_count", "balance_due", "oldest_due_date"])
+            for client_id in sorted(receivables, key=lambda key: (-receivables[key], clients[key]["client_name"])):
+                writer.writerow([
+                    client_id,
+                    clients[client_id]["client_name"],
+                    invoice_counts[client_id],
+                    f"{receivables[client_id]:.2f}",
+                    oldest_due_dates[client_id],
+                ])
+        print("Posted sales invoices:", len(eligible_invoices), "of", len(invoices))
+        print("Posted customer payments:", len(eligible_payments), "of", len(payments))
+        print("Check 3 - Draft/cancelled invoices excluded:", "PASS" if not posted_draft_or_cancelled else "FAIL")
+        print("Check 3 - Every eligible invoice posted:", "PASS" if not missing_invoice_posts else "FAIL")
+        print(f"Check 3 - Receivable account 1100: {actual_open_balance:.2f}")
+        print(f"Check 3 - Open invoice balances: {expected_open_balance:.2f}")
+        print("Check 3 - Ledger receivable equals open invoices:", "PASS" if actual_open_balance == expected_open_balance else "FAIL")
+        rows = [
+            [client_id, clients[client_id]["client_name"], invoice_counts[client_id], f"{receivables[client_id]:.2f}"]
+            for client_id in sorted(receivables, key=lambda key: (-receivables[key], clients[key]["client_name"]))[:3]
+        ]
+        print(tabulate(rows, headers=["Client", "Name", "Open invoices", "Balance due"], tablefmt="github", disable_numparse=True))
+        print("Exported ledger tables:", counts)
+        print("Receivables CSV:", receivables_path)
+    with SessionLocal() as app_db:
+        for invoice_id, entry_id in invoice_entries.items():
+            invoice_record = app_db.get(Invoice, invoice_id)
+            if invoice_record is not None:
+                invoice_record.ledger_entry_id = entry_id
+        for payment_id, entry_id in payment_entries.items():
+            payment_record = app_db.get(InvoicePayment, payment_id)
+            if payment_record is not None:
+                payment_record.ledger_entry_id = entry_id
+        app_db.commit()
+    return passed
+
+
+def _ledger_source_exists(db: sqlite3.Connection, source_type: str, source_id: str) -> bool:
+    return db.execute(
+        "SELECT 1 FROM journal_entries WHERE source_type = ? AND source_id = ?",
+        (source_type, source_id),
+    ).fetchone() is not None
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("mode", nargs="?", choices=("payroll", "checks", "ledger", "balance", "reverse"))
+    parser.add_argument("mode", nargs="?", choices=("payroll", "checks", "ledger", "invoices", "balance", "reverse"))
     parser.add_argument("candidate", nargs="?")
     parser.add_argument("--answer-key", type=Path, default=Path("03_Data/csv/payroll_items.csv"))
     parser.add_argument("--data", type=Path)
     parser.add_argument("--db", type=Path, default=Path("03_Data/phase2_day9_ledger_run.db"))
     parser.add_argument("--export", type=Path, default=Path("03_Data/your_export"))
+    parser.add_argument("--receivables-output", type=Path, default=Path("reports/phase2_day10_receivables.csv"))
     parser.add_argument("--run", default="PR-2025-04")
     parser.add_argument("--account")
     parser.add_argument("--as-of")
@@ -613,6 +779,14 @@ if __name__ == "__main__":
         elif arguments.mode == "ledger":
             success = post_payroll_run(
                 arguments.data or Path("03_Data/csv"), arguments.db, arguments.export, arguments.run
+            )
+        elif arguments.mode == "invoices":
+            success = post_invoice_history(
+                arguments.data or Path("03_Data/csv"),
+                arguments.db,
+                arguments.export,
+                arguments.receivables_output,
+                arguments.as_of or "2026-09-30",
             )
         elif arguments.mode == "balance":
             if not arguments.account or not arguments.as_of:

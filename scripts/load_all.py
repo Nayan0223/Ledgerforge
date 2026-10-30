@@ -11,12 +11,16 @@ from app.database import Base, SessionLocal, engine
 from app.models import (
     Department,
     AttendanceRecord,
+    Client,
     Employee,
     EmployeeAssignment,
     Holiday,
     LeaveBalance,
     LeaveRequest,
     LeaveType,
+    Invoice,
+    InvoiceItem,
+    InvoicePayment,
     Role,
     SalaryComponent,
     SalaryRevision,
@@ -275,6 +279,89 @@ def load_leave_requests(csv_path: Path, db) -> int:
     return len(df)
 
 
+def load_clients(csv_path: Path, db) -> int:
+    df = pd.read_csv(csv_path, dtype=str)
+    for r in df.to_dict("records"):
+        db.merge(Client(
+            client_id=parse_str(r["client_id"]),
+            client_name=parse_str(r["client_name"]),
+            industry=parse_str(r.get("industry")),
+            city=parse_str(r.get("city")),
+            state_or_region=parse_str(r.get("state_or_region")),
+            country=parse_str(r.get("country", "IN")) or "IN",
+            client_type=parse_str(r.get("client_type", "DOMESTIC")) or "DOMESTIC",
+            gst_registration=parse_str(r.get("gst_registration")),
+            payment_terms_days=int(parse_str(r.get("payment_terms_days")) or 30),
+            payment_behaviour=parse_str(r.get("payment_behaviour")),
+            primary_service_line=parse_str(r.get("primary_service_line", "4001")) or "4001",
+            contact_email=parse_str(r.get("contact_email")),
+            onboarded_on=parse_date(r.get("onboarded_on")),
+            is_active=str(r.get("is_active", "Y")).strip().upper() in ("Y", "YES", "TRUE", "1"),
+        ))
+    return len(df)
+
+
+def load_invoices(csv_path: Path, db) -> int:
+    df = pd.read_csv(csv_path, dtype=str)
+    for r in df.to_dict("records"):
+        source_status = parse_str(r.get("status", "DRAFT")) or "DRAFT"
+        status = "PART_PAID" if source_status == "PARTIALLY_PAID" else source_status
+        db.merge(Invoice(
+            invoice_id=parse_str(r["invoice_id"]),
+            invoice_number=parse_str(r["invoice_number"]),
+            client_id=parse_str(r["client_id"]),
+            invoice_date=parse_date(r["invoice_date"]),
+            due_date=parse_date(r["due_date"]),
+            service_line_account=parse_str(r["service_line_account"]),
+            currency=parse_str(r.get("currency", "INR")) or "INR",
+            subtotal=parse_decimal(r["subtotal"]),
+            gst_rate_percent=parse_decimal(r.get("gst_rate_percent", "0")),
+            gst_amount=parse_decimal(r.get("gst_amount", "0")),
+            total_amount=parse_decimal(r["total_amount"]),
+            amount_paid=parse_decimal(r.get("amount_paid", "0")),
+            balance_due=parse_decimal(r.get("balance_due", "0")),
+            status=status,
+            last_payment_date=parse_date(r.get("last_payment_date")),
+            po_number=parse_str(r.get("po_number")),
+            carried_in_from_prior_period=str(r.get("carried_in_from_prior_period", "N")).strip().upper() in ("Y", "YES", "TRUE", "1"),
+            created_by=parse_str(r.get("created_by", "LEDGERFORGE")) or "LEDGERFORGE",
+            ledger_entry_id=None,
+        ))
+    return len(df)
+
+
+def load_invoice_items(csv_path: Path, db) -> int:
+    df = pd.read_csv(csv_path, dtype=str)
+    for r in df.to_dict("records"):
+        db.merge(InvoiceItem(
+            invoice_item_id=parse_str(r["invoice_item_id"]),
+            invoice_id=parse_str(r["invoice_id"]),
+            line_no=int(r["line_no"]),
+            description=parse_str(r["description"]),
+            quantity=parse_decimal(r["quantity"]),
+            unit_price=parse_decimal(r["unit_price"]),
+            amount=parse_decimal(r["amount"]),
+            revenue_account=parse_str(r["revenue_account"]),
+        ))
+    return len(df)
+
+
+def load_invoice_payments(csv_path: Path, db) -> int:
+    df = pd.read_csv(csv_path, dtype=str)
+    for r in df.to_dict("records"):
+        db.merge(InvoicePayment(
+            payment_id=parse_str(r["payment_id"]),
+            invoice_id=parse_str(r["invoice_id"]),
+            payment_date=parse_date(r["payment_date"]),
+            amount=parse_decimal(r["amount"]),
+            payment_mode=parse_str(r.get("payment_mode", "OTHER")) or "OTHER",
+            reference_no=parse_str(r.get("reference_no")),
+            received_by=parse_str(r.get("received_by", "LEDGERFORGE")) or "LEDGERFORGE",
+            ledger_entry_id=None,
+        ))
+    return len(df)
+
+
 def load_attendance_chunks(csv_path: Path, db, chunksize: int = 5000) -> int:
     count = 0
     for chunk in pd.read_csv(csv_path, dtype=str, chunksize=chunksize):
@@ -300,6 +387,7 @@ def load_attendance_chunks(csv_path: Path, db, chunksize: int = 5000) -> int:
 def load_all_data():
     Base.metadata.create_all(engine)
     data_dir = Path(settings.data_dir)
+    invoice_data_dir = Path(settings.invoice_data_dir)
 
     tables_spec = [
         ("departments.csv", "departments", load_departments, Department),
@@ -328,6 +416,10 @@ def load_all_data():
         try:
             db.query(SalaryStructure).delete()
             db.query(SalaryRevision).delete()
+            db.query(InvoicePayment).delete()
+            db.query(InvoiceItem).delete()
+            db.query(Invoice).delete()
+            db.query(Client).delete()
             db.query(LeaveRequest).delete()
             db.query(AttendanceRecord).delete()
             db.query(LeaveBalance).delete()
@@ -362,6 +454,25 @@ def load_all_data():
                     actual_count,
                     status
                 ])
+
+            invoice_tables = [
+                ("clients.csv", "clients", load_clients, Client),
+                ("invoices.csv", "invoices", load_invoices, Invoice),
+                ("invoice_items.csv", "invoice_items", load_invoice_items, InvoiceItem),
+                ("invoice_payments.csv", "invoice_payments", load_invoice_payments, InvoicePayment),
+            ]
+            for filename, table_name, loader_func, model_cls in invoice_tables:
+                filepath = invoice_data_dir / filename
+                if not filepath.exists():
+                    report.append([table_name, "-", 0, 0, "SKIPPED"])
+                    continue
+                with filepath.open("r", encoding="utf-8") as csv_file:
+                    expected_count = max(0, sum(1 for _ in csv_file) - 1)
+                loaded_count = loader_func(filepath, db)
+                db.flush()
+                actual_count = db.query(model_cls).count()
+                status = "MATCH" if actual_count == expected_count else "MISMATCH"
+                report.append([table_name, expected_count, loaded_count, actual_count, status])
 
             db.commit()
             print("\nTransaction committed successfully!\n")

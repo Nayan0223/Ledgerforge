@@ -120,6 +120,18 @@ Run: `python verify_ledgerforge.py`
 
 Set `PAYROLL_DATA_DIR` in your local `.env` to the folder containing the payroll input CSV files. For local API practice, create a short-lived signed token with `python -m scripts.make_payslip_token EMP-0011`, then paste the printed token into Swagger's Authorize box. See [`docs/phase2_day8_payslips.md`](docs/phase2_day8_payslips.md) for the PDF sample, authorization details, and three-row comparison.
 
+### 7. Clients, Invoices & Payments
+- `POST/GET /clients` — Create and list clients.
+- `GET /clients/{client_id}` — View one client.
+- `POST/GET /invoices` — Create draft invoices and list invoices. Filter with `client_id`, `status`, and `as_of`.
+- `GET /invoices/{invoice_id}` — View invoice items, GST, payments, balance, and posting IDs.
+- `POST /invoices/{invoice_id}/send` — Send a draft invoice and post it to the ledger.
+- `POST /invoices/{invoice_id}/payments` — Record a full or partial payment and post it to the ledger.
+- `POST /invoices/{invoice_id}/cancel` — Cancel a draft without posting, or reverse an unpaid sent invoice.
+- `GET /receivables` — List open invoice balances by client.
+
+See [`docs/phase2_day10_invoices.md`](docs/phase2_day10_invoices.md) for GST and posting rules, example requests, cancellation behavior, and Check 3 results.
+
 The CSV loader imports attendance in 5,000-row chunks. Weekdays are Monday through Friday; Saturday and Sunday are non-working days. A leave day is counted only on a weekday that is not a global or employee-state holiday. Leave requests support half days (`half_day=true`, `half_day_period=AM|PM`). An arrival after shift start is late (no grace period). A missing checkout is retained for review and credits zero worked minutes and no overtime; the clock-in can still count toward late arrivals.
 
 The sample data is intentionally small and hand-auditable. For September 2026, EMP0001 has 21 company working days, 17.5 present days, 1 WFH day, 1.5 absent days, 1 approved leave day, 3 late arrivals, 1.33 overtime hours, and 1 missing checkout. The leave request reduces the Casual Leave balance from 12 to 11 days.
@@ -166,6 +178,18 @@ python verify_ledgerforge.py reverse --entry JE-LEDGER-000001 --date 2025-05-01 
 
 The April 2025 Task 7 payroll posting balances at INR 54,526,366.74 on both sides. Its 5003 bonus total differs from the official journal because some bonus approval inputs are missing from the Task 7 source files; the ledger comparison prints this difference rather than changing the engine's figures.
 
+### Invoices and Receivables (Phase 2, Day 10)
+
+The invoice loader imports `clients.csv`, `invoices.csv`, `invoice_items.csv`, and `invoice_payments.csv` from `03_Data/csv`. Create and send invoices through the API, or post the supplied invoice history and reconcile receivables with:
+
+```bash
+python verify_ledgerforge.py invoices --data 03_Data/csv --db 03_Data/phase2_day9_ledger_run.db --export 03_Data/your_export --as-of 2026-09-30 --receivables-output reports/phase2_day10_receivables.csv
+```
+
+The posting debits accounts receivable (1100), credits service income (4001–4004), and credits output GST payable (2200). A receipt debits bank (1001), or cash (1002), and credits receivables (1100). Draft invoices are not posted. Cancelling a draft leaves the ledger untouched. Cancelling a sent invoice with no payments posts a reversal; an invoice with payments requires a credit note and refund workflow.
+
+The supplied history posts 738 of 743 invoices and all 709 customer payments. At 2026-09-30 the ledger's account 1100 and invoice balances both equal INR 139,394,278.00. The reconciliation evidence and client receivables export are in [`reports/phase2_day10_receivables.csv`](reports/phase2_day10_receivables.csv); implementation and API examples are in [`docs/phase2_day10_invoices.md`](docs/phase2_day10_invoices.md).
+
 ---
 
 ## Key Design Decisions & "Think For Yourself" Insights
@@ -194,7 +218,7 @@ Run all tests with:
 pytest -v
 ```
 
-Includes 43 automated tests spanning:
+Includes 49 automated tests spanning:
 - Health check and department lookups.
 - Employee pagination, search, department filters, and privacy masking.
 - Validation rejection (422) for bad emails, empty names, and non-existent departments.
@@ -204,3 +228,4 @@ Includes 43 automated tests spanning:
 - Exact boundaryV-date verification (Dec 31 vs Jan 1).
 - Decimal financial arithmetic (no floating point errors).
 - Payroll rules, payslip calculations, PDF generation, and owner/HR access checks.
+- Invoice GST, posting, cancellations, payments, and receivables reconciliation.

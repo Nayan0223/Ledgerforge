@@ -310,3 +310,106 @@ class SalaryStructure(Base):
     employee: Mapped["Employee"] = relationship(back_populates="salary_structures")
     component: Mapped["SalaryComponent"] = relationship()
     revision: Mapped["SalaryRevision"] = relationship(back_populates="structures")
+
+
+class Client(Base):
+    __tablename__ = "clients"
+    __table_args__ = (
+        CheckConstraint("payment_terms_days >= 0", name="ck_clients_payment_terms_nonnegative"),
+        CheckConstraint("is_active IN (0, 1)", name="ck_clients_active_boolean"),
+    )
+
+    client_id: Mapped[str] = mapped_column(String(20), primary_key=True)
+    client_name: Mapped[str] = mapped_column(String(200), nullable=False)
+    industry: Mapped[str | None] = mapped_column(String(100), nullable=True)
+    city: Mapped[str | None] = mapped_column(String(80), nullable=True)
+    state_or_region: Mapped[str | None] = mapped_column(String(100), nullable=True)
+    country: Mapped[str] = mapped_column(String(2), nullable=False, default="IN")
+    client_type: Mapped[str] = mapped_column(String(20), nullable=False, default="DOMESTIC")
+    gst_registration: Mapped[str | None] = mapped_column(String(30), nullable=True)
+    payment_terms_days: Mapped[int] = mapped_column(nullable=False, default=30)
+    payment_behaviour: Mapped[str | None] = mapped_column(String(30), nullable=True)
+    primary_service_line: Mapped[str] = mapped_column(String(10), nullable=False, default="4001")
+    contact_email: Mapped[str | None] = mapped_column(String(255), nullable=True)
+    onboarded_on: Mapped[date | None] = mapped_column(Date, nullable=True)
+    is_active: Mapped[bool] = mapped_column(nullable=False, default=True)
+
+    invoices: Mapped[list["Invoice"]] = relationship(back_populates="client")
+
+
+class Invoice(Base):
+    __tablename__ = "invoices"
+    __table_args__ = (
+        CheckConstraint("due_date >= invoice_date", name="ck_invoices_due_after_issue"),
+        CheckConstraint("subtotal >= 0 AND gst_amount >= 0 AND total_amount >= 0", name="ck_invoices_amounts_nonnegative"),
+        CheckConstraint("amount_paid >= 0 AND balance_due >= 0", name="ck_invoices_balances_nonnegative"),
+        CheckConstraint("amount_paid + balance_due = total_amount OR (status IN ('DRAFT', 'CANCELLED') AND amount_paid = 0 AND balance_due = 0)", name="ck_invoices_paid_plus_due"),
+        CheckConstraint("status IN ('DRAFT', 'SENT', 'PART_PAID', 'PAID', 'OVERDUE', 'CANCELLED')", name="ck_invoices_status"),
+        Index("ix_invoices_client_status", "client_id", "status"),
+        Index("ix_invoices_due_status", "due_date", "status"),
+    )
+
+    invoice_id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    invoice_number: Mapped[str] = mapped_column(String(40), unique=True, nullable=False)
+    client_id: Mapped[str] = mapped_column(ForeignKey("clients.client_id"), nullable=False)
+    invoice_date: Mapped[date] = mapped_column(Date, nullable=False)
+    due_date: Mapped[date] = mapped_column(Date, nullable=False)
+    service_line_account: Mapped[str] = mapped_column(String(10), nullable=False)
+    currency: Mapped[str] = mapped_column(String(3), nullable=False, default="INR")
+    subtotal: Mapped[Decimal] = mapped_column(Numeric(14, 2), nullable=False)
+    gst_rate_percent: Mapped[Decimal] = mapped_column(Numeric(5, 2), nullable=False, default=Decimal("0"))
+    gst_amount: Mapped[Decimal] = mapped_column(Numeric(14, 2), nullable=False, default=Decimal("0"))
+    total_amount: Mapped[Decimal] = mapped_column(Numeric(14, 2), nullable=False)
+    amount_paid: Mapped[Decimal] = mapped_column(Numeric(14, 2), nullable=False, default=Decimal("0"))
+    balance_due: Mapped[Decimal] = mapped_column(Numeric(14, 2), nullable=False)
+    status: Mapped[str] = mapped_column(String(20), nullable=False, default="DRAFT")
+    last_payment_date: Mapped[date | None] = mapped_column(Date, nullable=True)
+    po_number: Mapped[str | None] = mapped_column(String(80), nullable=True)
+    carried_in_from_prior_period: Mapped[bool] = mapped_column(nullable=False, default=False)
+    created_by: Mapped[str] = mapped_column(String(36), nullable=False, default="LEDGERFORGE")
+    created_at: Mapped[datetime] = mapped_column(DateTime, server_default=func.now(), nullable=False)
+    ledger_entry_id: Mapped[str | None] = mapped_column(String(36), nullable=True)
+    cancellation_entry_id: Mapped[str | None] = mapped_column(String(36), nullable=True)
+
+    client: Mapped["Client"] = relationship(back_populates="invoices")
+    items: Mapped[list["InvoiceItem"]] = relationship(back_populates="invoice", cascade="all, delete-orphan", order_by="InvoiceItem.line_no")
+    payments: Mapped[list["InvoicePayment"]] = relationship(back_populates="invoice", cascade="all, delete-orphan", order_by="InvoicePayment.payment_date")
+
+
+class InvoiceItem(Base):
+    __tablename__ = "invoice_items"
+    __table_args__ = (
+        UniqueConstraint("invoice_id", "line_no", name="uq_invoice_items_invoice_line"),
+        CheckConstraint("quantity > 0", name="ck_invoice_items_quantity_positive"),
+        CheckConstraint("unit_price >= 0 AND amount >= 0", name="ck_invoice_items_amounts_nonnegative"),
+    )
+
+    invoice_item_id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    invoice_id: Mapped[str] = mapped_column(ForeignKey("invoices.invoice_id", ondelete="CASCADE"), nullable=False)
+    line_no: Mapped[int] = mapped_column(nullable=False)
+    description: Mapped[str] = mapped_column(String(300), nullable=False)
+    quantity: Mapped[Decimal] = mapped_column(Numeric(12, 2), nullable=False)
+    unit_price: Mapped[Decimal] = mapped_column(Numeric(14, 2), nullable=False)
+    amount: Mapped[Decimal] = mapped_column(Numeric(14, 2), nullable=False)
+    revenue_account: Mapped[str] = mapped_column(String(10), nullable=False)
+
+    invoice: Mapped["Invoice"] = relationship(back_populates="items")
+
+
+class InvoicePayment(Base):
+    __tablename__ = "invoice_payments"
+    __table_args__ = (
+        CheckConstraint("amount > 0", name="ck_invoice_payments_amount_positive"),
+        Index("ix_invoice_payments_invoice_date", "invoice_id", "payment_date"),
+    )
+
+    payment_id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    invoice_id: Mapped[str] = mapped_column(ForeignKey("invoices.invoice_id"), nullable=False)
+    payment_date: Mapped[date] = mapped_column(Date, nullable=False)
+    amount: Mapped[Decimal] = mapped_column(Numeric(14, 2), nullable=False)
+    payment_mode: Mapped[str] = mapped_column(String(30), nullable=False)
+    reference_no: Mapped[str | None] = mapped_column(String(100), nullable=True)
+    received_by: Mapped[str] = mapped_column(String(36), nullable=False, default="LEDGERFORGE")
+    ledger_entry_id: Mapped[str | None] = mapped_column(String(36), nullable=True)
+
+    invoice: Mapped["Invoice"] = relationship(back_populates="payments")

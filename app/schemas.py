@@ -263,6 +263,128 @@ class MonthlyAttendanceSummary(BaseModel):
     missing_checkout_days: int
 
 
+InvoiceStatus = Literal["DRAFT", "SENT", "PART_PAID", "PAID", "OVERDUE", "CANCELLED"]
+
+
+class ClientCreate(BaseModel):
+    client_id: str | None = Field(None, min_length=1, max_length=20)
+    client_name: str = Field(min_length=1, max_length=200)
+    industry: str | None = Field(None, max_length=100)
+    city: str | None = Field(None, max_length=80)
+    state_or_region: str | None = Field(None, max_length=100)
+    country: str = Field(default="IN", min_length=2, max_length=2)
+    client_type: Literal["DOMESTIC", "INTERNATIONAL"] = "DOMESTIC"
+    gst_registration: str | None = Field(None, max_length=30)
+    payment_terms_days: int = Field(default=30, ge=0, le=365)
+    payment_behaviour: str | None = Field(None, max_length=30)
+    primary_service_line: str = Field(default="4001", min_length=4, max_length=10)
+    contact_email: EmailStr | None = None
+    onboarded_on: date | None = None
+    is_active: bool = True
+
+
+class ClientOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    client_id: str
+    client_name: str
+    industry: str | None
+    city: str | None
+    state_or_region: str | None
+    country: str
+    client_type: str
+    gst_registration: str | None
+    payment_terms_days: int
+    payment_behaviour: str | None
+    primary_service_line: str
+    contact_email: str | None
+    onboarded_on: date | None
+    is_active: bool
+
+
+class InvoiceItemCreate(BaseModel):
+    description: str = Field(min_length=1, max_length=300)
+    quantity: Decimal = Field(gt=0, max_digits=12, decimal_places=2)
+    unit_price: Decimal = Field(ge=0, max_digits=14, decimal_places=2)
+    revenue_account: str | None = Field(None, min_length=4, max_length=10)
+
+
+class InvoiceItemOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    invoice_item_id: str
+    line_no: int
+    description: str
+    quantity: Decimal
+    unit_price: Decimal
+    amount: Decimal
+    revenue_account: str
+
+
+class InvoicePaymentCreate(BaseModel):
+    payment_date: date
+    amount: Decimal = Field(gt=0, max_digits=14, decimal_places=2)
+    payment_mode: Literal["BANK_TRANSFER", "NEFT", "RTGS", "UPI", "CHEQUE", "CASH", "OTHER"]
+    reference_no: str | None = Field(None, max_length=100)
+    received_by: str = Field(default="LEDGERFORGE", min_length=1, max_length=36)
+
+
+class InvoicePaymentOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    payment_id: str
+    invoice_id: str
+    payment_date: date
+    amount: Decimal
+    payment_mode: str
+    reference_no: str | None
+    received_by: str
+    ledger_entry_id: str | None
+
+
+class InvoiceCreate(BaseModel):
+    client_id: str
+    invoice_date: date
+    due_date: date | None = None
+    gst_rate_percent: Decimal | None = Field(default=None, ge=0, le=100, max_digits=5, decimal_places=2)
+    po_number: str | None = Field(None, max_length=80)
+    items: list[InvoiceItemCreate] = Field(min_length=1)
+
+
+class InvoiceOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    invoice_id: str
+    invoice_number: str
+    client_id: str
+    invoice_date: date
+    due_date: date
+    service_line_account: str
+    currency: str
+    subtotal: Decimal
+    gst_rate_percent: Decimal
+    gst_amount: Decimal
+    total_amount: Decimal
+    amount_paid: Decimal
+    balance_due: Decimal
+    status: InvoiceStatus
+    last_payment_date: date | None
+    po_number: str | None
+    carried_in_from_prior_period: bool
+    ledger_entry_id: str | None
+    cancellation_entry_id: str | None
+    items: list[InvoiceItemOut]
+    payments: list[InvoicePaymentOut]
+
+
+class ReceivableClientOut(BaseModel):
+    client_id: str
+    client_name: str
+    open_invoice_count: int
+    balance_due: Decimal
+    oldest_due_date: date | None
+
+
 class PayslipOut(BaseModel):
     run_id: str
     employee_id: str
