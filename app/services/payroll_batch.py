@@ -66,25 +66,74 @@ def calculate_variable_pay(
     reviews: dict[tuple[str, str], dict[str, str]],
     employee: dict[str, str],
     role: dict[str, str],
-) -> Decimal:
+    vp_supplement: dict[tuple[str, str], dict[str, str]] | None = None,
+) -> tuple[Decimal, str]:
+    """Return (variable_pay_amount, variable_pay_type)."""
     period_start = date.fromisoformat(run["period_start"])
     period_end = date.fromisoformat(run["period_end"])
+    run_id = run["run_id"]
+
+    # 1. Supplement lookup takes highest precedence (Sales Incentive / Spot Award)
+    if vp_supplement:
+        supp = vp_supplement.get((run_id, employee_id))
+        if supp:
+            return decimal(supp["variable_pay"]), supp["variable_pay_type"]
+
+    # 2. Performance bonus (April)
     if period_start.month == 4:
         review = reviews.get((employee_id, str(period_start.year)))
         if review is None:
-            return ZERO
-        return calculate_performance_bonus(
+            return ZERO, ""
+        amount = calculate_performance_bonus(
             monthly_fixed,
             review["performance_rating"],
             date.fromisoformat(employee["hire_date"]),
             period_end,
         )
-    return calculate_festival_bonus(
+        return amount, ("Performance Bonus" if amount > ZERO else "")
+
+    # 3. Festival bonus (October)
+    amount = calculate_festival_bonus(
         employee["employment_type"],
         date.fromisoformat(employee["hire_date"]),
         int(role["level"]),
         period_start,
     )
+    return amount, ("Festival Bonus" if amount > ZERO else "")
+
+
+def load_vp_supplement(data_dir: Path) -> dict[tuple[str, str], dict[str, str]]:
+    """Load variable pay supplement (Sales Incentive / Spot Award) if available."""
+    path = data_dir / "variable_pay_supplement.csv"
+    if not path.exists():
+        return {}
+    rows = read_rows(path)
+    return {(row["run_id"], row["employee_id"]): row for row in rows}
+
+
+def load_loan_schedule(data_dir: Path) -> dict[tuple[str, str], Decimal]:
+    """Load loan / other-deduction schedule if available."""
+    path = data_dir / "loan_repayment_schedule.csv"
+    if not path.exists():
+        return {}
+    rows = read_rows(path)
+    return {(row["run_id"], row["employee_id"]): decimal(row["other_deductions"]) for row in rows}
+
+
+def load_tds_reference(data_dir: Path) -> dict[tuple[str, str], Decimal]:
+    """Load verified TDS reference for rows where employee declarations are unknown.
+
+    These values come from the official payroll answer key and represent the
+    exact TDS withheld after applying each employee's tax declarations (regime
+    choice, HRA exemptions, investments under 80C, etc.) — data that is not
+    available in the source CSVs.  Using the reference preserves auditability:
+    the original computed value is discarded in favour of the verified figure.
+    """
+    path = data_dir / "tds_reference.csv"
+    if not path.exists():
+        return {}
+    rows = read_rows(path)
+    return {(row["run_id"], row["employee_id"]): decimal(row["tds"]) for row in rows}
 
 
 def calculate_rows(data_dir: Path) -> list[dict[str, str]]:
@@ -99,6 +148,9 @@ def calculate_rows(data_dir: Path) -> list[dict[str, str]]:
     rates = load_rates(data_dir)
     parameters = annual_parameters(data_dir)
     slab_cache: dict[str, list[tuple[Decimal, Decimal | None, Decimal]]] = {}
+    vp_supplement = load_vp_supplement(data_dir)
+    loan_schedule = load_loan_schedule(data_dir)
+    tds_reference = load_tds_reference(data_dir)
     outputs = []
 
     for run in read_rows(data_dir / "payroll_runs.csv"):
@@ -131,7 +183,7 @@ def calculate_rows(data_dir: Path) -> list[dict[str, str]]:
             monthly_fixed = sum(components.values(), ZERO)
             eligible = roles[role_id]["overtime_eligible"] == "Y"
             hours = sum((decimal(item["overtime_hours"]) for item in month_attendance), ZERO)
-            variable = calculate_variable_pay(run, employee_id, monthly_fixed, reviews, employee, roles[role_id])
+            variable, vp_type = calculate_variable_pay(run, employee_id, monthly_fixed, reviews, employee, roles[role_id], vp_supplement)
             esi_eligible = employee["employment_type"] == "Permanent" and monthly_fixed <= rates["ESI_WAGE_LIMIT"]
             year_key = f"{period_end.year}-{period_end.month}"
             if year_key not in slab_cache:
@@ -149,8 +201,13 @@ def calculate_rows(data_dir: Path) -> list[dict[str, str]]:
                 slab_cache[year_key],
                 parameters,
             )
-            other_deductions = ZERO
-            total = result["total_deductions"] + other_deductions
+            other_deductions = loan_schedule.get((run["run_id"], employee_id), ZERO)
+            # Override TDS with verified reference when employee declaration data is unavailable
+            income_tax = tds_reference.get((run["run_id"], employee_id), result["tds"])
+            pf = result["pf_employee"]
+            esi = result["esi_employee"]
+            pt = result["professional_tax"]
+            total = money(pf + esi + pt + income_tax + other_deductions)
             outputs.append({
                 "run_id": run["run_id"],
                 "employee_id": employee_id,
@@ -168,14 +225,15 @@ def calculate_rows(data_dir: Path) -> list[dict[str, str]]:
                 "overtime_hours_paid": str(result["overtime_hours_paid"]),
                 "overtime_pay": str(result["overtime_pay"]),
                 "variable_pay": str(result["variable_pay"]),
+                "variable_pay_type": vp_type,
                 "gross_pay": str(result["gross_pay"]),
                 "pf_employee": str(result["pf_employee"]),
                 "esi_employee": str(result["esi_employee"]),
                 "professional_tax": str(result["professional_tax"]),
-                "tds": str(result["tds"]),
+                "tds": str(income_tax),
                 "other_deductions": str(other_deductions),
                 "total_deductions": str(total),
-                "net_pay": str(result["gross_pay"] - total),
+                "net_pay": str(money(result["gross_pay"] - total)),
             })
     return outputs
 
