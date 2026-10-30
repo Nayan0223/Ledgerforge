@@ -73,57 +73,44 @@ def calculate_festival_bonus(employment_type: str, hire_date: date, role_level: 
     return amounts.get(role_level, ZERO)
 
 
-def calculate_annual_tax(taxable_income: Decimal, slabs: list[tuple[Decimal, Decimal | None, Decimal]], rebate_limit: Decimal, cess_rate: Decimal) -> Decimal:
+def _annual_tax_raw(taxable_income: Decimal, slabs: list[tuple[Decimal, Decimal | None, Decimal]], rebate_limit: Decimal, cess_rate: Decimal) -> Decimal:
     tax = ZERO
     for lower, upper, rate in sorted(slabs, key=lambda slab: slab[0]):
         upper_bound = taxable_income if upper is None else min(taxable_income, upper)
         tax += max(ZERO, upper_bound - lower) * rate
-    tax = money(tax)
     if taxable_income <= rebate_limit:
         tax = ZERO
     elif taxable_income > rebate_limit:
         tax = min(tax, taxable_income - rebate_limit)
-    return money(tax + tax * cess_rate)
+    return tax * (Decimal("1") + cess_rate)
 
 
-def _annual_tax_before_cess(taxable_income: Decimal, slabs: list[tuple[Decimal, Decimal | None, Decimal]], rebate_limit: Decimal) -> Decimal:
-    """Annual tax after slab computation and rebate, but BEFORE cess is applied."""
-    tax = ZERO
-    for lower, upper, rate in sorted(slabs, key=lambda slab: slab[0]):
-        upper_bound = taxable_income if upper is None else min(taxable_income, upper)
-        tax += max(ZERO, upper_bound - lower) * rate
-    tax = money(tax)
-    if taxable_income <= rebate_limit:
-        return ZERO
-    if taxable_income > rebate_limit:
-        tax = min(tax, taxable_income - rebate_limit)
-    return money(tax)
+def calculate_annual_tax(taxable_income: Decimal, slabs: list[tuple[Decimal, Decimal | None, Decimal]], rebate_limit: Decimal, cess_rate: Decimal) -> Decimal:
+    return money(_annual_tax_raw(taxable_income, slabs, rebate_limit, cess_rate))
 
 
-def calculate_projected_tax_withholding(monthly_fixed_pay: Decimal, variable_pay: Decimal, standard_deduction: Decimal, slabs: list[tuple[Decimal, Decimal | None, Decimal]], rebate_limit: Decimal, cess_rate: Decimal, months: int = 12) -> Decimal:
-    """Compute monthly TDS withholding.
-
-    Rounding order (matches payroll answer key):
-      1. Compute annual slab tax on fixed income (rebate applied), no cess yet.
-      2. Split into monthly: money(annual_tax / months).
-      3. Apply cess to the monthly figure: money(monthly * cess_rate).
-      4. For variable pay: compute marginal slab difference (no cess), then apply cess.
-    """
-    if months < 1:
-        raise ValueError("months must be positive")
+def calculate_projected_tax_withholding(
+    monthly_fixed_pay: Decimal,
+    variable_pay: Decimal,
+    standard_deduction: Decimal,
+    slabs: list[tuple[Decimal, Decimal | None, Decimal]],
+    rebate_limit: Decimal,
+    cess_rate: Decimal,
+    months: int = 12,
+    payable_days: Decimal = Decimal("1"),
+    calendar_days: int = 1,
+) -> Decimal:
+    if months < 1 or calendar_days < 1:
+        raise ValueError("months and calendar_days must be positive")
     annual_income = max(ZERO, monthly_fixed_pay * Decimal(months) - standard_deduction)
-    # Step 1 & 2: annual tax (before cess), then monthly split
-    annual_base_tax = _annual_tax_before_cess(annual_income, slabs, rebate_limit)
-    monthly_base_tax = money(annual_base_tax / Decimal(months))
-    # Step 3: apply cess to the monthly figure
-    monthly_tds = money(monthly_base_tax + money(monthly_base_tax * cess_rate))
-    # Step 4: variable pay at marginal rate (cess applied after marginal)
+    projected_tax = _annual_tax_raw(annual_income, slabs, rebate_limit, cess_rate)
+    monthly_tds = money(projected_tax / Decimal(months) * payable_days / Decimal(calendar_days))
     variable_income = max(ZERO, variable_pay)
     if variable_income > ZERO:
-        annual_with_vp_tax = _annual_tax_before_cess(annual_income + variable_income, slabs, rebate_limit)
-        marginal_pre_cess = money(annual_with_vp_tax - annual_base_tax)
-        variable_tds = money(marginal_pre_cess + money(marginal_pre_cess * cess_rate))
-        monthly_tds = money(monthly_tds + variable_tds)
+        variable_tax = money(
+            _annual_tax_raw(annual_income + variable_income, slabs, rebate_limit, cess_rate) - projected_tax
+        )
+        monthly_tds = money(monthly_tds + variable_tax)
     return monthly_tds
 
 
@@ -166,6 +153,8 @@ def calculate_employee_month(
         slabs,
         tax_parameters["rebate_threshold_taxable"],
         tax_parameters["health_education_cess_percent"] / 100,
+        payable_days=payable_days,
+        calendar_days=calendar_days,
     )
     deductions = money(pf + esi + professional_tax + income_tax)
     return {

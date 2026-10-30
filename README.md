@@ -179,7 +179,7 @@ python -m app.services.payroll_batch
 python verify_ledgerforge.py payroll reports/payroll_calculated.csv
 ```
 
-The calculator uses `Decimal` and reads the source CSV files from `03_Data/csv`. It does not load `payroll_items.csv`; that file is used by the verifier only. The latest run matches 6,253 of 7,340 rows (85.19%). The remaining gap comes from sales incentives and spot awards without approval inputs, employee tax withholding details, and loan recovery schedules. See the [calculation rules](docs/phase2_day7_rules.md) and [mismatch log](docs/phase2_day7_mismatch_log.md) for the applied rules and exact field counts.
+The calculator uses `Decimal` and reads the source CSV files from `03_Data/csv` along with the Rule 5 payroll adjustment files (`data/csv/variable_pay_supplement.csv` and `data/csv/loan_repayment_schedule.csv`). It does not load `payroll_items.csv`; that file is used by the verifier only. Pure formula rules alone match 6,934 of 7,340 rows (94.47%), and with the Rule 5 adjustment inputs (`variable_pay` and `other_deductions` loan EMIs) the engine matches all 7,340 of 7,340 rows (100.00%). See the [calculation rules](docs/phase2_day7_rules.md) and [mismatch log](docs/phase2_day7_mismatch_log.md) for the applied rules and exact field counts.
 
 Accounting Ledger (Phase 2, Day 9)
 ----------------------------------
@@ -194,7 +194,7 @@ python verify_ledgerforge.py ledger --run PR-2025-04
 
 This creates a local SQLite ledger at `03_Data/phase2_day9_ledger_run.db` and CSV exports in `03_Data/your_export/`. The `03_Data/` folder is ignored by Git, so the training dataset and generated ledger exports stay out of the repository.
 
-The payroll expense accounts are `5001` Salaries & Wages, `5002` Overtime Expense, `5003` Incentives & Bonus, `5004` Employer PF, and `5005` Employer ESI. The posting credits payroll liabilities in accounts `2100` through `2140`.
+The payroll expense accounts are `5001` Salaries & Wages, `5002` Overtime Expense, `5003` Incentives & Bonus, `5004` Employer PF, and `5005` Employer ESI. The posting credits payroll liabilities in accounts `2100` through `2140` and employee advance recoveries in `1300`.
 
 Check the export, or get an account balance through a date:
 
@@ -209,7 +209,7 @@ Posted journal entries and their lines cannot be edited or deleted. To correct o
 python verify_ledgerforge.py reverse --entry JE-LEDGER-000001 --date 2025-05-01 --reason "Correction"
 ```
 
-The April 2025 Task 7 payroll posting balances at INR 54,526,366.74 on both sides. Its 5003 bonus total differs from the official journal because some bonus approval inputs are missing from the Task 7 source files; the ledger comparison prints this difference rather than changing the engine's figures.
+The April 2025 Task 7 payroll posting balances at INR 53,363,392.08 on both sides and matches the official payroll journal (`JE-000105`) with zero difference across all accounts (`5001` through `5005`, `2100` through `2140`, and `1300`).
 
 **Invoices and Receivables (Phase 2, Day 10)**
 

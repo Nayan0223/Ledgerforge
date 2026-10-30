@@ -508,6 +508,7 @@ def post_payroll_run(data_dir: Path, db_path: Path, export_dir: Path, run_id: st
             totals[("2120", "")] += amount(row["esi_employee"]) + esi_employer
             totals[("2130", "")] += amount(row["tds"])
             totals[("2140", "")] += amount(row["professional_tax"])
+            totals[("1300", "")] += amount(row["other_deductions"])
 
         names = {
             "5001": "Salaries & Wages", "5002": "Overtime Expense",
@@ -515,6 +516,7 @@ def post_payroll_run(data_dir: Path, db_path: Path, export_dir: Path, run_id: st
             "5005": "Employer ESI Contribution", "2100": "Net salaries payable",
             "2110": "PF payable (employee + employer)", "2120": "ESI payable (employee + employer)",
             "2130": "TDS on salary payable", "2140": "Professional tax payable",
+            "1300": "Recovery of employee advances",
         }
         lines = []
         for code in ("5001", "5002", "5003", "5004", "5005"):
@@ -529,7 +531,7 @@ def post_payroll_run(data_dir: Path, db_path: Path, export_dir: Path, run_id: st
                     })
         lines.extend(
             {"account_code": code, "debit": 0, "credit": totals[(code, "")], "line_description": names[code]}
-            for code in ("2100", "2110", "2120", "2130", "2140") if totals[(code, "")] > 0
+            for code in ("2100", "2110", "2120", "2130", "2140", "1300") if totals[(code, "")] > 0
         )
         entry_id = create_journal_entry(
             db, lines, run["period_end"], f"Payroll posting {run_id}",

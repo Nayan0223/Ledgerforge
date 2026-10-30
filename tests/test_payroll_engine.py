@@ -117,9 +117,7 @@ def test_tax_withholding_projects_fixed_pay_and_taxes_bonus_at_marginal_rate():
         Decimal("1200000"),
         Decimal("0.04"),
     )
-    # Rounding order: annual slab tax → cess applied after monthly split,
-    # variable pay marginal cess applied as (annual_with_vp_with_cess − annual_with_cess).
-    assert result == Decimal("18625.78")
+    assert result == Decimal("18625.79")
 
 
 def test_employee_month_returns_gross_deductions_and_net():
