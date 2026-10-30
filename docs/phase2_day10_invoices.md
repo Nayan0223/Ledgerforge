@@ -1,12 +1,15 @@
-# Phase 2 Day 10: Clients, Invoices and Payments
+Phase 2 Day 10: Clients, Invoices and Payments
+==============================================
 
-## What the feature does
+What the feature does
+---------------------
 
 LedgerForge stores clients, invoice headers, invoice items, and customer payments. An invoice starts as a draft. Sending it posts the sale to the same double-entry ledger used for payroll. Payments reduce the open receivable balance and are posted to that ledger too.
 
 The API is available in Swagger at `http://127.0.0.1:8000/docs` under the `invoicing` tag.
 
-## Invoice statuses
+Invoice statuses
+----------------
 
 | Status | Meaning |
 |---|---|
@@ -19,7 +22,8 @@ The API is available in Swagger at `http://127.0.0.1:8000/docs` under the `invoi
 
 `as_of=YYYY-MM-DD` can be passed to list and detail actions so overdue status can be calculated for a chosen date. Draft and cancelled statuses remain unchanged.
 
-## GST and ledger rules
+GST and ledger rules
+--------------------
 
 Money is stored and calculated with `Decimal`, rounded to two decimal places. If GST is omitted, domestic clients default to 18% and international clients default to 0%. The API accepts an explicit GST percentage when a different rate applies.
 
@@ -31,7 +35,8 @@ Money is stored and calculated with `Decimal`, rounded to two decimal places. If
 
 Draft invoices are never posted. Cancelling an unpaid sent invoice creates a reversing entry so the original remains auditable. An invoice that already has payments cannot be cancelled by this endpoint; it needs a credit note and refund workflow so the payment trail is not lost.
 
-## Example API flow
+Example API flow
+----------------
 
 Create a client:
 
@@ -61,7 +66,8 @@ curl -X POST 'http://127.0.0.1:8000/invoices/INVOICE_ID/payments?as_of=2026-10-3
 
 View balances by client with `GET /receivables?as_of=2026-10-30`.
 
-## Load and reconcile the supplied records
+Load and reconcile the supplied records
+---------------------------------------
 
 The loader reads the four invoice CSVs from `03_Data/csv` when present:
 
@@ -82,7 +88,7 @@ python verify_ledgerforge.py invoices \
 
 Check 3 verifies that draft and cancelled invoices are excluded, every eligible invoice has a ledger entry, and the balance in ledger account `1100` equals the open invoice balances.
 
-### Recorded result
+**Recorded result**
 
 ```text
 Posted sales invoices: 738 of 743
@@ -96,7 +102,8 @@ Check 3 - Ledger receivable equals open invoices: PASS
 
 The complete client-level list is in `reports/phase2_day10_receivables.csv`.
 
-## Automated checks
+Automated checks
+----------------
 
 Run the focused tests with:
 

@@ -1,4 +1,5 @@
-# Phase 1: Foundation Report — LedgerForge
+Phase 1: Foundation Report — LedgerForge
+========================================
 
 **Author:** Nayan Bharodiya  
 **Track:** Python & Backend Engineering  
@@ -8,7 +9,8 @@
 
 ---
 
-## Task Completion Summary
+Task Completion Summary
+-----------------------
 
 | Day | Task | Status | Evidence |
 |:---:|:------|:------:|:---------|
@@ -20,9 +22,10 @@
 
 ---
 
-## Proof It Works
+Proof It Works
+--------------
 
-### 1. Data Integrity Vault — `python verify_ledgerforge.py`
+**1. Data Integrity Vault — `python verify_ledgerforge.py`**
 
 ```
 ======================================================================
@@ -39,7 +42,7 @@ ALL 5 INTEGRITY CHECKS PASSED PERFECTLY!
 ======================================================================
 ```
 
-### 2. Full Test Suite — `pytest -v`
+**2. Full Test Suite — `pytest -v`**
 
 ```
 collected 21 items
@@ -71,7 +74,8 @@ tests/test_salary.py::test_revise_salary_closes_old_structures  PASSED
 
 ---
 
-## What I Learned (In My Own Words)
+What I Learned (In My Own Words)
+--------------------------------
 
 1. **Date-Effective Historical Modeling**: Real payroll requires strict temporal validity with `effective_from` and `effective_to`. Overwriting records destroys history; closing old structures with `effective_to = new_date - 1 day` lets you reconstruct any past payslip exactly.
 
@@ -83,7 +87,8 @@ tests/test_salary.py::test_revise_salary_closes_old_structures  PASSED
 
 ---
 
-## Problems Hit & How They Were Solved
+Problems Hit & How They Were Solved
+-----------------------------------
 
 **1. Ambiguous Foreign Keys in SQLAlchemy**  
 *Problem:* `EmployeeAssignment` references `employees` twice (`employee_id` and `manager_id`). SQLAlchemy threw `AmbiguousForeignKeysError`.  
@@ -99,7 +104,8 @@ tests/test_salary.py::test_revise_salary_closes_old_structures  PASSED
 
 ---
 
-## Plan for Phase 2
+Plan for Phase 2
+----------------
 
 1. **Attendance, Leave & Time Tracking** — Model daily attendance logs, shift records, and leave balances (Casual, Sick, Earned Leave).
 2. **Time-Weighted Payroll Engine** — Calculate payable days per month and prorate gross salary against actual worked hours and loss-of-pay days.

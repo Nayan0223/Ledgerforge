@@ -1,6 +1,8 @@
-# Entity-Relationship (ER) Architecture & Data Model
+Entity-Relationship (ER) Architecture & Data Model
+==================================================
 
-## Mermaid ER Diagram
+Mermaid ER Diagram
+------------------
 
 ```mermaid
 erDiagram
@@ -113,7 +115,8 @@ erDiagram
 
 ---
 
-## 1. Explanation of Nullable Columns
+1. Explanation of Nullable Columns
+----------------------------------
 
 1. **`employees.manager_id`**: The Chief Executive Officer (CEO) sits at the root of the corporate hierarchy and reports to no one, and new hires may briefly be unassigned during reorgs.
 2. **`employees.exit_date` / `employee_assignments.effective_to` / `salary_structures.effective_to`**: Current active employees and open date-effective intervals have no end date; setting `NULL` signifies that the record represents the currently active state until a future terminating event occurs.
@@ -121,13 +124,15 @@ erDiagram
 
 ---
 
-## 2. Why `employees.manager_id` points to `employees`
+2. Why `employees.manager_id` points to `employees`
+---------------------------------------------------
 
 `employees.manager_id` represents an **Adjacency List Model** for self-referential hierarchical trees. Because every manager is first and foremost an employee with their own salary, department, employment status, and benefits, storing managers in the same `employees` table guarantees data integrity without duplicating employee schemas. An employee's direct reporting chain can be navigated with standard recursive queries or self-joins.
 
 ---
 
-## 3. Answering: "Who was in department D05 on 30 June 2025?"
+3. Answering: "Who was in department D05 on 30 June 2025?"
+----------------------------------------------------------
 
 Employees change departments over time due to transfers, promotions, and reorganizations. To answer point-in-time organizational queries accurately without overwriting history, we query the date-effective `employee_assignments` table:
 
@@ -145,6 +150,6 @@ WHERE ea.department_id = 'D05'
   AND (ea.effective_to IS NULL OR ea.effective_to >= '2025-06-30');
 ```
 
-### Why this works:
+**Why this works:**
 - Any assignment that began on or before June 30, 2025 (`effective_from <= '2025-06-30'`) and either has no end date (`effective_to IS NULL`) or ended on/after June 30, 2025 (`effective_to >= '2025-06-30'`) was actively in force on that exact calendar day.
 - This historical auditability is critical for payroll cost-center allocation, department headcounts, and tax compliance.

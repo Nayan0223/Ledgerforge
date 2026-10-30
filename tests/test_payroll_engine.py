@@ -11,6 +11,7 @@ from app.services.payroll_engine import (
     calculate_overtime_pay,
     calculate_performance_bonus,
     calculate_percentage_deduction,
+    calculate_projected_tax_withholding,
     calculate_professional_tax,
     loss_of_pay_days,
     money,
@@ -46,7 +47,10 @@ def sample_slabs():
         (Decimal("0"), Decimal("400000"), Decimal("0")),
         (Decimal("400000"), Decimal("800000"), Decimal("0.05")),
         (Decimal("800000"), Decimal("1200000"), Decimal("0.10")),
-        (Decimal("1200000"), None, Decimal("0.15")),
+        (Decimal("1200000"), Decimal("1600000"), Decimal("0.15")),
+        (Decimal("1600000"), Decimal("2000000"), Decimal("0.20")),
+        (Decimal("2000000"), Decimal("2400000"), Decimal("0.25")),
+        (Decimal("2400000"), None, Decimal("0.30")),
     ]
 
 
@@ -102,6 +106,18 @@ def test_festival_bonus_uses_employment_tenure_and_role_level():
 def test_tax_uses_marginal_slabs_rebate_and_cess():
     assert calculate_annual_tax(Decimal("1200000"), sample_slabs(), Decimal("1200000"), Decimal("0.04")) == Decimal("0.00")
     assert calculate_annual_tax(Decimal("1200100"), sample_slabs(), Decimal("1200000"), Decimal("0.04")) == Decimal("104.00")
+
+
+def test_tax_withholding_projects_fixed_pay_and_taxes_bonus_at_marginal_rate():
+    result = calculate_projected_tax_withholding(
+        Decimal("144460"),
+        Decimal("34670.40"),
+        Decimal("75000"),
+        sample_slabs(),
+        Decimal("1200000"),
+        Decimal("0.04"),
+    )
+    assert result == Decimal("18625.79")
 
 
 def test_employee_month_returns_gross_deductions_and_net():

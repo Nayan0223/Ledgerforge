@@ -1,4 +1,5 @@
-# Phase 2, Day 7: Payroll calculation rules
+Phase 2, Day 7: Payroll calculation rules
+=========================================
 
 The source data lives in `03_Data/csv`. The uploaded README conventions and sample rate files define this training calculation. These rates are fictional sample values, not legal payroll advice.
 
@@ -9,7 +10,7 @@ The source data lives in `03_Data/csv`. The uploaded README conventions and samp
 5. Employee PF is 12% of earned basic, capped at a basic wage of 15,000. The employee PF flag controls whether the contribution applies.
 6. Employee ESI is 0.75% of gross pay when the employee is permanent and monthly fixed gross is at or below 21,000. Overtime or variable pay can raise current gross above the limit without changing eligibility.
 7. Professional tax is 200 when gross pay is at least 25,000.
-8. For the tax estimate, annualize monthly gross, subtract the 75,000 standard deduction, apply the New Regime slabs for that financial year, apply the 1,200,000 rebate threshold with marginal relief, add 4% cess, and divide by 12. Employee declarations, prior withholding and regime selections are not supplied, so this is an estimate rather than a reconstructed withholding schedule.
+8. For the tax estimate, project monthly fixed pay across the year, subtract the 75,000 standard deduction, apply the New Regime slabs for that financial year, apply the 1,200,000 rebate threshold with marginal relief, and add 4% cess. Divide projected annual tax by 12, then add the incremental tax caused by this month's variable pay. Employee declarations, prior withholding and regime selections are not supplied, so this is an estimate rather than a reconstructed withholding schedule.
 9. Gross pay is earned fixed pay plus overtime plus variable pay. Total deductions add employee PF, employee ESI, professional tax, TDS and other deductions. Net pay is gross pay less deductions.
 10. Round calculated monetary lines to two decimals using decimal `ROUND_HALF_UP`.
 

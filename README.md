@@ -1,44 +1,72 @@
-# LedgerForge
+LedgerForge
+===========
 
-**LedgerForge** is a high-performance, double-entry-ready payroll, accounting, and employee data engine engineered for **Zenith Nova Technologies**. It manages organizational structures, employee lifecycles, and date-effective salary histories with mathematical auditability using Python 3.12, FastAPI, SQLAlchemy 2.0, Alembic, and Pydantic v2.
+**LedgerForge** is a payroll, accounting, and employee data system for **Zenith Nova Technologies**. It uses Python 3.12, FastAPI, SQLAlchemy, Alembic, and Pydantic.
 
----
+Run This Project in 10 Steps
+----------------------------
 
-## Run This Project in 10 Steps
+Set up the project from a fresh checkout:
 
-Anyone can replicate, build, and test this entire repository from scratch in under 5 minutes:
+Step 1: Clone the repository
 
 ```bash
-# Step 1: Clone the repository
 git clone https://github.com/Nayan0223/Ledgerforge.git
 cd ledgerforge
+```
 
-# Step 2: Create a clean Python 3.11+ virtual environment
+Step 2: Create a Python virtual environment
+
+```bash
 python3 -m venv .venv
+```
 
-# Step 3: Activate the virtual environment
-source .venv/bin/activate    # On Windows: .venv\Scripts\activate
+Step 3: Activate the environment. On Windows, run `.venv\Scripts\activate`.
 
-# Step 4: Install production and development dependencies
+```bash
+source .venv/bin/activate
+```
+
+Step 4: Install the project dependencies
+
+```bash
 pip install -r requirements.txt
+```
 
-# Step 5: Configure your local environment
+Step 5: Create your local environment file
+
+```bash
 cp .env.example .env
+```
 
-# Step 6: Generate or verify company and Phase 2 CSV seed data
+Step 6: Generate the company and Phase 2 sample data
+
+```bash
 python -m scripts.generate_data
 python -m scripts.generate_time_tracking_sample
+```
 
-# Step 7: Apply database migrations with Alembic
+Step 7: Apply the database migrations
+
+```bash
 alembic upgrade head
+```
 
-# Step 8: Load company data into the database (safe & repeatable)
+Step 8: Load the project data
+
+```bash
 python -m scripts.load_all
+```
 
-# Step 9: Run the 5-point Data Integrity Validation Vault
+Step 9: Run the data integrity checks
+
+```bash
 python verify_ledgerforge.py
+```
 
-# Step 10: Run the complete automated test suite
+Step 10: Run the test suite
+
+```bash
 pytest -v
 ```
 
@@ -50,11 +78,12 @@ Open **[http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)** to explore and
 
 ---
 
-## Architecture & Database Design
+Architecture & Database Design
+------------------------------
 
 LedgerForge uses SQLAlchemy 2.0 declarative models and Alembic migrations.
 
-### Tables & Relationships
+**Tables & Relationships**
 1. **`departments`**: Cost centers and organizational units (11 departments).
 2. **`roles`**: Job titles, salary CTC bands, overtime eligibility, and job families (58 roles).
 3. **`employees`**: Zenith Nova staff records (745 employees). Uses self-referential `manager_id` foreign key (Adjacency List Model) to build the reporting tree.
@@ -67,7 +96,8 @@ Detailed ER diagram and documentation: **[`docs/ER_DIAGRAM.md`](docs/ER_DIAGRAM.
 
 ---
 
-## Validation Vault: What the 5 Integrity Checks Protect
+Validation Vault: What the 5 Integrity Checks Protect
+-----------------------------------------------------
 
 Run: `python verify_ledgerforge.py`
 
@@ -81,16 +111,17 @@ Run: `python verify_ledgerforge.py`
 
 ---
 
-## API Endpoints Reference
+API Endpoints Reference
+-----------------------
 
-### 1. System
+**1. System**
 - `GET /health` — Service health check.
 
-### 2. Departments
+**2. Departments**
 - `GET /departments` — List all 11 departments.
 - `GET /departments/{department_id}` — Get department details (or 404).
 
-### 3. Employees & Teams
+**3. Employees & Teams**
 - `GET /employees` — List employees with search (`search`), department filter (`department_id`), active status (`is_active`), and pagination (`page`, `size`). Excludes sensitive fields (e.g., `date_of_birth`).
 - `GET /employees/{employee_id}` — Get single employee profile.
 - `POST /employees` — Enroll employee with validation on departments, roles, and emails (returns 201 or 422).
@@ -98,12 +129,12 @@ Run: `python verify_ledgerforge.py`
 - `DELETE /employees/{employee_id}` — **Soft delete**: Sets `exit_date` and marks `is_active=False`. Preserves full historical payroll and tax compliance records.
 - `GET /employees/{employee_id}/team` — Returns direct reports for a manager. Defaults to active team members with optional `include_inactive=true` for audits.
 
-### 4. Salary & Pay History
+**4. Salary & Pay History**
 - `GET /employees/{employee_id}/salary?as_of=YYYY-MM-DD` — Answers: *"What was this person's pay on any date?"* Returns active components and monthly gross in Decimal precision.
 - `GET /employees/{employee_id}/salary/revisions` — Full chronological revision history with percentages and reasons.
 - `POST /employees/{employee_id}/salary/revisions` — Executes a salary raise: automatically closes previous open structures (`effective_to = effective_date - 1`) and instantiates new component breakdowns.
 
-### 5. Attendance, Shifts & Leave (Phase 2 foundation)
+**5. Attendance, Shifts & Leave (Phase 2 foundation)**
 - `GET/POST /shifts` — Configure work shifts and their expected work and break minutes.
 - `POST /employees/{employee_id}/attendance` — Record one attendance status per employee per date. When clock-in and clock-out are supplied, worked minutes are calculated using the shift break duration.
 - `GET /employees/{employee_id}/attendance?start_date=YYYY-MM-DD&end_date=YYYY-MM-DD` — Retrieve an employee's attendance in a date range.
@@ -114,13 +145,13 @@ Run: `python verify_ledgerforge.py`
 - `GET /employees/{employee_id}/leave-balances?year=YYYY` — Review annual balances by leave type.
 - `PATCH /leave-requests/{request_id}/decision` — Approve or reject a pending request and record the approver.
 
-### 6. Payslips
+**6. Payslips**
 - `GET /payslips/{employee_id}/{run_id}` — Returns a payslip calculated by the payroll engine. The employee or an HR bearer token can access it.
 - `GET /payslips/{employee_id}/{run_id}/pdf` — Downloads the same figures as a formatted PDF.
 
 Set `PAYROLL_DATA_DIR` in your local `.env` to the folder containing the payroll input CSV files. For local API practice, create a short-lived signed token with `python -m scripts.make_payslip_token EMP-0011`, then paste the printed token into Swagger's Authorize box. See [`docs/phase2_day8_payslips.md`](docs/phase2_day8_payslips.md) for the PDF sample, authorization details, and three-row comparison.
 
-### 7. Clients, Invoices & Payments
+**7. Clients, Invoices & Payments**
 - `POST/GET /clients` — Create and list clients.
 - `GET /clients/{client_id}` — View one client.
 - `POST/GET /invoices` — Create draft invoices and list invoices. Filter with `client_id`, `status`, and `as_of`.
@@ -138,7 +169,8 @@ The sample data is intentionally small and hand-auditable. For September 2026, E
 
 See the [Phase 2 Day 6 hand-count report](docs/phase2_day6_report.md) for the three employee checks and expected API output.
 
-## Payroll Calculation Engine (Phase 2, Day 7)
+Payroll Calculation Engine (Phase 2, Day 7)
+-------------------------------------------
 
 Run the monthly payroll calculation and compare its 7,340 rows with the supplied answer key:
 
@@ -147,9 +179,10 @@ python -m app.services.payroll_batch
 python verify_ledgerforge.py payroll reports/payroll_calculated.csv
 ```
 
-The calculator uses `Decimal` and reads the source CSV files from `03_Data/csv`. It does not load `payroll_items.csv`; that file is used by the verifier only. The latest run matches 6,074 of 7,340 rows (82.75%). The remaining gap comes from missing sales-incentive and spot-award inputs, employee tax withholding details, and loan recovery schedules. See the [calculation rules](docs/phase2_day7_rules.md) and [mismatch log](docs/phase2_day7_mismatch_log.md) for the applied rules and exact field counts.
+The calculator uses `Decimal` and reads the source CSV files from `03_Data/csv`. It does not load `payroll_items.csv`; that file is used by the verifier only. The latest run matches 6,253 of 7,340 rows (85.19%). The remaining gap comes from sales incentives and spot awards without approval inputs, employee tax withholding details, and loan recovery schedules. See the [calculation rules](docs/phase2_day7_rules.md) and [mismatch log](docs/phase2_day7_mismatch_log.md) for the applied rules and exact field counts.
 
-## Accounting Ledger (Phase 2, Day 9)
+Accounting Ledger (Phase 2, Day 9)
+----------------------------------
 
 The ledger tools are available from `verify_ledgerforge.py`. The chart of accounts is loaded from `03_Data/csv/chart_of_accounts.csv`. Debits record expenses or assets; credits record liabilities, income, or equity. Every posted entry must have equal debit and credit totals.
 
@@ -178,7 +211,7 @@ python verify_ledgerforge.py reverse --entry JE-LEDGER-000001 --date 2025-05-01 
 
 The April 2025 Task 7 payroll posting balances at INR 54,526,366.74 on both sides. Its 5003 bonus total differs from the official journal because some bonus approval inputs are missing from the Task 7 source files; the ledger comparison prints this difference rather than changing the engine's figures.
 
-### Invoices and Receivables (Phase 2, Day 10)
+**Invoices and Receivables (Phase 2, Day 10)**
 
 The invoice loader imports `clients.csv`, `invoices.csv`, `invoice_items.csv`, and `invoice_payments.csv` from `03_Data/csv`. Create and send invoices through the API, or post the supplied invoice history and reconcile receivables with:
 
@@ -192,18 +225,19 @@ The supplied history posts 738 of 743 invoices and all 709 customer payments. At
 
 ---
 
-## Key Design Decisions & "Think For Yourself" Insights
+Key Design Decisions & "Think For Yourself" Insights
+----------------------------------------------------
 
-### 1. Why `employees.manager_id` points to `employees`
+**1. Why `employees.manager_id` points to `employees`**
 Every manager is an employee with their own contract, salary, department, and tax filing. Modeling the reporting tree as a self-referential adjacency list avoids table duplication and enables recursive query traversal.
 
-### 2. Why payroll needs soft delete (never `DELETE FROM employees`)
+**2. Why payroll needs soft delete (never `DELETE FROM employees`)**
 In payroll and statutory taxation (PF, ESI, TDS, Form 16), historical payslips, tax deductions, and audit trails must remain permanently verifiable. Hard-deleting an ex-employee would orphan historical payslips and violate accounting audit laws.
 
-### 3. Should a manager's team endpoint include people who left?
+**3. Should a manager's team endpoint include people who left?**
 By default, **no** (`include_inactive=False`), because day-to-day managerial operations focus on current capacity and task delegation. However, LedgerForge supports `include_inactive=True` to allow HR auditors to reconstruct past team structures for performance or incident reviews.
 
-### 4. Boundary date logic (raise on January 1)
+**4. Boundary date logic (raise on January 1)**
 If a raise takes effect on January 1:
 - Query on **31 December** returns the pre-raise salary structure.
 - Query on **01 January** returns the new revised salary structure.
@@ -211,7 +245,8 @@ If a raise takes effect on January 1:
 
 ---
 
-## Test Suite
+Test Suite
+----------
 
 Run all tests with:
 ```bash

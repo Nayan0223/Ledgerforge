@@ -86,11 +86,14 @@ def calculate_annual_tax(taxable_income: Decimal, slabs: list[tuple[Decimal, Dec
     return money(tax + tax * cess_rate)
 
 
-def calculate_monthly_tax_withholding(monthly_taxable_pay: Decimal, standard_deduction: Decimal, slabs: list[tuple[Decimal, Decimal | None, Decimal]], rebate_limit: Decimal, cess_rate: Decimal, months: int = 12) -> Decimal:
+def calculate_projected_tax_withholding(monthly_fixed_pay: Decimal, variable_pay: Decimal, standard_deduction: Decimal, slabs: list[tuple[Decimal, Decimal | None, Decimal]], rebate_limit: Decimal, cess_rate: Decimal, months: int = 12) -> Decimal:
     if months < 1:
         raise ValueError("months must be positive")
-    annual_income = max(ZERO, monthly_taxable_pay * Decimal("12") - standard_deduction)
-    return money(calculate_annual_tax(annual_income, slabs, rebate_limit, cess_rate) / Decimal(months))
+    annual_income = max(ZERO, monthly_fixed_pay * Decimal(months) - standard_deduction)
+    projected_tax = calculate_annual_tax(annual_income, slabs, rebate_limit, cess_rate)
+    variable_income = max(ZERO, variable_pay)
+    variable_tax = calculate_annual_tax(annual_income + variable_income, slabs, rebate_limit, cess_rate) - projected_tax
+    return money(projected_tax / Decimal(months) + variable_tax)
 
 
 def calculate_employee_month(
@@ -125,8 +128,9 @@ def calculate_employee_month(
     professional_tax = calculate_professional_tax(
         gross, rates["PT_GROSS_THRESHOLD"], rates["PT_MONTHLY"]
     )
-    income_tax = calculate_monthly_tax_withholding(
-        gross,
+    income_tax = calculate_projected_tax_withholding(
+        monthly_fixed,
+        variable_pay,
         tax_parameters["standard_deduction"],
         slabs,
         tax_parameters["rebate_threshold_taxable"],
