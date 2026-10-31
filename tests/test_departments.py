@@ -1,6 +1,6 @@
 from fastapi.testclient import TestClient
 from app.main import app
-from scripts.seed_example import main as seed
+from scripts.load_all import load_all_data as seed
 
 client = TestClient(app)
 
