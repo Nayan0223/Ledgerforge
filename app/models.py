@@ -413,3 +413,57 @@ class InvoicePayment(Base):
     ledger_entry_id: Mapped[str | None] = mapped_column(String(36), nullable=True)
 
     invoice: Mapped["Invoice"] = relationship(back_populates="payments")
+
+
+class Vendor(Base):
+    __tablename__ = "vendors"
+    __table_args__ = (
+        CheckConstraint("payment_terms_days >= 0", name="ck_vendors_payment_terms_nonnegative"),
+        CheckConstraint("is_active IN (0, 1)", name="ck_vendors_active_boolean"),
+    )
+
+    vendor_id: Mapped[str] = mapped_column(String(20), primary_key=True)
+    vendor_name: Mapped[str] = mapped_column(String(200), nullable=False)
+    primary_expense_account: Mapped[str] = mapped_column(String(10), nullable=False)
+    payment_terms_days: Mapped[int] = mapped_column(nullable=False, default=30)
+    city: Mapped[str | None] = mapped_column(String(80), nullable=True)
+    gst_registration: Mapped[str | None] = mapped_column(String(30), nullable=True)
+    is_active: Mapped[bool] = mapped_column(nullable=False, default=True)
+
+    expenses: Mapped[list["Expense"]] = relationship(back_populates="vendor")
+
+
+class Expense(Base):
+    __tablename__ = "expenses"
+    __table_args__ = (
+        UniqueConstraint("vendor_id", "bill_reference", name="uq_expenses_vendor_bill_reference"),
+        CheckConstraint("status IN ('SUBMITTED', 'APPROVED', 'PAID')", name="ck_expenses_status"),
+        CheckConstraint("amount_excl_gst > 0 AND gst_amount >= 0 AND total_amount > 0", name="ck_expenses_amounts_positive"),
+        CheckConstraint("gst_rate_percent >= 0", name="ck_expenses_gst_rate_nonnegative"),
+        Index("ix_expenses_vendor_date", "vendor_id", "expense_date"),
+        Index("ix_expenses_status_due", "status", "due_date"),
+    )
+
+    expense_id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    expense_date: Mapped[date] = mapped_column(Date, nullable=False)
+    category_account: Mapped[str] = mapped_column(String(10), nullable=False)
+    vendor_id: Mapped[str] = mapped_column(ForeignKey("vendors.vendor_id"), nullable=False)
+    bill_reference: Mapped[str] = mapped_column(String(80), nullable=False)
+    description: Mapped[str] = mapped_column(String(300), nullable=False)
+    department_id: Mapped[str | None] = mapped_column(ForeignKey("departments.department_id"), nullable=True)
+    amount_excl_gst: Mapped[Decimal] = mapped_column(Numeric(14, 2), nullable=False)
+    gst_rate_percent: Mapped[Decimal] = mapped_column(Numeric(5, 2), nullable=False, default=Decimal("0"))
+    gst_amount: Mapped[Decimal] = mapped_column(Numeric(14, 2), nullable=False, default=Decimal("0"))
+    total_amount: Mapped[Decimal] = mapped_column(Numeric(14, 2), nullable=False)
+    due_date: Mapped[date] = mapped_column(Date, nullable=False)
+    paid_date: Mapped[date | None] = mapped_column(Date, nullable=True)
+    status: Mapped[str] = mapped_column(String(20), nullable=False, default="SUBMITTED")
+    payment_mode: Mapped[str | None] = mapped_column(String(30), nullable=True)
+    submitted_by: Mapped[str] = mapped_column(String(36), nullable=False)
+    approved_by: Mapped[str | None] = mapped_column(String(36), nullable=True)
+    ledger_entry_id: Mapped[str | None] = mapped_column(String(36), nullable=True)
+    payment_ledger_entry_id: Mapped[str | None] = mapped_column(String(36), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime, server_default=func.now(), nullable=False)
+
+    vendor: Mapped["Vendor"] = relationship(back_populates="expenses")
+    department: Mapped["Department | None"] = relationship()

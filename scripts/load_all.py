@@ -12,6 +12,7 @@ from app.models import (
     Department,
     AttendanceRecord,
     Client,
+    Expense,
     Employee,
     EmployeeAssignment,
     Holiday,
@@ -21,6 +22,7 @@ from app.models import (
     Invoice,
     InvoiceItem,
     InvoicePayment,
+    Vendor,
     Role,
     SalaryComponent,
     SalaryRevision,
@@ -362,6 +364,50 @@ def load_invoice_payments(csv_path: Path, db) -> int:
     return len(df)
 
 
+def load_vendors(csv_path: Path, db) -> int:
+    df = pd.read_csv(csv_path, dtype=str)
+    for r in df.to_dict("records"):
+        db.merge(Vendor(
+            vendor_id=parse_str(r["vendor_id"]),
+            vendor_name=parse_str(r["vendor_name"]),
+            primary_expense_account=parse_str(r["primary_expense_account"]),
+            payment_terms_days=int(parse_str(r.get("payment_terms_days")) or 30),
+            city=parse_str(r.get("city")),
+            gst_registration=parse_str(r.get("gst_registration")),
+            is_active=str(r.get("is_active", "Y")).strip().upper() in ("Y", "YES", "TRUE", "1"),
+        ))
+    return len(df)
+
+
+def load_expenses(csv_path: Path, db) -> int:
+    df = pd.read_csv(csv_path, dtype=str)
+    for r in df.to_dict("records"):
+        source_status = (parse_str(r.get("status", "SUBMITTED")) or "SUBMITTED").upper()
+        status = {"UNPAID": "APPROVED", "PENDING": "SUBMITTED"}.get(source_status, source_status)
+        db.merge(Expense(
+            expense_id=parse_str(r["expense_id"]),
+            expense_date=parse_date(r["expense_date"]),
+            category_account=parse_str(r["category_account"]),
+            vendor_id=parse_str(r["vendor_id"]),
+            bill_reference=parse_str(r["bill_reference"]),
+            description=parse_str(r["description"]),
+            department_id=parse_str(r.get("department_id")),
+            amount_excl_gst=parse_decimal(r["amount_excl_gst"]),
+            gst_rate_percent=parse_decimal(r.get("gst_rate_percent", "0")),
+            gst_amount=parse_decimal(r.get("gst_amount", "0")),
+            total_amount=parse_decimal(r["total_amount"]),
+            due_date=parse_date(r["due_date"]),
+            paid_date=parse_date(r.get("paid_date")),
+            status=status,
+            payment_mode=parse_str(r.get("payment_mode")),
+            submitted_by=parse_str(r.get("submitted_by", "LEGACY_IMPORT")) or "LEGACY_IMPORT",
+            approved_by=parse_str(r.get("approved_by")),
+            ledger_entry_id=parse_str(r.get("ledger_entry_id")),
+            payment_ledger_entry_id=parse_str(r.get("payment_ledger_entry_id")),
+        ))
+    return len(df)
+
+
 def load_attendance_chunks(csv_path: Path, db, chunksize: int = 5000) -> int:
     count = 0
     for chunk in pd.read_csv(csv_path, dtype=str, chunksize=chunksize):
@@ -420,6 +466,8 @@ def load_all_data():
             db.query(InvoiceItem).delete()
             db.query(Invoice).delete()
             db.query(Client).delete()
+            db.query(Expense).delete()
+            db.query(Vendor).delete()
             db.query(LeaveRequest).delete()
             db.query(AttendanceRecord).delete()
             db.query(LeaveBalance).delete()
@@ -460,6 +508,8 @@ def load_all_data():
                 ("invoices.csv", "invoices", load_invoices, Invoice),
                 ("invoice_items.csv", "invoice_items", load_invoice_items, InvoiceItem),
                 ("invoice_payments.csv", "invoice_payments", load_invoice_payments, InvoicePayment),
+                ("vendors.csv", "vendors", load_vendors, Vendor),
+                ("expenses.csv", "expenses", load_expenses, Expense),
             ]
             for filename, table_name, loader_func, model_cls in invoice_tables:
                 filepath = invoice_data_dir / filename

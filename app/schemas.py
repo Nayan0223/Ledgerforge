@@ -88,7 +88,7 @@ class EmployeeListOut(BaseModel):
     items: list[EmployeeOut]
     total: int
     page: int
-    size: int
+    size: int``
     pages: int
 
 
@@ -383,6 +383,94 @@ class ReceivableClientOut(BaseModel):
     open_invoice_count: int
     balance_due: Decimal
     oldest_due_date: date | None
+
+
+class VendorCreate(BaseModel):
+    vendor_id: str = Field(min_length=1, max_length=20)
+    vendor_name: str = Field(min_length=1, max_length=200)
+    primary_expense_account: str = Field(min_length=4, max_length=10)
+    payment_terms_days: int = Field(default=30, ge=0, le=365)
+    city: str | None = Field(None, max_length=80)
+    gst_registration: str | None = Field(None, max_length=30)
+    is_active: bool = True
+
+
+class VendorOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    vendor_id: str
+    vendor_name: str
+    primary_expense_account: str
+    payment_terms_days: int
+    city: str | None
+    gst_registration: str | None
+    is_active: bool
+
+
+ExpenseStatus = Literal["SUBMITTED", "APPROVED", "PAID"]
+
+
+class ExpenseCreate(BaseModel):
+    expense_date: date
+    vendor_id: str
+    bill_reference: str = Field(min_length=1, max_length=80)
+    description: str = Field(min_length=1, max_length=300)
+    department_id: str | None = None
+    category_account: str | None = Field(None, min_length=4, max_length=10)
+    amount_excl_gst: Decimal = Field(gt=0, max_digits=14, decimal_places=2)
+    gst_rate_percent: Decimal = Field(default=Decimal("0"), ge=0, le=100, max_digits=5, decimal_places=2)
+    due_date: date | None = None
+    submitted_by: str = Field(min_length=1, max_length=36)
+
+
+class ExpenseApprove(BaseModel):
+    approved_by: str = Field(min_length=1, max_length=36)
+
+
+class ExpensePayment(BaseModel):
+    paid_date: date
+    payment_mode: Literal["BANK_TRANSFER", "NEFT", "RTGS", "UPI", "CHEQUE", "CASH", "OTHER"]
+
+
+class ExpenseOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    expense_id: str
+    expense_date: date
+    category_account: str
+    vendor_id: str
+    bill_reference: str
+    description: str
+    department_id: str | None
+    amount_excl_gst: Decimal
+    gst_rate_percent: Decimal
+    gst_amount: Decimal
+    total_amount: Decimal
+    due_date: date
+    paid_date: date | None
+    status: ExpenseStatus
+    payment_mode: str | None
+    submitted_by: str
+    approved_by: str | None
+    ledger_entry_id: str | None
+    payment_ledger_entry_id: str | None
+
+
+class VendorSpendOut(BaseModel):
+    month: str
+    vendor_id: str
+    vendor_name: str
+    amount_excl_gst: Decimal
+    gst_amount: Decimal
+    total_amount: Decimal
+
+
+class MonthlySpendComparisonOut(BaseModel):
+    month: str
+    csv_total: Decimal
+    ledgerforge_total: Decimal
+    difference: Decimal
+    matches: bool
 
 
 class PayslipOut(BaseModel):

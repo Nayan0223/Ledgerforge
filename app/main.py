@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 from .database import Base, engine
-from .routers import departments, employees, invoices, payslips, salary, time_tracking
+from .routers import departments, employees, expenses, invoices, payslips, salary, time_tracking
 
 Base.metadata.create_all(engine)
 
@@ -22,3 +22,4 @@ app.include_router(salary.router)
 app.include_router(time_tracking.router)
 app.include_router(payslips.router)
 app.include_router(invoices.router)
+app.include_router(expenses.router)
