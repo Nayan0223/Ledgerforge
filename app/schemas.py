@@ -88,7 +88,7 @@ class EmployeeListOut(BaseModel):
     items: list[EmployeeOut]
     total: int
     page: int
-    size: int``
+    size: int
     pages: int
 
 
