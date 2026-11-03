@@ -473,6 +473,58 @@ class MonthlySpendComparisonOut(BaseModel):
     matches: bool
 
 
+PayrollRunStatus = Literal["DRAFT", "PROCESSED", "APPROVED", "PAID", "REVERSED"]
+
+
+class PayrollRunCreate(BaseModel):
+    period_start: date
+    period_end: date
+    pay_date: date | None = None
+    run_by: str = Field(min_length=1, max_length=36)
+    idempotency_key: str | None = Field(None, min_length=1, max_length=120)
+
+
+class PayrollRunApprove(BaseModel):
+    approved_by: str = Field(min_length=1, max_length=36)
+
+
+class PayrollRunPay(BaseModel):
+    paid_at: date | None = None
+
+
+class PayrollRunReverse(BaseModel):
+    reversal_date: date
+    reason: str = Field(min_length=1, max_length=300)
+
+
+class PayrollRunOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    run_id: str
+    period_start: date
+    period_end: date
+    pay_date: date | None
+    status: PayrollRunStatus
+    run_by: str
+    approved_by: str | None
+    employees_paid: int
+    total_gross: Decimal
+    total_deductions: Decimal
+    total_net: Decimal
+    total_employer_contributions: Decimal
+    total_employer_cost: Decimal
+    idempotency_key: str
+    calculation_version: str
+    journal_entry_id: str | None
+    payment_entry_id: str | None
+    reversal_entry_id: str | None
+    payment_reversal_entry_id: str | None
+    created_at: datetime
+    processed_at: datetime | None
+    approved_at: datetime | None
+    paid_at: datetime | None
+
+
 class PayslipOut(BaseModel):
     run_id: str
     employee_id: str

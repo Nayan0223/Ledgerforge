@@ -467,3 +467,74 @@ class Expense(Base):
 
     vendor: Mapped["Vendor"] = relationship(back_populates="expenses")
     department: Mapped["Department | None"] = relationship()
+
+
+class PayrollRun(Base):
+    __tablename__ = "payroll_runs"
+    __table_args__ = (
+        UniqueConstraint("period_start", "period_end", name="uq_payroll_runs_period"),
+        CheckConstraint("period_end >= period_start", name="ck_payroll_runs_period_order"),
+        CheckConstraint("status IN ('DRAFT', 'PROCESSED', 'APPROVED', 'PAID', 'REVERSED')", name="ck_payroll_runs_status"),
+        CheckConstraint("employees_paid >= 0", name="ck_payroll_runs_employee_count_nonnegative"),
+        Index("ix_payroll_runs_status_period", "status", "period_end"),
+    )
+
+    run_id: Mapped[str] = mapped_column(String(30), primary_key=True)
+    period_start: Mapped[date] = mapped_column(Date, nullable=False)
+    period_end: Mapped[date] = mapped_column(Date, nullable=False)
+    pay_date: Mapped[date | None] = mapped_column(Date, nullable=True)
+    status: Mapped[str] = mapped_column(String(20), nullable=False, default="DRAFT")
+    run_by: Mapped[str] = mapped_column(String(36), nullable=False)
+    approved_by: Mapped[str | None] = mapped_column(String(36), nullable=True)
+    employees_paid: Mapped[int] = mapped_column(nullable=False, default=0)
+    total_gross: Mapped[Decimal] = mapped_column(Numeric(16, 2), nullable=False, default=Decimal("0"))
+    total_deductions: Mapped[Decimal] = mapped_column(Numeric(16, 2), nullable=False, default=Decimal("0"))
+    total_net: Mapped[Decimal] = mapped_column(Numeric(16, 2), nullable=False, default=Decimal("0"))
+    total_employer_contributions: Mapped[Decimal] = mapped_column(Numeric(16, 2), nullable=False, default=Decimal("0"))
+    total_employer_cost: Mapped[Decimal] = mapped_column(Numeric(16, 2), nullable=False, default=Decimal("0"))
+    idempotency_key: Mapped[str] = mapped_column(String(120), nullable=False, unique=True)
+    calculation_version: Mapped[str] = mapped_column(String(40), nullable=False, default="payroll-engine-1.0")
+    journal_entry_id: Mapped[str | None] = mapped_column(String(36), nullable=True)
+    payment_entry_id: Mapped[str | None] = mapped_column(String(36), nullable=True)
+    reversal_entry_id: Mapped[str | None] = mapped_column(String(36), nullable=True)
+    payment_reversal_entry_id: Mapped[str | None] = mapped_column(String(36), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime, server_default=func.now(), nullable=False)
+    processed_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    approved_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    paid_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+
+    items: Mapped[list["PayrollRunItem"]] = relationship(
+        back_populates="payroll_run", cascade="all, delete-orphan", order_by="PayrollRunItem.employee_id"
+    )
+
+
+class PayrollRunItem(Base):
+    __tablename__ = "payroll_run_items"
+    __table_args__ = (
+        UniqueConstraint("run_id", "employee_id", name="uq_payroll_run_items_employee"),
+        CheckConstraint("gross_pay >= 0 AND total_deductions >= 0 AND net_pay >= 0", name="ck_payroll_run_items_pay_nonnegative"),
+        Index("ix_payroll_run_items_employee", "employee_id"),
+    )
+
+    payroll_item_id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    run_id: Mapped[str] = mapped_column(ForeignKey("payroll_runs.run_id", ondelete="CASCADE"), nullable=False)
+    # Payroll input snapshots use source-system IDs, which can predate the HR master rows.
+    employee_id: Mapped[str] = mapped_column(String(16), nullable=False)
+    department_id: Mapped[str] = mapped_column(String(10), nullable=False)
+    monthly_fixed_gross: Mapped[Decimal] = mapped_column(Numeric(14, 2), nullable=False)
+    earned_fixed_pay: Mapped[Decimal] = mapped_column(Numeric(14, 2), nullable=False)
+    basic: Mapped[Decimal] = mapped_column(Numeric(14, 2), nullable=False)
+    overtime_pay: Mapped[Decimal] = mapped_column(Numeric(14, 2), nullable=False)
+    variable_pay: Mapped[Decimal] = mapped_column(Numeric(14, 2), nullable=False)
+    gross_pay: Mapped[Decimal] = mapped_column(Numeric(14, 2), nullable=False)
+    pf_employee: Mapped[Decimal] = mapped_column(Numeric(14, 2), nullable=False)
+    esi_employee: Mapped[Decimal] = mapped_column(Numeric(14, 2), nullable=False)
+    professional_tax: Mapped[Decimal] = mapped_column(Numeric(14, 2), nullable=False)
+    tds: Mapped[Decimal] = mapped_column(Numeric(14, 2), nullable=False)
+    other_deductions: Mapped[Decimal] = mapped_column(Numeric(14, 2), nullable=False)
+    total_deductions: Mapped[Decimal] = mapped_column(Numeric(14, 2), nullable=False)
+    net_pay: Mapped[Decimal] = mapped_column(Numeric(14, 2), nullable=False)
+    pf_employer: Mapped[Decimal] = mapped_column(Numeric(14, 2), nullable=False)
+    esi_employer: Mapped[Decimal] = mapped_column(Numeric(14, 2), nullable=False)
+
+    payroll_run: Mapped["PayrollRun"] = relationship(back_populates="items")

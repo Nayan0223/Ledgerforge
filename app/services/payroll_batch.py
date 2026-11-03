@@ -88,7 +88,10 @@ def calculate_variable_pay(
     )
     return amount, ("Festival Bonus" if amount > ZERO else "")
 
-def calculate_rows(data_dir: Path) -> list[dict[str, str]]:
+def calculate_rows(
+    data_dir: Path,
+    runs: list[dict[str, str]] | None = None,
+) -> list[dict[str, str]]:
     attendance = read_rows(data_dir / "attendance.csv")
     employees = {row["employee_id"]: row for row in read_rows(data_dir / "employees.csv")}
     roles = {row["role_id"]: row for row in read_rows(data_dir / "roles.csv")}
@@ -102,7 +105,7 @@ def calculate_rows(data_dir: Path) -> list[dict[str, str]]:
     slab_cache: dict[str, list[tuple[Decimal, Decimal | None, Decimal]]] = {}
     outputs = []
 
-    for run in read_rows(data_dir / "payroll_runs.csv"):
+    for run in runs if runs is not None else read_rows(data_dir / "payroll_runs.csv"):
         period_start = date.fromisoformat(run["period_start"])
         period_end = date.fromisoformat(run["period_end"])
         for employee_id, employee in employees.items():

@@ -223,6 +223,18 @@ The posting debits accounts receivable (1100), credits service income (4001–40
 
 The supplied history posts 738 of 743 invoices and all 709 customer payments. At 2026-09-30 the ledger's account 1100 and invoice balances both equal INR 139,394,278.00. The reconciliation evidence and client receivables export are in [`reports/phase2_day10_receivables.csv`](reports/phase2_day10_receivables.csv); implementation and API examples are in [`docs/phase2_day10_invoices.md`](docs/phase2_day10_invoices.md).
 
+**Payroll Runs and Books (Phase 3, Day 12)**
+
+Run the supplied 18 monthly payrolls through the Task 7 engine, approve them into the ledger, and post salary disbursements for months with a pay date:
+
+```bash
+python -m scripts.process_payroll_history
+python -m scripts.check_payroll_reconciliation
+python verify_ledgerforge.py checks --data 03_Data/your_export
+```
+
+The reconciliation report is [`reports/phase3_day12_payroll_check2.csv`](reports/phase3_day12_payroll_check2.csv). It checks the processed payroll accrual and payment against linked, balanced ledger entries. Approval, idempotency, payout, reversal, and retry behavior are documented in [`docs/phase3_day12_payroll.md`](docs/phase3_day12_payroll.md).
+
 ---
 
 Key Design Decisions & "Think For Yourself" Insights
