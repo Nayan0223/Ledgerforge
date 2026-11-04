@@ -5,6 +5,7 @@ from sqlalchemy.orm import Session
 from app.database import get_db
 from app.schemas import EmployeeCreate, EmployeeListOut, EmployeeOut, EmployeeUpdate
 from app.services import employee_service
+from app.security import Principal, require_employee_or_staff, require_roles
 
 router = APIRouter(prefix="/employees", tags=["employees"])
 
@@ -17,6 +18,7 @@ def list_employees(
     page: int = Query(1, ge=1, description="Page number"),
     size: int = Query(20, ge=1, le=100, description="Items per page"),
     db: Session = Depends(get_db),
+    _principal: Principal = Depends(require_roles("admin", "hr")),
 ):
     return employee_service.list_employees(
         db=db,
@@ -32,7 +34,9 @@ def list_employees(
 def get_employee(
     employee_id: str,
     db: Session = Depends(get_db),
+    principal: Principal = Depends(require_roles("admin", "hr", "employee")),
 ):
+    require_employee_or_staff(employee_id, principal)
     return employee_service.get_employee(db=db, employee_id=employee_id)
 
 
@@ -40,6 +44,7 @@ def get_employee(
 def create_employee(
     data: EmployeeCreate,
     db: Session = Depends(get_db),
+    _principal: Principal = Depends(require_roles("admin", "hr")),
 ):
     return employee_service.create_employee(db=db, data=data)
 
@@ -49,6 +54,7 @@ def update_employee(
     employee_id: str,
     data: EmployeeUpdate,
     db: Session = Depends(get_db),
+    _principal: Principal = Depends(require_roles("admin", "hr")),
 ):
     return employee_service.update_employee(db=db, employee_id=employee_id, data=data)
 
@@ -58,6 +64,7 @@ def delete_employee(
     employee_id: str,
     exit_date: date | None = Query(None, description="Optional custom termination/exit date"),
     db: Session = Depends(get_db),
+    _principal: Principal = Depends(require_roles("admin")),
 ):
     return employee_service.soft_delete_employee(db=db, employee_id=employee_id, exit_date=exit_date)
 
@@ -67,5 +74,6 @@ def get_team(
     employee_id: str,
     include_inactive: bool = Query(False, description="Whether to include resigned/inactive former reports"),
     db: Session = Depends(get_db),
+    _principal: Principal = Depends(require_roles("admin", "hr")),
 ):
     return employee_service.get_employee_team(db=db, employee_id=employee_id, include_inactive=include_inactive)

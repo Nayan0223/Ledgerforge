@@ -33,6 +33,17 @@ class Role(Base):
     grade: Mapped[str] = mapped_column(String(20), nullable=False)
 
 
+class User(Base):
+    __tablename__ = "users"
+
+    user_id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    username: Mapped[str] = mapped_column(String(255), unique=True, nullable=False, index=True)
+    password_hash: Mapped[str] = mapped_column(String(255), nullable=False)
+    role: Mapped[str] = mapped_column(String(20), nullable=False)
+    employee_id: Mapped[str | None] = mapped_column(ForeignKey("employees.employee_id"), unique=True)
+    is_active: Mapped[bool] = mapped_column(nullable=False, default=True)
+
+
 class Employee(Base):
     __tablename__ = "employees"
     __table_args__ = (

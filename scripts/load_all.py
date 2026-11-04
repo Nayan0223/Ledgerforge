@@ -28,7 +28,9 @@ from app.models import (
     SalaryRevision,
     SalaryStructure,
     Shift,
+    User,
 )
+from app.security import hash_password
 
 
 def is_null(val) -> bool:
@@ -460,6 +462,7 @@ def load_all_data():
 
     with SessionLocal() as db:
         try:
+            db.query(User).delete()
             db.query(SalaryStructure).delete()
             db.query(SalaryRevision).delete()
             db.query(InvoicePayment).delete()
@@ -523,6 +526,19 @@ def load_all_data():
                 actual_count = db.query(model_cls).count()
                 status = "MATCH" if actual_count == expected_count else "MISMATCH"
                 report.append([table_name, expected_count, loaded_count, actual_count, status])
+
+            # Demo credentials are only for local learning environments. Only
+            # bcrypt hashes are persisted in users.password_hash.
+            employee_demo = db.get(Employee, "EMP0001")
+            hr_demo = db.query(Employee).filter(Employee.role_id == "R23", Employee.is_active.is_(True)).first()
+            demo_users = [
+                User(user_id="demo-admin", username="admin@zenithnova.com", password_hash=hash_password("AdminPass123!"), role="admin", employee_id=None, is_active=True),
+                User(user_id="demo-hr", username="hr@zenithnova.com", password_hash=hash_password("HrPass123!"), role="hr", employee_id=hr_demo.employee_id if hr_demo else None, is_active=hr_demo is not None),
+                User(user_id="demo-employee", username="employee@zenithnova.com", password_hash=hash_password("EmployeePass123!"), role="employee", employee_id=employee_demo.employee_id if employee_demo else None, is_active=employee_demo is not None and employee_demo.is_active),
+            ]
+            db.add_all(demo_users)
+            db.flush()
+            report.append(["users", len(demo_users), len(demo_users), db.query(User).count(), "MATCH"])
 
             db.commit()
             print("\nTransaction committed successfully!\n")
