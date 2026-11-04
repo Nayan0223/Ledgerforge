@@ -1,7 +1,6 @@
 from fastapi.testclient import TestClient
 import pytest
 
-from app.config import settings
 from app.database import SessionLocal
 from app.main import app
 from app.models import User
@@ -12,17 +11,8 @@ client = TestClient(app)
 
 
 @pytest.fixture(scope="module", autouse=True)
-def seeded_users(monkeypatch_module):
-    settings.secret_key = "test-secret-key-that-is-long-enough-for-hmac"
+def seeded_users():
     load_all_data()
-
-
-@pytest.fixture(scope="module")
-def monkeypatch_module():
-    # Module-scoped fixture counterpart because pytest's built-in monkeypatch is function scoped.
-    original = settings.secret_key
-    yield
-    settings.secret_key = original
 
 
 def login(username="employee@zenithnova.com", password="EmployeePass123!"):
