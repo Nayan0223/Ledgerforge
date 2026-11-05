@@ -114,6 +114,25 @@ def calculate_projected_tax_withholding(
     return monthly_tds
 
 
+def apply_deduction_cap(
+    gross_pay: Decimal,
+    pf_employee: Decimal,
+    esi_employee: Decimal,
+    professional_tax: Decimal,
+    tds: Decimal,
+    other_deductions: Decimal,
+) -> tuple[Decimal, Decimal, Decimal]:
+    """If deductions exceed 85% of gross, drop loan recovery and cap TDS."""
+    statutory = pf_employee + esi_employee + professional_tax
+    total = money(statutory + tds + other_deductions)
+    cap = money(gross_pay * Decimal("0.85"))
+    if total <= cap:
+        return tds, money(other_deductions), total
+    tds = money(max(ZERO, cap - statutory))
+    other = ZERO
+    return tds, other, money(statutory + tds + other)
+
+
 def calculate_employee_month(
     monthly_components: Mapping[str, Decimal],
     payable_days: Decimal,
@@ -126,7 +145,9 @@ def calculate_employee_month(
     rates: Mapping[str, Decimal],
     slabs: list[tuple[Decimal, Decimal | None, Decimal]],
     tax_parameters: Mapping[str, Decimal],
+    other_deductions: Decimal = ZERO,
 ) -> dict[str, Decimal]:
+    payable_days = max(ZERO, min(payable_days, Decimal(calendar_days)))
     earned_components = {
         name: prorate(amount, payable_days, calendar_days)
         for name, amount in monthly_components.items()
@@ -156,7 +177,9 @@ def calculate_employee_month(
         payable_days=payable_days,
         calendar_days=calendar_days,
     )
-    deductions = money(pf + esi + professional_tax + income_tax)
+    income_tax, other, deductions = apply_deduction_cap(
+        gross, pf, esi, professional_tax, income_tax, other_deductions
+    )
     return {
         **{f"earned_{name.lower()}": amount for name, amount in earned_components.items()},
         "monthly_fixed_gross": money(monthly_fixed),
@@ -169,6 +192,7 @@ def calculate_employee_month(
         "esi_employee": esi,
         "professional_tax": professional_tax,
         "tds": income_tax,
+        "other_deductions": other,
         "total_deductions": deductions,
         "net_pay": money(gross - deductions),
     }

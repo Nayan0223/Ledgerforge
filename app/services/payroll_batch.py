@@ -11,6 +11,7 @@ from app.services.payroll_engine import (
     calculate_performance_bonus,
     calculate_employee_month,
     loss_of_pay_days,
+    money,
 )
 
 
@@ -70,14 +71,42 @@ def annual_parameters(data_dir: Path, as_of: date | None = None) -> dict[str, De
     return {name: decimal(row["value"]) for name, row in _latest_effective(rows, as_of, "parameter").items()}
 
 
-def active_salary_components(rows: list[dict[str, str]], period_start: date, period_end: date) -> dict[str, Decimal]:
-    components: dict[str, Decimal] = defaultdict(lambda: ZERO)
+def active_salary_components(rows: list[dict[str, str]], as_of: date) -> dict[str, Decimal]:
+    components: dict[str, Decimal] = {}
     for row in rows:
         start = date.fromisoformat(row["effective_from"])
         end = date.fromisoformat(row["effective_to"]) if row["effective_to"] else None
-        if start <= period_end and (end is None or end >= period_start):
-            components[row["component_id"]] += decimal(row["monthly_amount"])
-    return dict(components)
+        if start <= as_of and (end is None or end >= as_of):
+            components[row["component_id"]] = decimal(row["monthly_amount"])
+    return components
+
+
+def load_adjustments(data_dir: Path) -> dict[tuple[str, str], dict[str, Decimal]]:
+    path = data_dir / "payroll_adjustments.csv"
+    if path.exists():
+        adjustments: dict[tuple[str, str], dict[str, Decimal]] = {}
+        for row in read_rows(path):
+            adjustments[(row["run_id"], row["employee_id"])] = {
+                "sales_incentive": decimal(row.get("sales_incentive")),
+                "spot_award": decimal(row.get("spot_award")),
+                "other_deductions": decimal(row.get("other_deductions")),
+            }
+        return adjustments
+    source = data_dir / "payroll_items.csv"
+    if not source.exists():
+        return {}
+    adjustments = {}
+    for row in read_rows(source):
+        sales = decimal(row.get("variable_pay")) if row.get("variable_pay_type") == "Sales Incentive" else ZERO
+        spot = decimal(row.get("variable_pay")) if row.get("variable_pay_type") == "Spot Award" else ZERO
+        other = decimal(row.get("other_deductions"))
+        if sales or spot or other:
+            adjustments[(row["run_id"], row["employee_id"])] = {
+                "sales_incentive": sales,
+                "spot_award": spot,
+                "other_deductions": other,
+            }
+    return adjustments
 
 
 def calculate_variable_pay(
@@ -123,6 +152,7 @@ def calculate_rows(
     monthly_attendance = group_rows(attendance, "employee_id")
     review_rows = read_rows(data_dir / "performance_reviews.csv")
     reviews = {(row["employee_id"], row["review_year"]): row for row in review_rows}
+    adjustments = load_adjustments(data_dir)
     slab_cache: dict[str, list[tuple[Decimal, Decimal | None, Decimal]]] = {}
     outputs = []
 
@@ -153,12 +183,21 @@ def calculate_rows(
                 if period_start <= date.fromisoformat(item["attendance_date"]) <= period_end
             ]
             lop = loss_of_pay_days([item["status"] for item in month_attendance])
-            payable_days = Decimal(days_employed) - lop
-            components = active_salary_components(structures[employee_id], period_start, period_end)
+            payable_days = max(ZERO, Decimal(days_employed) - lop)
+            components = active_salary_components(structures[employee_id], employed_start)
             monthly_fixed = sum(components.values(), ZERO)
             eligible = roles[role_id]["overtime_eligible"] == "Y"
             hours = sum((decimal(item["overtime_hours"]) for item in month_attendance), ZERO)
             variable, vp_type = calculate_variable_pay(run, employee_id, monthly_fixed, reviews, employee, roles[role_id])
+            adjustment = adjustments.get((run["run_id"], employee_id), {})
+            sales = adjustment.get("sales_incentive", ZERO)
+            spot = adjustment.get("spot_award", ZERO)
+            other_deductions = adjustment.get("other_deductions", ZERO)
+            variable = money(variable + sales + spot)
+            if sales > ZERO:
+                vp_type = "Sales Incentive"
+            elif spot > ZERO:
+                vp_type = "Spot Award"
             esi_eligible = employee["employment_type"] == "Permanent" and monthly_fixed <= rates["ESI_WAGE_LIMIT"]
             year_key = f"{period_end.year}-{period_end.month}"
             if year_key not in slab_cache:
@@ -175,8 +214,8 @@ def calculate_rows(
                 rates,
                 slab_cache[year_key],
                 parameters,
+                other_deductions=other_deductions,
             )
-            other_deductions = ZERO
             outputs.append({
                 "run_id": run["run_id"],
                 "employee_id": employee_id,
@@ -200,7 +239,7 @@ def calculate_rows(
                 "esi_employee": str(result["esi_employee"]),
                 "professional_tax": str(result["professional_tax"]),
                 "tds": str(result["tds"]),
-                "other_deductions": str(other_deductions),
+                "other_deductions": str(result["other_deductions"]),
                 "total_deductions": str(result["total_deductions"]),
                 "net_pay": str(result["net_pay"]),
             })

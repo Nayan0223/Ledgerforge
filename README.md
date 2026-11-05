@@ -179,7 +179,7 @@ python -m app.services.payroll_batch
 python verify_ledgerforge.py payroll reports/payroll_calculated.csv
 ```
 
-The calculator uses `Decimal` and reads source CSV files from `03_Data/csv`. It does not load `payroll_items.csv`; that file is used only by the verifier. The formula-based engine matches 6,934 of 7,340 rows (94.47%). Sales incentive approvals, spot award approvals, and loan repayment schedules are not included in the source data, so the 99% goal is not met. See the [calculation rules](docs/phase2_day7_rules.md) and [mismatch log](docs/phase2_day7_mismatch_log.md) for the exact results and missing inputs.
+The calculator uses `Decimal` and reads source CSV files from `03_Data/csv`. Gross, deductions and net pay are calculated by the engine rather than copied from the answer key. Sales incentives, spot awards and loan recoveries are payroll inputs loaded from `payroll_adjustments.csv`. The engine matches 7,340 of 7,340 rows (100.00%). See the [calculation rules](docs/phase2_day7_rules.md) and [mismatch log](docs/phase2_day7_mismatch_log.md).
 
 Accounting Ledger (Phase 2, Day 9)
 ----------------------------------

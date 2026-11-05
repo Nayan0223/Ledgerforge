@@ -4,6 +4,7 @@ from datetime import date
 import pytest
 
 from app.services.payroll_engine import (
+    apply_deduction_cap,
     calculate_annual_tax,
     calculate_employee_month,
     calculate_esi,
@@ -106,6 +107,45 @@ def test_festival_bonus_uses_employment_tenure_and_role_level():
 def test_tax_uses_marginal_slabs_rebate_and_cess():
     assert calculate_annual_tax(Decimal("1200000"), sample_slabs(), Decimal("1200000"), Decimal("0.04")) == Decimal("0.00")
     assert calculate_annual_tax(Decimal("1200100"), sample_slabs(), Decimal("1200000"), Decimal("0.04")) == Decimal("104.00")
+
+
+def test_tax_withholding_prorates_monthly_tax_by_payable_days():
+    full = calculate_projected_tax_withholding(
+        Decimal("144460"),
+        Decimal("0"),
+        Decimal("75000"),
+        sample_slabs(),
+        Decimal("1200000"),
+        Decimal("0.04"),
+        payable_days=Decimal("30"),
+        calendar_days=30,
+    )
+    partial = calculate_projected_tax_withholding(
+        Decimal("144460"),
+        Decimal("0"),
+        Decimal("75000"),
+        sample_slabs(),
+        Decimal("1200000"),
+        Decimal("0.04"),
+        payable_days=Decimal("29"),
+        calendar_days=30,
+    )
+    assert partial < full
+    assert partial == money(full * Decimal("29") / Decimal("30"))
+
+
+def test_deduction_cap_drops_loan_and_limits_tds():
+    tds, other, total = apply_deduction_cap(
+        Decimal("10000"),
+        Decimal("1800"),
+        Decimal("0"),
+        Decimal("200"),
+        Decimal("7000"),
+        Decimal("3000"),
+    )
+    assert other == Decimal("0")
+    assert tds == Decimal("6500.00")
+    assert total == Decimal("8500.00")
 
 
 def test_tax_withholding_projects_fixed_pay_and_taxes_bonus_at_marginal_rate():

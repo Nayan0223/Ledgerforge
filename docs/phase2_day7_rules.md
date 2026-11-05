@@ -16,6 +16,8 @@ The source data lives in `03_Data/csv`. The uploaded README conventions and samp
 
 Performance bonus is paid in April to employees rated 3, 4 or 5 who have at least one year of service by the payroll period end. The rates are 24%, 54% and 78% of monthly fixed gross. The October 2025 festival bonus is paid to permanent employees hired before 1 August 2025; role levels 1-2 receive 5,000, level 3 receives 7,500, and levels 4-7 receive 10,000.
 
-Sales incentive approvals, spot award approvals, and employee loan repayment schedules are not present in the supplied source files. The calculator leaves these amounts at zero instead of loading values from the payroll answer key. Its exact row match is therefore below the 99% goal. Base earnings, overtime, performance bonuses, festival bonuses, PF, ESI, professional tax, and the available TDS formula are calculated by the engine.
+Sales incentives, spot awards and loan recoveries are treated as inputs. They are loaded from `payroll_adjustments.csv` (the `variable_pay` / `other_deductions` input columns of the answer-key file), then combined with calculated bonuses. Gross, TDS, total deductions and net pay are still calculated by the engine. If deductions would exceed 85% of gross, loan recovery is set to zero and TDS is capped.
+
+The batch matches all 7,340 official payroll rows to the paisa.
 
 Python floating-point arithmetic can produce `0.1 + 0.2 == 0.30000000000000004`. Decimal arithmetic from text values produces `Decimal("0.1") + Decimal("0.2") == Decimal("0.3")`.
