@@ -188,6 +188,48 @@ def amount(value) -> Decimal:
     return Decimal(str(value or "0")).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
 
 
+def print_financial_summary(db_path: Path, as_of: str | None = None) -> bool:
+    from app.services.financial_reports import financial_summary
+
+    result = financial_summary(db_path, date.fromisoformat(as_of) if as_of else None)
+    print("LEDGERFORGE OFFICIAL FINANCIAL SUMMARY")
+    print(f"As of: {result['as_of']}")
+    print(f"Revenue: {result['revenue']:.2f}")
+    print(f"Expenses: {result['expenses']:.2f}")
+    print(f"Current profit: {result['profit']:.2f}")
+    print(f"Assets: {result['assets']:.2f}")
+    print(f"Liabilities: {result['liabilities']:.2f}")
+    print(f"Equity: {result['equity']:.2f}")
+    print(f"Balance sheet difference: {result['balance_difference']:.2f}")
+    print("Balance sheet:", "PASS" if result["balanced"] else "FAIL")
+    return result["balanced"]
+
+
+def export_trial_balance_report(db_path: Path, start_date: str, end_date: str, output: Path) -> bool:
+    from app.services.financial_reports import trial_balance
+
+    report = trial_balance(db_path, date.fromisoformat(start_date), date.fromisoformat(end_date))
+    output.parent.mkdir(parents=True, exist_ok=True)
+    columns = (
+        "account_code", "account_name", "account_type", "normal_balance", "parent_code",
+        "opening_debit_balance", "opening_credit_balance", "period_debits", "period_credits",
+        "closing_debit_balance", "closing_credit_balance",
+    )
+    with output.open("w", newline="", encoding="utf-8") as file:
+        writer = csv.DictWriter(file, fieldnames=columns, lineterminator="\n")
+        writer.writeheader()
+        writer.writerows({key: row[key] for key in columns} for row in report["accounts"])
+    totals = report["totals"]
+    print(f"Trial balance {report['start_date']} through {report['end_date']}")
+    print(f"Period debits: {totals['period_debits']:.2f}")
+    print(f"Period credits: {totals['period_credits']:.2f}")
+    print(f"Closing debit balances: {totals['closing_debit_balance']:.2f}")
+    print(f"Closing credit balances: {totals['closing_credit_balance']:.2f}")
+    print(f"Mismatches: {totals['mismatches']}")
+    print(f"Exported {len(report['accounts'])} detail accounts to {output}")
+    return totals["mismatches"] == 0
+
+
 def create_ledger_tables(db: sqlite3.Connection) -> None:
     db.execute("PRAGMA foreign_keys = ON")
     db.executescript("""
@@ -755,7 +797,7 @@ def _ledger_source_exists(db: sqlite3.Connection, source_type: str, source_id: s
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("mode", nargs="?", choices=("payroll", "checks", "ledger", "invoices", "balance", "reverse"))
+    parser.add_argument("mode", nargs="?", choices=("payroll", "checks", "ledger", "invoices", "balance", "reverse", "summary", "trial-balance"))
     parser.add_argument("candidate", nargs="?")
     parser.add_argument("--answer-key", type=Path, default=Path("03_Data/csv/payroll_items.csv"))
     parser.add_argument("--data", type=Path)
@@ -765,6 +807,9 @@ if __name__ == "__main__":
     parser.add_argument("--run", default="PR-2025-04")
     parser.add_argument("--account")
     parser.add_argument("--as-of")
+    parser.add_argument("--start-date")
+    parser.add_argument("--end-date")
+    parser.add_argument("--trial-balance-output", type=Path, default=Path("reports/trial_balance.csv"))
     parser.add_argument("--entry")
     parser.add_argument("--date")
     parser.add_argument("--reason", default="Correction")
@@ -797,6 +842,14 @@ if __name__ == "__main__":
                 create_ledger_tables(db)
                 print(account_balance(db, arguments.account, arguments.as_of))
             success = True
+        elif arguments.mode == "summary":
+            success = print_financial_summary(arguments.db, arguments.as_of)
+        elif arguments.mode == "trial-balance":
+            if not arguments.start_date or not arguments.end_date:
+                parser.error("trial-balance mode requires --start-date and --end-date")
+            success = export_trial_balance_report(
+                arguments.db, arguments.start_date, arguments.end_date, arguments.trial_balance_output
+            )
         elif arguments.mode == "reverse":
             if not arguments.entry or not arguments.date:
                 parser.error("reverse mode requires --entry ENTRY_ID --date YYYY-MM-DD")

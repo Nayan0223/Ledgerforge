@@ -1,6 +1,6 @@
 from fastapi import Depends, FastAPI
 from .database import Base, engine
-from .routers import auth, departments, employees, expenses, invoices, payroll_runs, payslips, salary, statutory_reports, tax_rules, time_tracking
+from .routers import auth, departments, employees, expenses, financial_reports, invoices, payroll_runs, payslips, salary, statutory_reports, tax_rules, time_tracking
 from .security import require_authenticated, require_roles
 
 Base.metadata.create_all(engine)
@@ -33,3 +33,4 @@ app.include_router(expenses.router, dependencies=[Depends(require_roles("admin",
 app.include_router(payroll_runs.router, dependencies=[Depends(require_roles("admin", "hr"))])
 app.include_router(tax_rules.router, dependencies=[Depends(require_authenticated)])
 app.include_router(statutory_reports.router, dependencies=[Depends(require_authenticated)])
+app.include_router(financial_reports.router, dependencies=[Depends(require_roles("admin", "hr"))])

@@ -64,6 +64,78 @@ class StatutoryReportOut(BaseModel):
     totals: StatutoryTotals
 
 
+class TrialBalanceAccount(BaseModel):
+    account_code: str
+    account_name: str
+    account_type: str
+    normal_balance: str
+    parent_code: str | None
+    is_group: bool
+    is_active: bool
+    opening_debit_balance: Decimal
+    opening_credit_balance: Decimal
+    period_debits: Decimal
+    period_credits: Decimal
+    closing_debit_balance: Decimal
+    closing_credit_balance: Decimal
+
+
+class TrialBalanceTotals(BaseModel):
+    opening_debit_balance: Decimal
+    opening_credit_balance: Decimal
+    period_debits: Decimal
+    period_credits: Decimal
+    closing_debit_balance: Decimal
+    closing_credit_balance: Decimal
+    mismatches: int
+
+
+class TrialBalanceOut(BaseModel):
+    start_date: date
+    end_date: date
+    accounts: list[TrialBalanceAccount]
+    totals: TrialBalanceTotals
+
+
+class StatementAccount(BaseModel):
+    account_code: str
+    account_name: str
+    parent_code: str | None
+    balance: Decimal
+
+
+class StatementGroupTotal(BaseModel):
+    account_code: str
+    account_name: str
+    balance: Decimal
+
+
+class ProfitAndLossOut(BaseModel):
+    start_date: date
+    end_date: date
+    revenue: Decimal
+    expenses: Decimal
+    net_profit: Decimal
+    income_accounts: list[StatementAccount]
+    expense_accounts: list[StatementAccount]
+    group_totals: list[StatementGroupTotal]
+
+
+class BalanceSheetOut(BaseModel):
+    as_of: date
+    assets: list[StatementAccount]
+    liabilities: list[StatementAccount]
+    equity: list[StatementAccount]
+    group_totals: list[StatementGroupTotal]
+    total_assets: Decimal
+    total_liabilities: Decimal
+    total_equity: Decimal
+    current_profit: Decimal
+    liabilities_equity_and_profit: Decimal
+    difference: Decimal
+    balanced: bool
+
+
 class DepartmentOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
