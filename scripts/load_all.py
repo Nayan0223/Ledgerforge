@@ -28,6 +28,9 @@ from app.models import (
     SalaryRevision,
     SalaryStructure,
     Shift,
+    StatutoryRate,
+    TaxParameter,
+    TaxSlab,
     User,
 )
 from app.security import hash_password
@@ -432,6 +435,46 @@ def load_attendance_chunks(csv_path: Path, db, chunksize: int = 5000) -> int:
     return count
 
 
+def load_tax_configuration(data_dir: Path, db) -> int:
+    default_effective_from = date(2025, 4, 1)
+    count = 0
+    for row in read_csv_records(data_dir / "tax_slabs.csv"):
+        slab = TaxSlab(
+            slab_id=parse_str(row["slab_id"]),
+            regime=parse_str(row["regime"]).upper(),
+            financial_year=parse_str(row["financial_year"]),
+            income_from=parse_decimal(row["income_from"]),
+            income_to=parse_decimal(row.get("income_to")),
+            rate_percent=parse_decimal(row["rate_percent"]),
+            effective_from=parse_date(row.get("effective_from")) or default_effective_from,
+            note=parse_str(row.get("note")),
+        )
+        db.merge(slab)
+        count += 1
+    for row in read_csv_records(data_dir / "tax_parameters.csv"):
+        db.merge(TaxParameter(
+            parameter=parse_str(row["parameter"]),
+            effective_from=parse_date(row.get("effective_from")) or default_effective_from,
+            value=parse_decimal(row["value"]),
+            note=parse_str(row.get("note")),
+        ))
+        count += 1
+    for row in read_csv_records(data_dir / "statutory_rates.csv"):
+        db.merge(StatutoryRate(
+            parameter=parse_str(row["parameter"]),
+            effective_from=parse_date(row.get("effective_from")) or default_effective_from,
+            value=parse_decimal(row["value"]),
+            unit=parse_str(row.get("unit")) or "",
+            note=parse_str(row.get("note")),
+        ))
+        count += 1
+    return count
+
+
+def read_csv_records(csv_path: Path) -> list[dict[str, str]]:
+    return pd.read_csv(csv_path, dtype=str).fillna("").to_dict("records")
+
+
 def load_all_data():
     Base.metadata.create_all(engine)
     data_dir = Path(settings.data_dir)
@@ -463,6 +506,9 @@ def load_all_data():
     with SessionLocal() as db:
         try:
             db.query(User).delete()
+            db.query(TaxSlab).delete()
+            db.query(TaxParameter).delete()
+            db.query(StatutoryRate).delete()
             db.query(SalaryStructure).delete()
             db.query(SalaryRevision).delete()
             db.query(InvoicePayment).delete()
@@ -526,6 +572,10 @@ def load_all_data():
                 actual_count = db.query(model_cls).count()
                 status = "MATCH" if actual_count == expected_count else "MISMATCH"
                 report.append([table_name, expected_count, loaded_count, actual_count, status])
+
+            config_rows = load_tax_configuration(Path(settings.payroll_data_dir), db)
+            db.flush()
+            report.append(["tax_configuration", config_rows, config_rows, config_rows, "MATCH"])
 
             # Demo credentials are only for local learning environments. Only
             # bcrypt hashes are persisted in users.password_hash.

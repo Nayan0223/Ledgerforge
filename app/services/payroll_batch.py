@@ -30,22 +30,44 @@ def group_rows(rows: list[dict[str, str]], key: str) -> dict[str, list[dict[str,
     return grouped
 
 
-def load_rates(data_dir: Path) -> dict[str, Decimal]:
+def _latest_effective(rows: list[dict[str, str]], as_of: date, key: str) -> dict[str, dict[str, str]]:
+    latest = {}
+    for row in rows:
+        effective_from = date.fromisoformat(row.get("effective_from") or "1900-01-01")
+        if effective_from <= as_of and (row[key] not in latest or effective_from >= date.fromisoformat(latest[row[key]].get("effective_from") or "1900-01-01")):
+            latest[row[key]] = row
+    return latest
+
+
+def load_rates(data_dir: Path, as_of: date | None = None) -> dict[str, Decimal]:
+    as_of = as_of or date.max
     rows = read_rows(data_dir / "statutory_rates.csv")
-    return {row["parameter"]: decimal(row["value"]) for row in rows}
+    return {name: decimal(row["value"]) for name, row in _latest_effective(rows, as_of, "parameter").items()}
 
 
 def slabs_for(data_dir: Path, period_end: date) -> list[tuple[Decimal, Decimal | None, Decimal]]:
     financial_year = f"FY{period_end.year}-{str(period_end.year + 1)[-2:]}" if period_end.month >= 4 else f"FY{period_end.year - 1}-{str(period_end.year)[-2:]}"
-    rows = [row for row in read_rows(data_dir / "tax_slabs.csv") if row["financial_year"] == financial_year and row["regime"] == "NEW"]
+    rows = [
+        row for row in read_rows(data_dir / "tax_slabs.csv")
+        if row["financial_year"] == financial_year
+        and row["regime"] == "NEW"
+        and date.fromisoformat(row.get("effective_from") or "1900-01-01") <= period_end
+    ]
+    rows_by_id = {}
+    for row in rows:
+        current = rows_by_id.get(row["slab_id"])
+        if current is None or row.get("effective_from", "1900-01-01") >= current.get("effective_from", "1900-01-01"):
+            rows_by_id[row["slab_id"]] = row
     return [
         (decimal(row["income_from"]), decimal(row["income_to"]) if row["income_to"] else None, decimal(row["rate_percent"]) / Decimal("100"))
-        for row in rows
+        for row in sorted(rows_by_id.values(), key=lambda item: decimal(item["income_from"]))
     ]
 
 
-def annual_parameters(data_dir: Path) -> dict[str, Decimal]:
-    return {row["parameter"]: decimal(row["value"]) for row in read_rows(data_dir / "tax_parameters.csv")}
+def annual_parameters(data_dir: Path, as_of: date | None = None) -> dict[str, Decimal]:
+    as_of = as_of or date.max
+    rows = read_rows(data_dir / "tax_parameters.csv")
+    return {name: decimal(row["value"]) for name, row in _latest_effective(rows, as_of, "parameter").items()}
 
 
 def active_salary_components(rows: list[dict[str, str]], period_start: date, period_end: date) -> dict[str, Decimal]:
@@ -91,6 +113,7 @@ def calculate_variable_pay(
 def calculate_rows(
     data_dir: Path,
     runs: list[dict[str, str]] | None = None,
+    rule_overrides: dict | None = None,
 ) -> list[dict[str, str]]:
     attendance = read_rows(data_dir / "attendance.csv")
     employees = {row["employee_id"]: row for row in read_rows(data_dir / "employees.csv")}
@@ -100,14 +123,14 @@ def calculate_rows(
     monthly_attendance = group_rows(attendance, "employee_id")
     review_rows = read_rows(data_dir / "performance_reviews.csv")
     reviews = {(row["employee_id"], row["review_year"]): row for row in review_rows}
-    rates = load_rates(data_dir)
-    parameters = annual_parameters(data_dir)
     slab_cache: dict[str, list[tuple[Decimal, Decimal | None, Decimal]]] = {}
     outputs = []
 
     for run in runs if runs is not None else read_rows(data_dir / "payroll_runs.csv"):
         period_start = date.fromisoformat(run["period_start"])
         period_end = date.fromisoformat(run["period_end"])
+        rates = rule_overrides["rates"] if rule_overrides else load_rates(data_dir, period_end)
+        parameters = rule_overrides["tax_parameters"] if rule_overrides else annual_parameters(data_dir, period_end)
         for employee_id, employee in employees.items():
             hire_date = date.fromisoformat(employee["hire_date"])
             exit_date = date.fromisoformat(employee["exit_date"]) if employee["exit_date"] else period_end
@@ -139,7 +162,7 @@ def calculate_rows(
             esi_eligible = employee["employment_type"] == "Permanent" and monthly_fixed <= rates["ESI_WAGE_LIMIT"]
             year_key = f"{period_end.year}-{period_end.month}"
             if year_key not in slab_cache:
-                slab_cache[year_key] = slabs_for(data_dir, period_end)
+                slab_cache[year_key] = rule_overrides["slabs"] if rule_overrides else slabs_for(data_dir, period_end)
             result = calculate_employee_month(
                 components,
                 payable_days,

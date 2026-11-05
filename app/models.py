@@ -44,6 +44,46 @@ class User(Base):
     is_active: Mapped[bool] = mapped_column(nullable=False, default=True)
 
 
+class TaxSlab(Base):
+    __tablename__ = "tax_slabs"
+    __table_args__ = (
+        CheckConstraint("income_from >= 0", name="ck_tax_slabs_income_from_nonnegative"),
+        CheckConstraint("income_to IS NULL OR income_to > income_from", name="ck_tax_slabs_income_bounds"),
+        CheckConstraint("rate_percent >= 0 AND rate_percent <= 100", name="ck_tax_slabs_rate_range"),
+        Index("ix_tax_slabs_lookup", "financial_year", "regime", "effective_from"),
+    )
+
+    slab_id: Mapped[str] = mapped_column(String(30), primary_key=True)
+    effective_from: Mapped[date] = mapped_column(Date, primary_key=True)
+    regime: Mapped[str] = mapped_column(String(20), nullable=False)
+    financial_year: Mapped[str] = mapped_column(String(12), nullable=False)
+    income_from: Mapped[Decimal] = mapped_column(Numeric(14, 2), nullable=False)
+    income_to: Mapped[Decimal | None] = mapped_column(Numeric(14, 2), nullable=True)
+    rate_percent: Mapped[Decimal] = mapped_column(Numeric(7, 4), nullable=False)
+    note: Mapped[str | None] = mapped_column(String(300), nullable=True)
+
+
+class TaxParameter(Base):
+    __tablename__ = "tax_parameters"
+    __table_args__ = (Index("ix_tax_parameters_effective", "parameter", "effective_from"),)
+
+    parameter: Mapped[str] = mapped_column(String(60), primary_key=True)
+    effective_from: Mapped[date] = mapped_column(Date, primary_key=True)
+    value: Mapped[Decimal] = mapped_column(Numeric(14, 4), nullable=False)
+    note: Mapped[str | None] = mapped_column(String(300), nullable=True)
+
+
+class StatutoryRate(Base):
+    __tablename__ = "statutory_rates"
+    __table_args__ = (Index("ix_statutory_rates_effective", "parameter", "effective_from"),)
+
+    parameter: Mapped[str] = mapped_column(String(60), primary_key=True)
+    effective_from: Mapped[date] = mapped_column(Date, primary_key=True)
+    value: Mapped[Decimal] = mapped_column(Numeric(14, 4), nullable=False)
+    unit: Mapped[str] = mapped_column(String(40), nullable=False)
+    note: Mapped[str | None] = mapped_column(String(300), nullable=True)
+
+
 class Employee(Base):
     __tablename__ = "employees"
     __table_args__ = (

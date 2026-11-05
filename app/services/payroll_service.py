@@ -127,8 +127,9 @@ def process_run(db: Session, run_id: str) -> PayrollRun:
         return run
     if run.status != "DRAFT":
         raise HTTPException(status_code=409, detail="Only a draft payroll run can be processed")
-    from app.services.payroll_batch import calculate_rows, load_rates
+    from app.services.payroll_batch import calculate_rows
     from app.services.payroll_engine import calculate_percentage_deduction
+    from app.services.tax_rules import configuration_for
 
     data_dir = Path(settings.payroll_data_dir)
     run_spec = {
@@ -137,14 +138,15 @@ def process_run(db: Session, run_id: str) -> PayrollRun:
         "period_end": run.period_end.isoformat(),
     }
     try:
-        rows = calculate_rows(data_dir, runs=[run_spec])
+        rule_configuration = configuration_for(db, run.period_end)
+        rows = calculate_rows(data_dir, runs=[run_spec], rule_overrides=rule_configuration)
         if not rows:
             raise ValueError(f"No employees were eligible for payroll run {run_id}")
         employee_rows = {row["employee_id"]: row for row in _read_csv(data_dir / "employees.csv")}
         assignments: dict[str, list[dict[str, str]]] = {}
         for assignment in _read_csv(data_dir / "employee_assignments.csv"):
             assignments.setdefault(assignment["employee_id"], []).append(assignment)
-        rates = load_rates(data_dir)
+        rates = rule_configuration["rates"]
         pf_rate = rates["PF_EMPLOYER_RATE"] / Decimal("100")
         pf_ceiling = rates["PF_WAGE_CEILING"]
         esi_rate = rates["ESI_EMPLOYER_RATE"] / Decimal("100")

@@ -16,6 +16,54 @@ class TokenOut(BaseModel):
     expires_in: int = 1800
 
 
+class TaxSlabOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    slab_id: str
+    regime: str
+    financial_year: str
+    income_from: Decimal
+    income_to: Decimal | None
+    rate_percent: Decimal
+    effective_from: date
+    note: str | None = None
+
+
+class TaxSlabRateUpdate(BaseModel):
+    rate_percent: Decimal = Field(ge=0, le=100, max_digits=7, decimal_places=4)
+    effective_from: date
+    note: str | None = Field(None, max_length=300)
+
+
+class StatutoryEmployeeRow(BaseModel):
+    employee_id: str
+    pf_employee: Decimal
+    pf_employer: Decimal
+    pf_total: Decimal
+    esi_employee: Decimal
+    esi_employer: Decimal
+    esi_total: Decimal
+    tds: Decimal
+
+
+class StatutoryTotals(BaseModel):
+    pf_employee: Decimal
+    pf_employer: Decimal
+    pf_total: Decimal
+    esi_employee: Decimal
+    esi_employer: Decimal
+    esi_total: Decimal
+    tds: Decimal
+
+
+class StatutoryReportOut(BaseModel):
+    period: str
+    run_id: str
+    run_status: str
+    employees: list[StatutoryEmployeeRow]
+    totals: StatutoryTotals
+
+
 class DepartmentOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
