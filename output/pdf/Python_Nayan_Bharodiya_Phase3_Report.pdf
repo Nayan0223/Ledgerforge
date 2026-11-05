@@ -1,0 +1,219 @@
+%PDF-1.4
+%“Œ‹ž ReportLab Generated PDF document (opensource)
+1 0 obj
+<<
+/F1 2 0 R /F2 3 0 R /F3 14 0 R
+>>
+endobj
+2 0 obj
+<<
+/BaseFont /Helvetica /Encoding /WinAnsiEncoding /Name /F1 /Subtype /Type1 /Type /Font
+>>
+endobj
+3 0 obj
+<<
+/BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding /Name /F2 /Subtype /Type1 /Type /Font
+>>
+endobj
+4 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Nayan0223/Ledgerforge/tree/phase-3)
+>> /Border [ 0 0 0 ] /Rect [ 397.1811 705.0719 429.6981 717.5719 ] /Subtype /Link /Type /Annot
+>>
+endobj
+5 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Nayan0223/Ledgerforge)
+>> /Border [ 0 0 0 ] /Rect [ 142.063 680.5719 285.64 693.0719 ] /Subtype /Link /Type /Annot
+>>
+endobj
+6 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Nayan0223/Ledgerforge/blob/main/tests/test_expenses.py)
+>> /Border [ 0 0 0 ] /Rect [ 295.1339 599.0719 491.4779 611.5719 ] /Subtype /Link /Type /Annot
+>>
+endobj
+7 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Nayan0223/Ledgerforge/blob/main/tests/test_expenses.py)
+>> /Border [ 0 0 0 ] /Rect [ 295.1339 586.5719 334.6529 599.0719 ] /Subtype /Link /Type /Annot
+>>
+endobj
+8 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Nayan0223/Ledgerforge/blob/main/reports/phase3_day12_payroll_check2.csv)
+>> /Border [ 0 0 0 ] /Rect [ 295.1339 564.0719 529.7369 576.5719 ] /Subtype /Link /Type /Annot
+>>
+endobj
+9 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Nayan0223/Ledgerforge/blob/main/reports/phase3_day12_payroll_check2.csv)
+>> /Border [ 0 0 0 ] /Rect [ 295.1339 551.5719 315.6449 564.0719 ] /Subtype /Link /Type /Annot
+>>
+endobj
+10 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Nayan0223/Ledgerforge/blob/main/tests/test_auth.py)
+>> /Border [ 0 0 0 ] /Rect [ 295.1339 522.8219 518.2439 535.3219 ] /Subtype /Link /Type /Annot
+>>
+endobj
+11 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Nayan0223/Ledgerforge/blob/main/tests/test_tax_rules.py)
+>> /Border [ 0 0 0 ] /Rect [ 295.1339 487.8219 526.2269 500.3219 ] /Subtype /Link /Type /Annot
+>>
+endobj
+12 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Nayan0223/Ledgerforge/blob/main/reports/task15_trial_balance.csv)
+>> /Border [ 0 0 0 ] /Rect [ 295.1339 459.0719 521.7179 471.5719 ] /Subtype /Link /Type /Annot
+>>
+endobj
+13 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Nayan0223/Ledgerforge/blob/main/reports/task15_trial_balance.csv)
+>> /Border [ 0 0 0 ] /Rect [ 295.1339 446.5719 346.6589 459.0719 ] /Subtype /Link /Type /Annot
+>>
+endobj
+14 0 obj
+<<
+/BaseFont /Courier /Encoding /WinAnsiEncoding /Name /F3 /Subtype /Type1 /Type /Font
+>>
+endobj
+15 0 obj
+<<
+/Annots [ 4 0 R 5 0 R 6 0 R 7 0 R 8 0 R 9 0 R 10 0 R 11 0 R 12 0 R 13 0 R ] /Contents 25 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 24 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 
+  /Trans <<
+
+>> /Type /Page
+>>
+endobj
+16 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Nayan0223/Ledgerforge)
+>> /Border [ 0 0 0 ] /Rect [ 62.69291 232.4969 132.1294 242.6969 ] /Subtype /Link /Type /Annot
+>>
+endobj
+17 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Nayan0223/Ledgerforge/tree/phase-3)
+>> /Border [ 0 0 0 ] /Rect [ 139.0654 232.4969 189.1474 242.6969 ] /Subtype /Link /Type /Annot
+>>
+endobj
+18 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Nayan0223/Ledgerforge/blob/main/reports/phase3_day12_payroll_check2.csv)
+>> /Border [ 0 0 0 ] /Rect [ 196.0834 232.4969 310.8674 242.6969 ] /Subtype /Link /Type /Annot
+>>
+endobj
+19 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Nayan0223/Ledgerforge/blob/main/reports/task15_trial_balance.csv)
+>> /Border [ 0 0 0 ] /Rect [ 317.8034 232.4969 387.2399 242.6969 ] /Subtype /Link /Type /Annot
+>>
+endobj
+20 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Nayan0223/Ledgerforge/blob/main/README.md)
+>> /Border [ 0 0 0 ] /Rect [ 394.1759 232.4969 430.5389 242.6969 ] /Subtype /Link /Type /Annot
+>>
+endobj
+21 0 obj
+<<
+/Annots [ 16 0 R 17 0 R 18 0 R 19 0 R 20 0 R ] /Contents 26 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 24 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 
+  /Trans <<
+
+>> /Type /Page
+>>
+endobj
+22 0 obj
+<<
+/PageMode /UseNone /Pages 24 0 R /Type /Catalog
+>>
+endobj
+23 0 obj
+<<
+/Author (Nayan Bharodiya) /CreationDate (D:20261105110445+05'00') /Creator (\(unspecified\)) /Keywords () /ModDate (D:20261105110445+05'00') /Producer (ReportLab PDF Library - \(opensource\)) 
+  /Subject (\(unspecified\)) /Title (Python Nayan Bharodiya Phase 3 Report) /Trapped /False
+>>
+endobj
+24 0 obj
+<<
+/Count 2 /Kids [ 15 0 R 21 0 R ] /Type /Pages
+>>
+endobj
+25 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 2366
+>>
+stream
+GauHM>BAd^'RnB33"Kk]D8GFJbO/SX2r!Rlg<t^i?Zq0$5Qj#R;qiR/VE_fXaMp+E:*@YpR)G+5Sa31p&KDX:\GJ?n!PBMln.Q$Z?p"[s49ab<\/:k:F6;^8?oeEDPeMqf5!pKA$%Mkpk4rtGQ@L'%5pRWab4h^8UkBKX1A(K@kiU\6Y0JLLO^l8@Y[ZV688qpgVgK46!M6KB(57k+cjjB=l:^C;3n,9=:T?Y`0O@&+^Ou(60`I[-r/Te)<X5?39)H?CUEDl\8K6fer29cHV=5qVnNJH-MMMd-#nW&K(![j?Pu1^R3'X!#n!>Vb(+-M@`j"bc.s@Wqp(od3%a-2A>IL<N^lY+N%DB_RDinje,(%M;P3mX\)>G`,DWb^l[;`g5T<e*<AMX#k7b_C7-8<`hoTk5s%UXN(br-rD71.iMnuc#+TCsLPCB"NB[+1#?5XiJH6ACrVPE8/s,\5j><6,YGW8R^]R>(J2B?\aS20LH1o+NZ*37]tjaUit!:1Y#)ro@=\=n('_\=mqY#sgj1/tr$?=kPqX[FGWs_4%Xu2%9:*L0KkWqh</?=hHV_]LBV!c9qSsb*N#ZbY9HdWL0TFaW[h(Gn[II?4b_k.1?dKB7\Y*0d90LcZM+HK#&%b>*H;qfdU]eT=;'5S`)[`dVSeC'HZgmYuS<.TQ[nLDW5-1\b;obC?Vn?KTO)E41ha8T(ndm1tRP0/$lc?niW-dG)'c!8C^mebCo(2K@b>:*nf6M_bkFf-e;mLEX:$anb;JsEgVbTX!T%LLn'Se=^1@JhJ:]DCTTQi7UQdE:UtI*WM9f$['q++HNdt7EZ%U'K6g]n<LT;PlTmE,HWTJ=&9tBLMd/:SkRmsZH>+On6a<lb.DE,B2Yh4H$&YTfOO8&7O9'X&>8]ea.UukH^s?m-*hm6U,oa>UR8h*>41&dq14'==rB+M6OR<F#OGBpE?VU5j[87t"b%#_kRH5@5/Akug'$=:0.5p"ba""r)8Gko`0CIhf9sC/`d^tI%gSR:tO;5:O&O12uY-B[T\nD(n@`1jE*"3#mqsW5cQq=LAjg&+L`gEqAk[Dj:ptMtg8(^qW3dY?e&=//&$F&er],,ThgL^*bZ[:2e`cuITY(b,YHq8`7Pr3W$]g_[aof>b7bS'']oH&I3fk.pVVl$Ea>&S!\4"]GKGo?jVSS%CE8K@j8,%+ri=h7jifbEZN$\e`S%UdFJ5hE<Dd\Ktb!sp#rF\"VMaNG_M0\6G$G!SH&nVDt_6qCjkPKJZ`mZWj&flAfMQU[T@(Nt*T]P2gb(dTfom#EtqhM55rT@`dL*b/!_6D%r`-W)$!'pg?b+XdOeBjGhZAQdc(($@RYoa!g9?TgdsiqVMB(2HaMgZ+jP[1rl7<%Z5uTGSb#";`(1rs(CI"rHpjo3Yu9#M7F@].T[sZ$OTGYL(61dUXEV?s?@5:1=,ji'$^T::ZE(#cLSt]Z8Q(NrXqp^>.b3UU]kP/k8i8S1.+Gk=]k*dtLA2C`c-=L)3oU&'#cqFr#MSkPg#RU\*kD/V\>WO"MMe0rCUZZSYd+oDqn=4>*l2=JgB2g)cL\eIoq>eeZ<ErNGV\\#TUa#Wt?<X95]JnPQb3#5nVH;XR<fZMUFQC)--@\V]pC.51p5(oZScP=L@_dJ;>C6%Bs4"]CQ3C=6d?<$0aD4PU4N$$!Z1#kF9!W=ruAWJ1p@+RLW/m*^6MFL+L*D3;FNLp7SK['(N-+pobkfXQZW2qZB![ZlZU2esj4=c31=c\9!K4JJ&#@>+YDir/XO3O!Nb:9@jNNDFB'd*T_tgJMQ;7j0Vq3uaU34Ok)4+,5Su\l<!fVTWq&.:/U%Dd^8Tn-EU$KY]l1eo^t.PNR,?7l'fc9;hoOd;+jl6u=E_e5;q*Ouo/PoBg)A>S'c>br;\gBs,'oJ(QiPD![4es24`^&,O#%IEe^tWn1TW2>b9#&5(Y$q[o\1&_623CpM83728?t].ddfGnBXk&:1q%dI3X$QGmA!87/D]_dBufpRAbk1,ddD`C9]$,cSY0`)L+/!2ET.rd?kE]+XZH0@H2Y'O"6dXUAQi?!\?VYVaFY_$iCBXG_cs?u!K]Tc@H)=hbCM//lUL]Ha5Bc<t7fj3e:55figg)"kH%D*q;RVjX*@9065S;?tSkJXrNs/%p"g(o9+*jQ%OLLYHp7;<ug0ntYr1<W[Ee(N':i[sOL>RtN%34&U4!_+`$rLgl'`#'#dE'\X93@2UH$Q0WdhO\aEd@b6+i\[*/Z#?54UHkFjGVKh=VU#PPC/_dO`F,eSB'uqSd>!@(S&CS>dXi5S=Vc5g<lW;F7kNg>8J\Gs2Z>8Y'0COEP9%R:AQa#FS0"5dA(CLJn;HjAtmm0?pZi:':ojuM~>endstream
+endobj
+26 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 2690
+>>
+stream
+Gatm<>Ar7U)L]r8ptk<(3f:)+*FKr:,],>.09^Xh0*)JbU2;fOW01%`(]37eI$C-\S[@GE"9iP.U%mHi3HRMMrWV`iX<`*LV5)WC"X-SV'Z=<Odn;`o*dg!;d`KR+a5i5T,b2gJ*/@B(dFF]g0;8&)7ENUi9u9IeET0DY*(<h)&rjS8*2X6^"^N5B<[Q+Jmu;Z=?8Mt@,UG*=ie\b?Qc+_F)3\4o)aWq-&k-,iN`-;*?5/I[&PYn:KJ.'9RAU#DF8g^%gYJX/G:LR10H!Rr-:d)Dn/kL1*#(TSme^Km5/hpEdHcmGa>o`qX+O1udEi&&8ms3;e'6gFU3@RQYcd2R2S$MHq8f&'rIOiApu>.tXKl2QlAtr(:QQdRc6]9I+5p/:TC=?"kZZQSLdpWdoRcYB;:6N7F=!oP`aX)(dZbUu)JMcB,eqp9ZBF@M.&^s!6^;O['NUErCSU>DWQ%<(Z<Cq*+kC8%/?&uKEZ=&3gF<Qsb%n,ZL?9F1o!?OY<A!b5V3SKo0J8@G2n+P]\i?H_1t`6(n@E[8o<S,b)&u@?c^_f_U#rY^FX*r'_dV,*@rtQfdoBUP*6\dMSk3^):pX2j,jeJq<g8b>>rAZ8NOgSt<,4TRg2/6K^-oWFas;r$Vp6JiQW6VLF_`In`5ZUQ1&]M5$Y7ru--HV:b&.OI5\XmanK=AKGW-m#*9Fc&(J&/3YS#u##u_W/H(UUeib-PNjO$PW33#GZ?"`$IDFkf?c)hu7n"6K<3l8H<h<:.-_R^V@8$Cd^oNX0s+0s2pC*`#NYg(;1LTKVND4S9Wjt]lG3u0'Q4]`>O??=gXEn+C)pP+[?dO6C0XJF'O^/*a_-fO//,VJfS<*'I8D#9&)Q?(B/@sTY!I[KAi,7n5((1M/qNmYB`M4rYM]LB.M>i68L!A2<^gML.F6m`]XT$9>W>8UZ:WRBWNYEYa_3$@k$45kl^lP5?pa@Dp-RrtoSF0\/S@HGkDVCln,;qn41#<Z4IC:R[UIK,]kQuq..Z:q`mK-DF8hf1$p8jLgCFK#Di:GGbq^ZkYhX-sJ=:0V5TGkBDI"[h4Y9C-jYg.f'rpff35q\2)QgtJLB['K;!0a]S[73MX5gP/c>0'u97fu%aVBI];'U8#_f[['"@ic#jZ5*MM4_6`YPOoR`r/L#WOGIc4Aobu_jF`E1[5]#O'*eb2trndcI_,'joXK;lML'Nt0Omnb6GbGNqUWOLhULILdGQV4=qYP7q]A[H<T_q7):bQLAZ-/7.SK8hWON;KeaIhoSrqQ)T10rSQ#c9eQ\/AD=S&ng>W?l&[qkEYNQT]D-mEX?:2]d\ZLrO_r+Ts$ZQM&51=m%*VH%HoaW+740aQ]:Ufk]MQK2M*i<IRrV)h[NDCp>dKIMJa4m*SpTqCBGELLiU?4[5M`3,cBO%/d+I&%e"?Y^R^E,Acs5.AI[eQ15tOpgAu1iCG+"(KG$8Rr]cFK)th*kP+kAEs.p(UKtLZh?N=.qbU!'n#t*<aY4Q+L?WC<V#`/5(B@fRONN/t!Jghl6bQ>H(4i]#]+IO@WPrK#d65!b.D6YKh3Om&De0iZeO)b]#'bd:RQh-?<rcq/LkRI#7Ylf,&Vp#2J#3BNgb-sbBUAT10aaOq(;]RjSr.j8#A/*0"-76eZQk37q?/haE3qKd%SmYN1.4%JX]\kM&MfD,0kIil_'(9qe$J@Gos@P&\!#5i:6@aPh43ZC6;l2[1ZgFDm#RR\[=]1HWY8IQ>&5at[MP^p3=Q@O26-0hGMN9rf8`lHL(!!EkoA0B4"f>:s8J3ape0fZV#,u9EK]hO$55_qh`DAq^ET8!$H>nMXB:"*=[TBPPi"Mm44@>ZO2&a-*`C\B,',O+rlTc(6a7Li'"'d3$]]tKPa-pmH,t?81OI&]N@fp0JbL#uRN\em!rT[FnbTPFh"/\$'-r*BZrjbZ$8SOD$Aq-f9rTeQl*WYZi:PFbji.X>3*XRBO0V76F3A2$LtV1DJG4-]?#M%EW@XF<363V<.nnMU^9&QC=\fDa"#iP*0-=*6J$Od.m;1)=@V<_6.*Ysrj>/#rD46q[KlRWZYEbr,":"5YN<=TIHZp[R6`)UcU4lFZ^IK(VVi_=C>QUjD+Xn1^4V9K+muc97XRjYdFXHE@Dn%Tc6A>tTOcIi*X;@>nSdL:ugW\mdZea&84:4n6M#IP*@]hI7[UlAb!IG8H>aT,JT?uoqo<[,*pTs2MajkK(.k(f@iI0l"SU0359qdnHGDeQ]E-4m/.TOr';Y^.U_pu_qMtbgj:*?LlY^D.pGbZ24=RL%bSk:msWc%0c/bQ7</8d49:_imC0EI^"$1"h62$1f9f';$aN<!3>L`FG3<$e+u)iS(&$JgAKcgMS*h;fX>,QB4aiFM:F'CldF^qW]GGVA^K-r$Y9d0*7?A@oWA86(n7]I45QLL!2*inpHDgD32>(JXguI:3OEP^^A#9G/uaG5!^J,]W[*>8.6I4H=T.NDa[7O*5_1DWhQZq"M<lf@T&cYC@7u=jd9jo!Y*aa"_Q@noEb'$hmO-btbO<+A*mQ#5sn"4[1rL.Nl%/:5PS(^f,HL&*``_58^J0]Sdld?e#([e*[:G<LC#_/>lgFT:ESVhkOJ0LM;$[K:hT*o+0Z'Z6sh,Tkb0h;aF!9dPle7(,nOp',DiYEk\=3]';9/a]=*W%L0bsUh.sIQ[:&"r""g`3Yh~>endstream
+endobj
+xref
+0 27
+0000000000 65535 f 
+0000000061 00000 n 
+0000000113 00000 n 
+0000000220 00000 n 
+0000000332 00000 n 
+0000000537 00000 n 
+0000000726 00000 n 
+0000000951 00000 n 
+0000001176 00000 n 
+0000001418 00000 n 
+0000001660 00000 n 
+0000001882 00000 n 
+0000002109 00000 n 
+0000002345 00000 n 
+0000002581 00000 n 
+0000002687 00000 n 
+0000002969 00000 n 
+0000003162 00000 n 
+0000003368 00000 n 
+0000003611 00000 n 
+0000003847 00000 n 
+0000004060 00000 n 
+0000004313 00000 n 
+0000004383 00000 n 
+0000004690 00000 n 
+0000004758 00000 n 
+0000007216 00000 n 
+trailer
+<<
+/ID 
+[<8eb4fa7f70e83d77a61c597b1cc42b2b><8eb4fa7f70e83d77a61c597b1cc42b2b>]
+% ReportLab generated PDF document -- digest (opensource)
+
+/Info 23 0 R
+/Root 22 0 R
+/Size 27
+>>
+startxref
+9998
+%%EOF
