@@ -1,0 +1,16 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+*.db
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+alembic/versions/__pycache__/
+.DS_Store
+tests/_test.db
+*.egg-info/
+dist/
+build/
+03_Data/
+05_Starter_Project/

@@ -1,0 +1,2 @@
+shift_id,shift_name,start_time,end_time,break_minutes,expected_work_minutes,is_active
+SHIFT_DAY,Day Shift,09:00,18:00,60,480,TRUE

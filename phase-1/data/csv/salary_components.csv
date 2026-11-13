@@ -1,0 +1,11 @@
+component_id,component_code,component_name,component_type,is_taxable,display_order
+SC01,BASIC,Basic Salary,EARNING,Y,1
+SC02,HRA,House Rent Allowance,EARNING,Y,2
+SC03,CONV,Conveyance Allowance,EARNING,N,3
+SC04,MEDICAL,Medical Allowance,EARNING,N,4
+SC05,SPECIAL,Special Allowance,EARNING,Y,5
+SC06,LTA,Leave Travel Allowance,EARNING,N,6
+SC07,PF_EMP,PF Employee Contribution,DEDUCTION,N,7
+SC08,PF_ER,PF Employer Contribution,DEDUCTION,N,8
+SC09,PT,Professional Tax,DEDUCTION,N,9
+SC10,BONUS,Performance Bonus,EARNING,Y,10

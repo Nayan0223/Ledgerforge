@@ -1,0 +1,4 @@
+leave_type_id,code,name,annual_quota,carry_forward_limit,is_paid,is_active
+LT_CL,CL,Casual Leave,12.00,0.00,TRUE,TRUE
+LT_SL,SL,Sick Leave,12.00,0.00,TRUE,TRUE
+LT_EL,EL,Earned Leave,18.00,5.00,TRUE,TRUE

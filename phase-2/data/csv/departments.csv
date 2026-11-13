@@ -1,0 +1,12 @@
+department_id,department_name,cost_center,description
+D01,Engineering,CC-ENG,Core software engineering and platform development
+D02,Product Management,CC-PM,"Product strategy, roadmap and feature prioritization"
+D03,Data Science,CC-DS,"Analytics, machine learning and data engineering"
+D04,Quality Assurance,CC-QA,"Testing, automation and release quality"
+D05,Human Resources,CC-HR,"People operations, recruitment and employee experience"
+D06,Finance,CC-FIN,"Accounting, payroll, budgeting and financial reporting"
+D07,Sales,CC-SAL,"Client acquisition, partnerships and revenue growth"
+D08,Marketing,CC-MKT,"Brand, demand generation and communications"
+D09,IT Operations,CC-ITO,"Infrastructure, security and internal tooling"
+D10,Legal & Compliance,CC-LEG,"Contracts, regulatory compliance and governance"
+D11,Customer Success,CC-CS,"Onboarding, support and customer retention"

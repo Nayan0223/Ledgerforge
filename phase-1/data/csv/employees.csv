@@ -1,0 +1,746 @@
+employee_id,full_name,first_name,last_name,work_email,personal_email,phone,date_of_birth,gender,department_id,role_id,manager_id,hire_date,exit_date,employment_status,employment_type,work_location,work_mode,city,state,pf_applicable,esi_applicable,overtime_eligible,is_active
+EMP0001,Vikram Rajan,Vikram,Rajan,vikram.rajan@zenithnova.com,vikram.rajan@gmail.com,+91-9876543210,1975-03-15,M,D01,R58,,2018-01-15,,ACTIVE,PERMANENT,Bengaluru,HYBRID,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0002,Vihaan Mukherjee,Vihaan,Mukherjee,vihaan.mukherjee@zenithnova.com,vihaan.mukherjee@gmail.com,+91-7440213415,1973-02-17,M,D01,R08,EMP0001,2019-05-04,,ACTIVE,PERMANENT,Bengaluru,HYBRID,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0003,Tanmay Naidu,Tanmay,Naidu,tanmay.naidu@zenithnova.com,tanmay.naidu@gmail.com,+91-7939042955,1972-02-07,M,D02,R12,EMP0001,2018-04-03,,ACTIVE,PERMANENT,Bengaluru,HYBRID,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0004,Neil Singh,Neil,Singh,neil.singh@zenithnova.com,neil.singh@gmail.com,+91-9340505846,1984-07-29,M,D03,R18,EMP0001,2019-03-15,,ACTIVE,PERMANENT,Bengaluru,REMOTE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0005,Bhavna Ahuja,Bhavna,Ahuja,bhavna.ahuja@zenithnova.com,bhavna.ahuja@gmail.com,+91-7685731524,1970-02-23,F,D04,R22,EMP0001,2019-08-24,,ACTIVE,PERMANENT,Bengaluru,REMOTE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0006,Aditi Mukherjee,Aditi,Mukherjee,aditi.mukherjee@zenithnova.com,aditi.mukherjee@gmail.com,+91-7438989805,1977-07-20,F,D05,R27,EMP0001,2019-04-17,,ACTIVE,PERMANENT,Bengaluru,HYBRID,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0007,Ajay Desai,Ajay,Desai,ajay.desai@zenithnova.com,ajay.desai@gmail.com,+91-8136108454,1983-07-17,M,D06,R33,EMP0001,2020-01-06,,ACTIVE,PERMANENT,Bengaluru,ONSITE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0008,Mayank Nambiar,Mayank,Nambiar,mayank.nambiar@zenithnova.com,mayank.nambiar@gmail.com,+91-9370996465,1971-10-08,M,D07,R38,EMP0001,2020-03-17,,ACTIVE,PERMANENT,Bengaluru,HYBRID,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0009,Navya Philip,Navya,Philip,navya.philip@zenithnova.com,navya.philip@gmail.com,+91-9840104345,1971-01-11,F,D08,R43,EMP0001,2018-06-23,,ACTIVE,PERMANENT,Bengaluru,HYBRID,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0010,Yash Joshi,Yash,Joshi,yash.joshi@zenithnova.com,yash.joshi@gmail.com,+91-8193887545,1978-07-11,M,D09,R48,EMP0001,2018-08-26,,ACTIVE,PERMANENT,Bengaluru,HYBRID,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0011,Navya Saxena,Navya,Saxena,navya.saxena@zenithnova.com,navya.saxena@gmail.com,+91-9878380452,1974-09-13,F,D10,R52,EMP0001,2020-01-29,,ACTIVE,PERMANENT,Bengaluru,ONSITE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0012,Anika Kapoor,Anika,Kapoor,anika.kapoor@zenithnova.com,anika.kapoor@gmail.com,+91-8985392498,1973-08-31,F,D11,R57,EMP0001,2019-06-17,,ACTIVE,PERMANENT,Bengaluru,REMOTE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0013,Sakshi Joseph,Sakshi,Joseph,sakshi.joseph@zenithnova.com,sakshi.joseph@gmail.com,+91-7137869475,1976-04-03,F,D01,R05,EMP0002,2020-10-26,,ACTIVE,PERMANENT,Mumbai,HYBRID,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0014,Disha Das,Disha,Das,disha.das@zenithnova.com,disha.das@gmail.com,+91-7913224047,1987-09-21,F,D01,R06,EMP0002,2020-03-08,,ACTIVE,PERMANENT,Bengaluru,ONSITE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0015,Rhea Sethi,Rhea,Sethi,rhea.sethi@zenithnova.com,rhea.sethi@gmail.com,+91-9411057787,1978-02-17,F,D01,R05,EMP0002,2020-06-26,,ACTIVE,PERMANENT,Bengaluru,REMOTE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0016,Ira John,Ira,John,ira.john@zenithnova.com,ira.john@gmail.com,+91-9188398760,1979-12-02,F,D01,R05,EMP0002,2021-01-11,,ACTIVE,PERMANENT,Hyderabad,ONSITE,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0017,Neha Iyer,Neha,Iyer,neha.iyer@zenithnova.com,neha.iyer@gmail.com,+91-9922644564,1989-01-27,F,D01,R05,EMP0002,2019-11-10,,ACTIVE,PERMANENT,Bengaluru,ONSITE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0018,Sara Kamath,Sara,Kamath,sara.kamath@zenithnova.com,sara.kamath@gmail.com,+91-9376087131,1985-07-01,F,D01,R06,EMP0002,2022-05-05,,ACTIVE,PERMANENT,Hyderabad,ONSITE,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0019,Advaith Nambiar,Advaith,Nambiar,advaith.nambiar@zenithnova.com,advaith.nambiar@gmail.com,+91-8867302554,1977-07-02,M,D01,R06,EMP0002,2020-11-27,,ACTIVE,PERMANENT,Mumbai,ONSITE,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0020,Mayank Sharma,Mayank,Sharma,mayank.sharma@zenithnova.com,mayank.sharma@gmail.com,+91-9685643886,1979-01-03,M,D01,R04,EMP0002,2021-10-22,,ACTIVE,PERMANENT,Mumbai,ONSITE,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0021,Shanaya Arora,Shanaya,Arora,shanaya.arora@zenithnova.com,shanaya.arora@gmail.com,+91-9572447412,1978-08-16,F,D01,R04,EMP0002,2021-02-04,,ACTIVE,PERMANENT,Bengaluru,REMOTE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0022,Keya Kumar,Keya,Kumar,keya.kumar@zenithnova.com,keya.kumar@gmail.com,+91-7248786714,1981-11-24,F,D01,R05,EMP0002,2021-01-13,,ACTIVE,PERMANENT,Bengaluru,ONSITE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0023,Chirag Joshi,Chirag,Joshi,chirag.joshi@zenithnova.com,chirag.joshi@gmail.com,+91-7551437149,1976-07-20,M,D01,R05,EMP0002,2021-09-22,,ACTIVE,PERMANENT,Bengaluru,ONSITE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0024,Swati Varma,Swati,Varma,swati.varma@zenithnova.com,swati.varma@gmail.com,+91-9316259067,1984-06-28,F,D01,R05,EMP0002,2022-05-27,,ACTIVE,PERMANENT,Pune,HYBRID,Pune,Maharashtra,Y,N,N,TRUE
+EMP0025,Ravi Ramanathan,Ravi,Ramanathan,ravi.ramanathan@zenithnova.com,ravi.ramanathan@gmail.com,+91-7519709079,1986-08-10,M,D01,R07,EMP0002,2021-06-16,,ACTIVE,PERMANENT,Hyderabad,HYBRID,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0026,Nikhil Gupta,Nikhil,Gupta,nikhil.gupta@zenithnova.com,nikhil.gupta@gmail.com,+91-9527331058,1988-03-12,M,D01,R05,EMP0002,2019-02-13,,ACTIVE,PERMANENT,Hyderabad,HYBRID,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0027,Aarav Agarwal,Aarav,Agarwal,aarav.agarwal@zenithnova.com,aarav.agarwal@gmail.com,+91-8419179580,1976-07-06,M,D02,R10,EMP0003,2020-04-13,,ACTIVE,PERMANENT,Bengaluru,HYBRID,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0028,Samar Chaudhary,Samar,Chaudhary,samar.chaudhary@zenithnova.com,samar.chaudhary@gmail.com,+91-9452611418,1979-10-22,M,D02,R10,EMP0003,2021-09-21,,ACTIVE,PERMANENT,Mumbai,ONSITE,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0029,Deepika Bhatt,Deepika,Bhatt,deepika.bhatt@zenithnova.com,deepika.bhatt@gmail.com,+91-9830309370,1977-02-11,F,D02,R10,EMP0003,2020-01-25,,ACTIVE,PERMANENT,Hyderabad,ONSITE,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0030,Esha Naidu,Esha,Naidu,esha.naidu@zenithnova.com,esha.naidu@gmail.com,+91-9806569935,1976-03-19,F,D03,R17,EMP0004,2021-08-14,,ACTIVE,PERMANENT,Hyderabad,ONSITE,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0031,Ayaan Ramanathan,Ayaan,Ramanathan,ayaan.ramanathan@zenithnova.com,ayaan.ramanathan@gmail.com,+91-7816941039,1980-07-29,M,D03,R15,EMP0004,2019-08-12,,ACTIVE,PERMANENT,Hyderabad,HYBRID,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0032,Tanvi Naidu,Tanvi,Naidu,tanvi.naidu@zenithnova.com,tanvi.naidu@gmail.com,+91-7323775634,1985-05-17,F,D03,R15,EMP0004,2020-07-24,,ACTIVE,PERMANENT,Bengaluru,REMOTE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0033,Pooja Iyer,Pooja,Iyer,pooja.iyer@zenithnova.com,pooja.iyer@gmail.com,+91-7714300770,1977-02-03,F,D03,R15,EMP0004,2019-01-31,,ACTIVE,PERMANENT,Pune,HYBRID,Pune,Maharashtra,Y,N,N,TRUE
+EMP0034,Keya Trivedi,Keya,Trivedi,keya.trivedi@zenithnova.com,keya.trivedi@gmail.com,+91-8627677155,1976-04-25,F,D03,R15,EMP0004,2021-04-01,,ACTIVE,PERMANENT,Mumbai,HYBRID,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0035,Varun Varma,Varun,Varma,varun.varma@zenithnova.com,varun.varma@gmail.com,+91-7664847319,1984-06-27,M,D04,R21,EMP0005,2020-08-07,,ACTIVE,PERMANENT,Delhi NCR,HYBRID,Delhi NCR,Delhi,Y,N,N,TRUE
+EMP0036,Yash Jain,Yash,Jain,yash.jain@zenithnova.com,yash.jain@gmail.com,+91-8346922426,1987-02-28,M,D04,R20,EMP0005,2022-04-01,,ACTIVE,PERMANENT,Bengaluru,HYBRID,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0037,Reyansh John,Reyansh,John,reyansh.john@zenithnova.com,reyansh.john@gmail.com,+91-7244295904,1986-11-29,M,D04,R20,EMP0005,2021-10-26,,ACTIVE,PERMANENT,Delhi NCR,HYBRID,Delhi NCR,Delhi,Y,N,N,TRUE
+EMP0038,Rohan Gupta,Rohan,Gupta,rohan.gupta@zenithnova.com,rohan.gupta@gmail.com,+91-8734202799,1990-02-22,M,D04,R20,EMP0005,2019-05-20,,ACTIVE,PERMANENT,Chennai,HYBRID,Chennai,Tamil Nadu,Y,N,N,TRUE
+EMP0039,Chirag Yadav,Chirag,Yadav,chirag.yadav@zenithnova.com,chirag.yadav@gmail.com,+91-8800557283,1975-11-22,M,D05,R25,EMP0006,2022-05-02,,ACTIVE,PERMANENT,Chennai,HYBRID,Chennai,Tamil Nadu,Y,N,N,TRUE
+EMP0040,Ritika Bansal,Ritika,Bansal,ritika.bansal@zenithnova.com,ritika.bansal@gmail.com,+91-7562117925,1980-12-15,F,D05,R26,EMP0006,2020-05-03,,ACTIVE,PERMANENT,Hyderabad,HYBRID,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0041,Manasvi Banerjee,Manasvi,Banerjee,manasvi.banerjee@zenithnova.com,manasvi.banerjee@gmail.com,+91-9418039268,1985-04-12,F,D06,R32,EMP0007,2019-01-20,,ACTIVE,PERMANENT,Bengaluru,ONSITE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0042,Ishaan Nambiar,Ishaan,Nambiar,ishaan.nambiar@zenithnova.com,ishaan.nambiar@gmail.com,+91-8498981529,1980-12-12,M,D06,R30,EMP0007,2021-11-02,,ACTIVE,PERMANENT,Mumbai,HYBRID,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0043,Deepak Pawar,Deepak,Pawar,deepak.pawar@zenithnova.com,deepak.pawar@gmail.com,+91-9627135980,1984-10-29,M,D07,R37,EMP0008,2019-11-20,,ACTIVE,PERMANENT,Mumbai,ONSITE,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0044,Kartik Chatterjee,Kartik,Chatterjee,kartik.chatterjee@zenithnova.com,kartik.chatterjee@gmail.com,+91-7459716009,1980-12-06,M,D07,R36,EMP0008,2019-10-03,,ACTIVE,PERMANENT,Bengaluru,ONSITE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0045,Suresh Bose,Suresh,Bose,suresh.bose@zenithnova.com,suresh.bose@gmail.com,+91-9952777682,1982-09-09,M,D07,R36,EMP0008,2020-03-07,,ACTIVE,PERMANENT,Chennai,HYBRID,Chennai,Tamil Nadu,Y,N,N,TRUE
+EMP0046,Shanaya Parikh,Shanaya,Parikh,shanaya.parikh@zenithnova.com,shanaya.parikh@gmail.com,+91-8188332531,1977-01-26,F,D07,R37,EMP0008,2019-04-15,,ACTIVE,PERMANENT,Mumbai,ONSITE,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0047,Aarav Dutta,Aarav,Dutta,aarav.dutta@zenithnova.com,aarav.dutta@gmail.com,+91-9369449369,1978-08-16,M,D08,R42,EMP0009,2020-06-20,,ACTIVE,PERMANENT,Bengaluru,REMOTE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0048,Diya Mehta,Diya,Mehta,diya.mehta@zenithnova.com,diya.mehta@gmail.com,+91-8585770584,1987-03-28,F,D08,R41,EMP0009,2019-11-02,,ACTIVE,PERMANENT,Bengaluru,ONSITE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0049,Ankit Chauhan,Ankit,Chauhan,ankit.chauhan@zenithnova.com,ankit.chauhan@gmail.com,+91-8536778950,1983-03-07,M,D08,R41,EMP0009,2020-09-23,,ACTIVE,PERMANENT,Bengaluru,HYBRID,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0050,Deepak Shah,Deepak,Shah,deepak.shah@zenithnova.com,deepak.shah@gmail.com,+91-8016779084,1984-02-12,M,D09,R46,EMP0010,2022-02-20,,ACTIVE,PERMANENT,Hyderabad,HYBRID,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0051,Sahil Subramaniam,Sahil,Subramaniam,sahil.subramaniam@zenithnova.com,sahil.subramaniam@gmail.com,+91-9877229210,1982-06-14,M,D09,R47,EMP0010,2020-01-03,,ACTIVE,PERMANENT,Bengaluru,HYBRID,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0052,Suresh Saxena,Suresh,Saxena,suresh.saxena@zenithnova.com,suresh.saxena@gmail.com,+91-7955345537,1975-11-14,M,D09,R47,EMP0010,2021-02-22,,ACTIVE,PERMANENT,Bengaluru,ONSITE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0053,Mayank Hegde,Mayank,Hegde,mayank.hegde@zenithnova.com,mayank.hegde@gmail.com,+91-9834820954,1980-01-01,M,D10,R50,EMP0011,2020-04-11,,ACTIVE,PERMANENT,Mumbai,ONSITE,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0054,Prateek Dutta,Prateek,Dutta,prateek.dutta@zenithnova.com,prateek.dutta@gmail.com,+91-9755143093,1981-04-05,M,D11,R56,EMP0012,2019-05-23,,ACTIVE,PERMANENT,Mumbai,ONSITE,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0055,Nandini Singh,Nandini,Singh,nandini.singh@zenithnova.com,nandini.singh@gmail.com,+91-7164313410,1979-01-02,F,D11,R56,EMP0012,2020-06-18,,ACTIVE,PERMANENT,Bengaluru,ONSITE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0056,Ishan Choudhury,Ishan,Choudhury,ishan.choudhury@zenithnova.com,ishan.choudhury@gmail.com,+91-8654401763,1984-10-14,M,D11,R55,EMP0012,2020-10-04,,ACTIVE,PERMANENT,Hyderabad,HYBRID,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0057,Manish Nair,Manish,Nair,manish.nair@zenithnova.com,manish.nair@gmail.com,+91-8564319318,1986-08-30,M,D11,R55,EMP0012,2019-01-04,,ACTIVE,PERMANENT,Hyderabad,ONSITE,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0058,Sara Dutta,Sara,Dutta,sara.dutta@zenithnova.com,sara.dutta@gmail.com,+91-8289874320,1989-11-17,F,D11,R55,EMP0012,2020-10-04,,ACTIVE,PERMANENT,Chennai,HYBRID,Chennai,Tamil Nadu,Y,N,N,TRUE
+EMP0059,Mahira Roy,Mahira,Roy,mahira.roy@zenithnova.com,mahira.roy@gmail.com,+91-7001743499,1985-09-16,F,D01,R04,EMP0022,2022-09-24,,ACTIVE,PERMANENT,Hyderabad,ONSITE,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0060,Kiara Bansal,Kiara,Bansal,kiara.bansal@zenithnova.com,kiara.bansal@gmail.com,+91-7728818981,1994-06-15,F,D01,R04,EMP0022,2025-12-01,,ACTIVE,PERMANENT,Hyderabad,ONSITE,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0061,Harish Mistry,Harish,Mistry,harish.mistry@zenithnova.com,,,1984-03-10,M,D01,R07,EMP0015,2023-03-04,,ACTIVE,PERMANENT,Chennai,HYBRID,Chennai,Tamil Nadu,Y,N,N,TRUE
+EMP0062,Parth Agarwal,Parth,Agarwal,parth.agarwal@zenithnova.com,parth.agarwal@gmail.com,+91-7457788949,1988-09-20,M,D01,R04,EMP0019,2024-01-23,,ACTIVE,PERMANENT,Delhi NCR,HYBRID,Delhi NCR,Delhi,Y,N,N,TRUE
+EMP0063,Bhavna Malhotra,Bhavna,Malhotra,bhavna.malhotra@zenithnova.com,bhavna.malhotra@gmail.com,+91-9631321682,1982-04-02,F,D01,R01,EMP0019,2024-08-15,,ACTIVE,PERMANENT,Pune,HYBRID,Pune,Maharashtra,Y,N,N,TRUE
+EMP0064,Charvi Saxena,Charvi,Saxena,charvi.saxena@zenithnova.com,charvi.saxena@gmail.com,+91-8889238423,1991-08-17,F,D01,R07,EMP0022,2024-06-17,,ACTIVE,PERMANENT,Delhi NCR,HYBRID,Delhi NCR,Delhi,Y,N,N,TRUE
+EMP0065,Harish Chaudhary,Harish,Chaudhary,harish.chaudhary@zenithnova.com,harish.chaudhary@gmail.com,,1994-05-05,M,D01,R01,EMP0014,2023-03-07,,ACTIVE,PERMANENT,Mumbai,ONSITE,Mumbai,Maharashtra,Y,Y,N,TRUE
+EMP0066,Nandini George,Nandini,George,nandini.george@zenithnova.com,nandini.george@gmail.com,+91-9472571231,1982-10-17,F,D01,R04,EMP0018,2024-01-29,,ACTIVE,PERMANENT,Delhi NCR,HYBRID,Delhi NCR,Delhi,Y,N,N,TRUE
+EMP0067,Ridhi Sharma,Ridhi,Sharma,ridhi.sharma@zenithnova.com,ridhi.sharma@gmail.com,+91-9096929657,1997-06-29,F,D01,R07,EMP0018,2022-10-06,,ACTIVE,PERMANENT,Hyderabad,HYBRID,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0068,Suresh Choudhury,Suresh,Choudhury,suresh.choudhury@zenithnova.com,,+91-7115820025,1997-06-11,M,D01,R04,EMP0023,2019-09-27,,ACTIVE,PERMANENT,Delhi NCR,HYBRID,Delhi NCR,Delhi,Y,N,N,TRUE
+EMP0069,Ananya Joshi,Ananya,Joshi,ananya.joshi@zenithnova.com,ananya.joshi@gmail.com,+91-8195103064,2000-09-16,F,D01,R03,EMP0018,2020-12-07,,ACTIVE,PERMANENT,Hyderabad,ONSITE,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0070,Simran Joshi,Simran,Joshi,simran.joshi@zenithnova.com,simran.joshi@gmail.com,+91-8062073697,1982-05-03,F,D01,R03,EMP0015,2019-08-19,,ACTIVE,PERMANENT,Delhi NCR,HYBRID,Delhi NCR,Delhi,Y,N,N,TRUE
+EMP0071,Aditya Tiwari,Aditya,Tiwari,aditya.tiwari@zenithnova.com,,+91-7491914923,2001-03-29,M,D01,R02,EMP0019,2020-10-30,,ACTIVE,PERMANENT,Mumbai,HYBRID,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0072,Ravi Shah,Ravi,Shah,ravi.shah@zenithnova.com,ravi.shah@gmail.com,+91-8043030161,1993-12-29,M,D01,R04,EMP0018,2019-09-14,,ACTIVE,PERMANENT,Chennai,HYBRID,Chennai,Tamil Nadu,Y,N,N,TRUE
+EMP0073,Dev Verma,Dev,Verma,dev.verma@zenithnova.com,dev.verma@gmail.com,+91-7453285987,1995-07-29,M,D01,R03,EMP0013,2019-11-16,,ACTIVE,PERMANENT,Chennai,HYBRID,Chennai,Tamil Nadu,Y,N,N,TRUE
+EMP0074,Navya Sethi,Navya,Sethi,navya.sethi@zenithnova.com,navya.sethi@gmail.com,+91-9544659112,1987-11-25,F,D01,R06,EMP0016,2024-04-18,,ACTIVE,PERMANENT,Bengaluru,REMOTE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0075,Tara Yadav,Tara,Yadav,tara.yadav@zenithnova.com,,+91-7780996231,2000-03-21,F,D01,R04,EMP0021,2022-07-17,,ACTIVE,PERMANENT,Bengaluru,ONSITE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0076,Lakshmi Kulkarni,Lakshmi,Kulkarni,lakshmi.kulkarni@zenithnova.com,lakshmi.kulkarni@gmail.com,,1992-07-17,F,D01,R06,EMP0026,2023-03-26,,ACTIVE,CONTRACT,Mumbai,ONSITE,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0077,Keya Joseph,Keya,Joseph,keya.joseph@zenithnova.com,keya.joseph@gmail.com,+91-9032638323,2002-01-06,F,D01,R01,EMP0013,2024-10-02,,ACTIVE,PERMANENT,Mumbai,HYBRID,Mumbai,Maharashtra,Y,Y,N,TRUE
+EMP0078,Ira Thomas,Ira,Thomas,ira.thomas@zenithnova.com,,+91-9964229896,2000-05-09,F,D01,R03,EMP0015,2023-05-12,,ACTIVE,PERMANENT,Hyderabad,HYBRID,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0079,Rahul Jain,Rahul,Jain,rahul.jain@zenithnova.com,rahul.jain@gmail.com,+91-7543669676,1992-09-10,M,D01,R07,EMP0015,2022-07-07,,ACTIVE,PERMANENT,Delhi NCR,HYBRID,Delhi NCR,Delhi,Y,N,N,TRUE
+EMP0080,Aaradhya Iyer,Aaradhya,Iyer,aaradhya.iyer@zenithnova.com,aaradhya.iyer@gmail.com,+91-7791835934,1985-08-30,F,D01,R04,EMP0013,2022-09-09,,ACTIVE,PERMANENT,Pune,HYBRID,Pune,Maharashtra,Y,N,N,TRUE
+EMP0081,Manish Trivedi,Manish,Trivedi,manish.trivedi@zenithnova.com,,+91-9396905421,1997-12-22,M,D01,R01,EMP0014,2020-02-23,,ACTIVE,PERMANENT,Bengaluru,ONSITE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0082,Bhavna Rajan,Bhavna,Rajan,bhavna.rajan@zenithnova.com,bhavna.rajan@gmail.com,,1999-11-10,F,D01,R04,EMP0016,2024-06-19,,ACTIVE,CONTRACT,Hyderabad,ONSITE,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0083,Madhav Jain,Madhav,Jain,madhav.jain@zenithnova.com,,+91-8214266162,1987-01-17,M,D01,R01,EMP0014,2020-04-28,2025-04-06,RESIGNED,PERMANENT,Mumbai,ONSITE,Mumbai,Maharashtra,Y,N,N,FALSE
+EMP0084,Anika Sinha,Anika,Sinha,anika.sinha@zenithnova.com,,,1988-11-15,F,D01,R02,EMP0022,2026-06-04,,ACTIVE,PERMANENT,Mumbai,ONSITE,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0085,Kiara Bajaj,Kiara,Bajaj,kiara.bajaj@zenithnova.com,kiara.bajaj@gmail.com,+91-8384360647,1993-08-22,F,D01,R03,EMP0020,2024-09-01,,ACTIVE,PERMANENT,Bengaluru,ONSITE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0086,Ananya Rao,Ananya,Rao,ananya.rao@zenithnova.com,ananya.rao@gmail.com,+91-9798211967,1980-12-05,F,D01,R06,EMP0025,2025-11-12,,ACTIVE,CONTRACT,Mumbai,HYBRID,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0087,Nikita Bhatia,Nikita,Bhatia,nikita.bhatia@zenithnova.com,,+91-8768002206,2002-01-21,F,D01,R04,EMP0017,2024-04-20,,ACTIVE,PERMANENT,Chennai,HYBRID,Chennai,Tamil Nadu,Y,N,N,TRUE
+EMP0088,Kiara Ramanathan,Kiara,Ramanathan,kiara.ramanathan@zenithnova.com,kiara.ramanathan@gmail.com,+91-7004943787,2000-05-26,F,D01,R03,EMP0017,2019-10-29,,ACTIVE,PERMANENT,Pune,HYBRID,Pune,Maharashtra,Y,N,N,TRUE
+EMP0089,Mahira Iyer,Mahira,Iyer,mahira.iyer@zenithnova.com,,+91-8237075775,1996-03-24,F,D01,R04,EMP0022,2025-03-24,,ACTIVE,CONTRACT,Mumbai,HYBRID,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0090,Keya Verma,Keya,Verma,keya.verma@zenithnova.com,,+91-7487311805,1990-09-25,F,D01,R03,EMP0020,2026-06-24,,ACTIVE,PERMANENT,Bengaluru,HYBRID,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0091,Kavya Tiwari,Kavya,Tiwari,kavya.tiwari@zenithnova.com,kavya.tiwari@gmail.com,+91-7818665301,2002-10-29,F,D01,R04,EMP0025,2022-09-08,,ACTIVE,PERMANENT,Delhi NCR,HYBRID,Delhi NCR,Delhi,Y,N,N,TRUE
+EMP0092,Krishna Mukherjee,Krishna,Mukherjee,krishna.mukherjee@zenithnova.com,krishna.mukherjee@gmail.com,+91-9080230418,2002-10-10,M,D01,R01,EMP0016,2023-03-24,,ACTIVE,PERMANENT,Hyderabad,ONSITE,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0093,Nandini Thomas,Nandini,Thomas,nandini.thomas@zenithnova.com,nandini.thomas@gmail.com,+91-8764265618,2000-06-04,F,D01,R07,EMP0015,2023-08-24,,ACTIVE,PERMANENT,Pune,HYBRID,Pune,Maharashtra,Y,N,N,TRUE
+EMP0094,Kunal Bhatt,Kunal,Bhatt,kunal.bhatt@zenithnova.com,kunal.bhatt@gmail.com,+91-9258942692,1986-10-28,M,D01,R01,EMP0014,2023-09-29,,ACTIVE,PERMANENT,Hyderabad,ONSITE,Hyderabad,Telangana,Y,Y,N,TRUE
+EMP0095,Diya Pandey,Diya,Pandey,diya.pandey@zenithnova.com,,+91-9896343368,1983-05-10,F,D01,R03,EMP0017,2021-02-22,,ACTIVE,PERMANENT,Hyderabad,ONSITE,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0096,Pari Parikh,Pari,Parikh,pari.parikh@zenithnova.com,,+91-7431675310,1983-01-26,F,D01,R03,EMP0015,2019-10-26,,ACTIVE,PERMANENT,Pune,HYBRID,Pune,Maharashtra,Y,N,N,TRUE
+EMP0097,Swati Chatterjee,Swati,Chatterjee,swati.chatterjee@zenithnova.com,swati.chatterjee@gmail.com,+91-7773338452,1994-07-20,F,D01,R03,EMP0017,2019-12-06,,ACTIVE,PERMANENT,Bengaluru,HYBRID,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0098,Sahil Joshi,Sahil,Joshi,sahil.joshi@zenithnova.com,,,1990-10-20,M,D01,R02,EMP0015,2023-09-14,,ACTIVE,PERMANENT,Chennai,HYBRID,Chennai,Tamil Nadu,Y,N,N,TRUE
+EMP0099,Kiara George,Kiara,George,kiara.george@zenithnova.com,,+91-7855630484,1999-10-25,F,D01,R05,EMP0016,2020-03-29,,ACTIVE,PERMANENT,Bengaluru,REMOTE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0100,Ridhi Shah,Ridhi,Shah,ridhi.shah@zenithnova.com,,+91-9945486396,1996-02-07,F,D01,R03,EMP0002,2023-09-10,,ACTIVE,PERMANENT,Mumbai,HYBRID,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0101,Rishabh Modi,Rishabh,Modi,rishabh.modi@zenithnova.com,rishabh.modi@gmail.com,+91-7587462342,1995-10-21,M,D01,R02,EMP0021,2021-12-29,,ACTIVE,PERMANENT,Mumbai,ONSITE,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0102,Madhav Nair,Madhav,Nair,madhav.nair@zenithnova.com,madhav.nair@gmail.com,+91-9316738668,1981-06-30,M,D01,R02,EMP0013,2024-05-10,,ACTIVE,PERMANENT,Mumbai,ONSITE,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0103,Shanaya Das,Shanaya,Das,shanaya.das@zenithnova.com,shanaya.das@gmail.com,,2001-08-12,F,D01,R03,EMP0023,2022-04-18,,ACTIVE,PERMANENT,Bengaluru,REMOTE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0104,Neeraj Joseph,Neeraj,Joseph,neeraj.joseph@zenithnova.com,neeraj.joseph@gmail.com,+91-8595467139,1997-09-12,M,D01,R01,EMP0019,2020-06-04,,ACTIVE,PERMANENT,Hyderabad,HYBRID,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0105,Siddharth Bhatt,Siddharth,Bhatt,siddharth.bhatt@zenithnova.com,siddharth.bhatt@gmail.com,+91-8753617371,1994-09-18,M,D01,R02,EMP0022,2026-05-12,,ACTIVE,PERMANENT,Bengaluru,HYBRID,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0106,Ritvik Nair,Ritvik,Nair,ritvik.nair@zenithnova.com,ritvik.nair@gmail.com,+91-9991375951,2002-02-05,M,D01,R02,EMP0026,2022-10-29,,ACTIVE,PERMANENT,Bengaluru,HYBRID,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0107,Meera Venkatesh,Meera,Venkatesh,meera.venkatesh@zenithnova.com,meera.venkatesh@gmail.com,+91-8557724698,1998-04-22,F,D01,R03,EMP0002,2024-11-25,,ACTIVE,PERMANENT,Bengaluru,ONSITE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0108,Ashish George,Ashish,George,ashish.george@zenithnova.com,ashish.george@gmail.com,+91-7091729577,1997-11-10,M,D01,R01,EMP0025,2020-02-04,,ACTIVE,PERMANENT,Hyderabad,HYBRID,Hyderabad,Telangana,Y,Y,N,TRUE
+EMP0109,Tarun Yadav,Tarun,Yadav,tarun.yadav@zenithnova.com,tarun.yadav@gmail.com,+91-9559721644,1989-03-16,M,D01,R02,EMP0021,2025-09-29,,ACTIVE,PERMANENT,Bengaluru,REMOTE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0110,Ganesh Pandey,Ganesh,Pandey,ganesh.pandey@zenithnova.com,ganesh.pandey@gmail.com,+91-8390587865,1991-03-30,M,D01,R01,EMP0022,2025-06-21,,ACTIVE,PERMANENT,Bengaluru,REMOTE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0111,Sahil Varma,Sahil,Varma,sahil.varma@zenithnova.com,sahil.varma@gmail.com,+91-9641863774,1998-11-19,M,D01,R01,EMP0019,2020-11-01,,ACTIVE,PERMANENT,Bengaluru,HYBRID,Bengaluru,Karnataka,Y,Y,N,TRUE
+EMP0112,Laksh Chatterjee,Laksh,Chatterjee,laksh.chatterjee@zenithnova.com,laksh.chatterjee@gmail.com,+91-7346992476,1982-09-23,M,D01,R07,EMP0018,2019-10-06,,ACTIVE,PERMANENT,Delhi NCR,HYBRID,Delhi NCR,Delhi,Y,N,N,TRUE
+EMP0113,Nisha Gupta,Nisha,Gupta,nisha.gupta@zenithnova.com,nisha.gupta@gmail.com,+91-9811970742,1994-08-02,F,D01,R03,EMP0019,2022-07-01,,ACTIVE,PERMANENT,Bengaluru,REMOTE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0114,Ankit Ahuja,Ankit,Ahuja,ankit.ahuja@zenithnova.com,ankit.ahuja@gmail.com,+91-7655579180,1995-03-16,M,D01,R04,EMP0018,2024-01-20,,ACTIVE,PERMANENT,Mumbai,HYBRID,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0115,Sara Rao,Sara,Rao,sara.rao@zenithnova.com,sara.rao@gmail.com,+91-9877685081,1999-05-16,F,D01,R03,EMP0024,2020-06-16,,ACTIVE,CONTRACT,Bengaluru,ONSITE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0116,Harsh Kulkarni,Harsh,Kulkarni,harsh.kulkarni@zenithnova.com,harsh.kulkarni@gmail.com,+91-7464794418,1992-11-25,M,D01,R03,EMP0013,2019-12-28,,ACTIVE,PERMANENT,Hyderabad,ONSITE,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0117,Siya Mehta,Siya,Mehta,siya.mehta@zenithnova.com,siya.mehta@gmail.com,+91-7112759345,1990-02-22,F,D01,R07,EMP0020,2025-11-07,,ACTIVE,PERMANENT,Mumbai,ONSITE,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0118,Ananya Bhatia,Ananya,Bhatia,ananya.bhatia@zenithnova.com,,+91-7131671246,1995-03-30,F,D01,R02,EMP0025,2022-11-17,,ACTIVE,PERMANENT,Mumbai,ONSITE,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0119,Rehan Jain,Rehan,Jain,rehan.jain@zenithnova.com,rehan.jain@gmail.com,,2000-05-07,M,D01,R03,EMP0016,2024-02-14,,ACTIVE,PERMANENT,Hyderabad,ONSITE,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0120,Kayaan Saxena,Kayaan,Saxena,kayaan.saxena@zenithnova.com,,+91-8482506118,1983-08-29,M,D01,R04,EMP0019,2019-12-21,,ACTIVE,PERMANENT,Chennai,HYBRID,Chennai,Tamil Nadu,Y,N,N,TRUE
+EMP0121,Divya Bose,Divya,Bose,divya.bose@zenithnova.com,divya.bose@gmail.com,+91-8097447932,1993-11-01,F,D01,R04,EMP0021,2024-11-14,,ACTIVE,PERMANENT,Chennai,HYBRID,Chennai,Tamil Nadu,Y,N,N,TRUE
+EMP0122,Tara Verma,Tara,Verma,tara.verma@zenithnova.com,tara.verma@gmail.com,+91-7309561891,1999-04-26,F,D01,R04,EMP0020,2024-12-28,,ACTIVE,PERMANENT,Bengaluru,HYBRID,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0123,Aaradhya Choudhury,Aaradhya,Choudhury,aaradhya.choudhury@zenithnova.com,aaradhya.choudhury@gmail.com,+91-7089578218,1983-06-29,F,D01,R05,EMP0018,2024-07-27,,ACTIVE,PERMANENT,Bengaluru,HYBRID,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0124,Swati Sethi,Swati,Sethi,swati.sethi@zenithnova.com,swati.sethi@gmail.com,+91-8458198451,1999-08-04,F,D01,R02,EMP0018,2020-05-26,,ACTIVE,PERMANENT,Hyderabad,HYBRID,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0125,Tarun Kapoor,Tarun,Kapoor,tarun.kapoor@zenithnova.com,tarun.kapoor@gmail.com,+91-7634323009,1985-02-11,M,D01,R02,EMP0026,2025-02-19,,ACTIVE,PERMANENT,Bengaluru,ONSITE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0126,Pranav Pandey,Pranav,Pandey,pranav.pandey@zenithnova.com,pranav.pandey@gmail.com,+91-8928033396,1987-10-13,M,D01,R01,EMP0014,2021-08-17,,ACTIVE,PERMANENT,Mumbai,ONSITE,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0127,Pari Tiwari,Pari,Tiwari,pari.tiwari@zenithnova.com,pari.tiwari@gmail.com,+91-8940955281,2001-01-12,F,D01,R03,EMP0024,2020-03-06,,ACTIVE,CONTRACT,Delhi NCR,HYBRID,Delhi NCR,Delhi,Y,N,N,TRUE
+EMP0128,Ayaan Pawar,Ayaan,Pawar,ayaan.pawar@zenithnova.com,ayaan.pawar@gmail.com,,1984-01-19,M,D01,R04,EMP0019,2020-04-10,,ACTIVE,PERMANENT,Mumbai,ONSITE,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0129,Gaurav Bhatt,Gaurav,Bhatt,gaurav.bhatt@zenithnova.com,,+91-8887302225,1982-10-10,M,D01,R03,EMP0023,2021-02-07,,ACTIVE,PERMANENT,Pune,HYBRID,Pune,Maharashtra,Y,N,N,TRUE
+EMP0130,Piyush Pawar,Piyush,Pawar,piyush.pawar@zenithnova.com,piyush.pawar@gmail.com,+91-9396433758,1998-05-03,M,D01,R06,EMP0021,2023-10-04,,ACTIVE,PERMANENT,Mumbai,ONSITE,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0131,Kiara Pillai,Kiara,Pillai,kiara.pillai@zenithnova.com,kiara.pillai@gmail.com,+91-9555682594,1994-12-14,F,D01,R02,EMP0026,2021-02-05,,ACTIVE,PERMANENT,Chennai,HYBRID,Chennai,Tamil Nadu,Y,N,N,TRUE
+EMP0132,Ravi Joseph,Ravi,Joseph,ravi.joseph@zenithnova.com,ravi.joseph@gmail.com,+91-7919950484,1985-09-24,M,D01,R01,EMP0022,2023-02-05,,ACTIVE,PERMANENT,Hyderabad,ONSITE,Hyderabad,Telangana,Y,Y,N,TRUE
+EMP0133,Keya Khanna,Keya,Khanna,keya.khanna@zenithnova.com,keya.khanna@gmail.com,+91-9654424954,1986-12-13,F,D01,R01,EMP0020,2020-12-15,,ACTIVE,PERMANENT,Mumbai,HYBRID,Mumbai,Maharashtra,Y,Y,N,TRUE
+EMP0134,Ishan Deshpande,Ishan,Deshpande,ishan.deshpande@zenithnova.com,ishan.deshpande@gmail.com,+91-9904956613,1988-02-10,M,D01,R07,EMP0021,2021-03-26,,ACTIVE,PERMANENT,Bengaluru,REMOTE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0135,Tushar Bose,Tushar,Bose,tushar.bose@zenithnova.com,tushar.bose@gmail.com,+91-8982900391,1990-09-23,M,D01,R04,EMP0026,2022-01-14,,ACTIVE,PERMANENT,Delhi NCR,HYBRID,Delhi NCR,Delhi,Y,N,N,TRUE
+EMP0136,Avni Gandhi,Avni,Gandhi,avni.gandhi@zenithnova.com,avni.gandhi@gmail.com,+91-9381734362,1987-04-09,F,D01,R07,EMP0021,2024-02-09,,ACTIVE,PERMANENT,Pune,HYBRID,Pune,Maharashtra,Y,N,N,TRUE
+EMP0137,Laksh Verma,Laksh,Verma,laksh.verma@zenithnova.com,,+91-8501456453,1987-03-11,M,D01,R02,EMP0025,2020-05-09,,ACTIVE,PERMANENT,Mumbai,ONSITE,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0138,Mohit Iyer,Mohit,Iyer,mohit.iyer@zenithnova.com,mohit.iyer@gmail.com,+91-7627276995,1996-10-09,M,D01,R01,EMP0017,2025-01-16,,ACTIVE,PERMANENT,Hyderabad,ONSITE,Hyderabad,Telangana,Y,Y,N,TRUE
+EMP0139,Arjun Bose,Arjun,Bose,arjun.bose@zenithnova.com,arjun.bose@gmail.com,+91-9266761348,2001-01-15,M,D01,R01,EMP0026,2020-12-20,,ACTIVE,PERMANENT,Delhi NCR,HYBRID,Delhi NCR,Delhi,Y,Y,N,TRUE
+EMP0140,Divya Bose,Divya,Bose,divya.bose1@zenithnova.com,,+91-9562974666,1985-06-19,F,D01,R04,EMP0022,2022-10-16,,ACTIVE,PERMANENT,Mumbai,HYBRID,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0141,Madhav Mistry,Madhav,Mistry,madhav.mistry@zenithnova.com,madhav.mistry@gmail.com,,1986-06-10,M,D01,R01,EMP0021,2022-02-15,,ACTIVE,PERMANENT,Chennai,HYBRID,Chennai,Tamil Nadu,Y,Y,N,TRUE
+EMP0142,Sara Menon,Sara,Menon,sara.menon@zenithnova.com,sara.menon@gmail.com,+91-7069759864,2002-10-08,F,D01,R04,EMP0025,2025-02-07,,ACTIVE,PERMANENT,Pune,HYBRID,Pune,Maharashtra,Y,N,N,TRUE
+EMP0143,Sara Hegde,Sara,Hegde,sara.hegde@zenithnova.com,sara.hegde@gmail.com,+91-7752002052,1984-08-25,F,D01,R06,EMP0024,2026-06-17,,ACTIVE,CONTRACT,Mumbai,HYBRID,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0144,Ridhi Bhatia,Ridhi,Bhatia,ridhi.bhatia@zenithnova.com,ridhi.bhatia@gmail.com,+91-8710359289,2000-07-12,F,D01,R02,EMP0002,2020-02-14,,ACTIVE,PERMANENT,Bengaluru,REMOTE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0145,Simran Reddy,Simran,Reddy,simran.reddy@zenithnova.com,simran.reddy@gmail.com,+91-8888654461,1996-01-05,F,D01,R01,EMP0025,2022-08-15,,ACTIVE,PERMANENT,Mumbai,HYBRID,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0146,Aditi Bhatia,Aditi,Bhatia,aditi.bhatia@zenithnova.com,,+91-7775054695,1996-06-23,F,D01,R05,EMP0016,2024-12-28,,ACTIVE,PERMANENT,Delhi NCR,HYBRID,Delhi NCR,Delhi,Y,N,N,TRUE
+EMP0147,Tara Shah,Tara,Shah,tara.shah@zenithnova.com,,+91-8514230707,1993-04-05,F,D01,R04,EMP0014,2023-02-03,,ACTIVE,PERMANENT,Bengaluru,ONSITE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0148,Nikita Menon,Nikita,Menon,nikita.menon@zenithnova.com,nikita.menon@gmail.com,,1996-04-18,F,D01,R02,EMP0002,2023-12-20,,ACTIVE,PERMANENT,Bengaluru,ONSITE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0149,Anand Patil,Anand,Patil,anand.patil@zenithnova.com,anand.patil@gmail.com,+91-8709543220,1981-06-14,M,D01,R04,EMP0017,2023-09-16,,ACTIVE,PERMANENT,Hyderabad,HYBRID,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0150,Nikita Yadav,Nikita,Yadav,nikita.yadav@zenithnova.com,,+91-9627992499,1988-05-06,F,D01,R04,EMP0026,2019-09-15,,ACTIVE,PERMANENT,Bengaluru,ONSITE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0151,Keya Arora,Keya,Arora,keya.arora@zenithnova.com,keya.arora@gmail.com,+91-7278911214,1983-04-28,F,D01,R04,EMP0013,2020-12-07,,ACTIVE,PERMANENT,Bengaluru,ONSITE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0152,Zara Saxena,Zara,Saxena,zara.saxena@zenithnova.com,,+91-8584461407,2002-10-27,F,D01,R02,EMP0024,2023-06-20,,ACTIVE,PERMANENT,Bengaluru,REMOTE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0153,Riya Rao,Riya,Rao,riya.rao@zenithnova.com,riya.rao@gmail.com,,1997-11-10,F,D01,R06,EMP0019,2022-11-18,,ACTIVE,PERMANENT,Bengaluru,ONSITE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0154,Anika Ahuja,Anika,Ahuja,anika.ahuja@zenithnova.com,anika.ahuja@gmail.com,,1995-06-15,F,D01,R02,EMP0024,2025-03-20,,ACTIVE,PERMANENT,Delhi NCR,HYBRID,Delhi NCR,Delhi,Y,N,N,TRUE
+EMP0155,Laksh Tiwari,Laksh,Tiwari,laksh.tiwari@zenithnova.com,,,1987-04-07,M,D01,R02,EMP0017,2021-04-05,,ACTIVE,PERMANENT,Mumbai,ONSITE,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0156,Raghav Thomas,Raghav,Thomas,raghav.thomas@zenithnova.com,,+91-9599051823,1993-08-01,M,D01,R01,EMP0020,2020-10-25,,ACTIVE,PERMANENT,Mumbai,ONSITE,Mumbai,Maharashtra,Y,Y,N,TRUE
+EMP0157,Aaradhya Singh,Aaradhya,Singh,aaradhya.singh@zenithnova.com,aaradhya.singh@gmail.com,+91-8297484349,1991-11-15,F,D01,R04,EMP0021,2019-12-04,,ACTIVE,PERMANENT,Bengaluru,ONSITE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0158,Deepika Ramanathan,Deepika,Ramanathan,deepika.ramanathan@zenithnova.com,deepika.ramanathan@gmail.com,+91-8371453454,1983-04-10,F,D01,R02,EMP0019,2024-07-01,,ACTIVE,PERMANENT,Mumbai,ONSITE,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0159,Disha Chauhan,Disha,Chauhan,disha.chauhan@zenithnova.com,,+91-8649910946,1984-10-05,F,D01,R04,EMP0013,2025-03-10,,ACTIVE,PERMANENT,Hyderabad,HYBRID,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0160,Deepika Saxena,Deepika,Saxena,deepika.saxena@zenithnova.com,deepika.saxena@gmail.com,+91-7386757895,1994-01-10,F,D01,R02,EMP0019,2025-11-22,,ACTIVE,PERMANENT,Hyderabad,HYBRID,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0161,Shanaya Sethi,Shanaya,Sethi,shanaya.sethi@zenithnova.com,shanaya.sethi@gmail.com,+91-7035121678,1995-10-30,F,D01,R03,EMP0019,2021-10-29,,ACTIVE,PERMANENT,Mumbai,HYBRID,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0162,Ankit Mishra,Ankit,Mishra,ankit.mishra@zenithnova.com,ankit.mishra@gmail.com,,1998-02-01,M,D01,R04,EMP0002,2023-07-08,,ACTIVE,PERMANENT,Mumbai,ONSITE,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0163,Nikita Verma,Nikita,Verma,nikita.verma@zenithnova.com,,+91-9147818256,1997-09-01,F,D01,R03,EMP0020,2020-07-01,,ACTIVE,PERMANENT,Bengaluru,REMOTE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0164,Sai Reddy,Sai,Reddy,sai.reddy@zenithnova.com,sai.reddy@gmail.com,+91-8687727081,2001-04-01,M,D01,R02,EMP0021,2023-02-24,,ACTIVE,PERMANENT,Bengaluru,REMOTE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0165,Aditi Gandhi,Aditi,Gandhi,aditi.gandhi@zenithnova.com,aditi.gandhi@gmail.com,+91-9506981604,2001-12-21,F,D01,R03,EMP0019,2025-05-20,,ACTIVE,PERMANENT,Pune,HYBRID,Pune,Maharashtra,Y,N,N,TRUE
+EMP0166,Ananya Bhatt,Ananya,Bhatt,ananya.bhatt@zenithnova.com,ananya.bhatt@gmail.com,+91-7634691836,1990-03-17,F,D01,R05,EMP0019,2025-11-25,,ACTIVE,PERMANENT,Mumbai,ONSITE,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0167,Arjun Philip,Arjun,Philip,arjun.philip@zenithnova.com,arjun.philip@gmail.com,+91-9025530021,1980-11-06,M,D01,R04,EMP0014,2021-07-21,,ACTIVE,PERMANENT,Bengaluru,ONSITE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0168,Ritvik Rajan,Ritvik,Rajan,ritvik.rajan@zenithnova.com,ritvik.rajan@gmail.com,+91-9346225613,1994-07-31,M,D01,R04,EMP0020,2025-09-14,,ACTIVE,PERMANENT,Mumbai,HYBRID,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0169,Ritika Trivedi,Ritika,Trivedi,ritika.trivedi@zenithnova.com,ritika.trivedi@gmail.com,+91-9060740001,1992-07-07,F,D01,R02,EMP0016,2022-03-06,,ACTIVE,PERMANENT,Mumbai,HYBRID,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0170,Nikita Bose,Nikita,Bose,nikita.bose@zenithnova.com,,,1997-01-11,F,D01,R04,EMP0025,2025-11-04,,ACTIVE,PERMANENT,Bengaluru,ONSITE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0171,Akash Bajaj,Akash,Bajaj,akash.bajaj@zenithnova.com,,+91-8027708670,1989-08-06,M,D01,R03,EMP0026,2024-10-14,,ACTIVE,PERMANENT,Mumbai,ONSITE,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0172,Reyansh Menon,Reyansh,Menon,reyansh.menon@zenithnova.com,,+91-7678351760,1982-05-10,M,D01,R03,EMP0023,2022-01-09,,ACTIVE,PERMANENT,Mumbai,HYBRID,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0173,Vanya Trivedi,Vanya,Trivedi,vanya.trivedi@zenithnova.com,vanya.trivedi@gmail.com,+91-7160194739,1994-05-29,F,D01,R01,EMP0026,2022-08-20,,ACTIVE,PERMANENT,Mumbai,HYBRID,Mumbai,Maharashtra,Y,Y,N,TRUE
+EMP0174,Mohit Malhotra,Mohit,Malhotra,mohit.malhotra@zenithnova.com,,+91-8222182982,2002-03-22,M,D01,R03,EMP0026,2023-11-13,2024-12-12,RESIGNED,PERMANENT,Bengaluru,HYBRID,Bengaluru,Karnataka,Y,N,N,FALSE
+EMP0175,Miraya Mishra,Miraya,Mishra,miraya.mishra@zenithnova.com,miraya.mishra@gmail.com,,1992-03-28,F,D01,R01,EMP0017,2024-08-30,,ACTIVE,PERMANENT,Pune,HYBRID,Pune,Maharashtra,Y,N,N,TRUE
+EMP0176,Aisha Abraham,Aisha,Abraham,aisha.abraham@zenithnova.com,,+91-8389858576,1998-03-10,F,D01,R05,EMP0017,2021-05-19,,ACTIVE,PERMANENT,Mumbai,HYBRID,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0177,Aarav Varma,Aarav,Varma,aarav.varma@zenithnova.com,,+91-8014911848,2000-01-15,M,D01,R03,EMP0016,2022-01-20,,ACTIVE,PERMANENT,Hyderabad,ONSITE,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0178,Dhruv Grover,Dhruv,Grover,dhruv.grover@zenithnova.com,,+91-7941150163,1998-03-09,M,D01,R03,EMP0023,2021-03-16,,ACTIVE,PERMANENT,Mumbai,ONSITE,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0179,Jay Tiwari,Jay,Tiwari,jay.tiwari@zenithnova.com,,+91-9559003646,1996-10-04,M,D01,R04,EMP0024,2026-03-17,,ACTIVE,PERMANENT,Delhi NCR,HYBRID,Delhi NCR,Delhi,Y,N,N,TRUE
+EMP0180,Rehan Ahuja,Rehan,Ahuja,rehan.ahuja@zenithnova.com,rehan.ahuja@gmail.com,+91-8409254497,1983-07-03,M,D01,R01,EMP0002,2023-06-21,,ACTIVE,PERMANENT,Pune,HYBRID,Pune,Maharashtra,Y,Y,N,TRUE
+EMP0181,Divya Bansal,Divya,Bansal,divya.bansal@zenithnova.com,divya.bansal@gmail.com,+91-9400015680,1984-01-29,F,D01,R04,EMP0024,2024-11-23,,ACTIVE,PERMANENT,Chennai,HYBRID,Chennai,Tamil Nadu,Y,N,N,TRUE
+EMP0182,Mira Kumar,Mira,Kumar,mira.kumar@zenithnova.com,mira.kumar@gmail.com,,1980-02-19,F,D01,R05,EMP0013,2022-04-08,2024-12-18,RESIGNED,PERMANENT,Hyderabad,ONSITE,Hyderabad,Telangana,Y,N,N,FALSE
+EMP0183,Parth Reddy,Parth,Reddy,parth.reddy@zenithnova.com,parth.reddy@gmail.com,+91-8642737456,1988-01-27,M,D01,R07,EMP0022,2023-12-31,,ACTIVE,PERMANENT,Mumbai,ONSITE,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0184,Avni Deshpande,Avni,Deshpande,avni.deshpande@zenithnova.com,avni.deshpande@gmail.com,+91-7956447193,1985-12-18,F,D01,R03,EMP0013,2025-06-17,,ACTIVE,PERMANENT,Bengaluru,ONSITE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0185,Aditya Chatterjee,Aditya,Chatterjee,aditya.chatterjee@zenithnova.com,,+91-7484664056,1999-01-09,M,D01,R02,EMP0015,2025-07-09,,ACTIVE,PERMANENT,Delhi NCR,HYBRID,Delhi NCR,Delhi,Y,N,N,TRUE
+EMP0186,Mohit Kumar,Mohit,Kumar,mohit.kumar@zenithnova.com,,,1983-01-07,M,D01,R01,EMP0019,2021-09-22,,ACTIVE,PERMANENT,Mumbai,HYBRID,Mumbai,Maharashtra,Y,Y,N,TRUE
+EMP0187,Sneha George,Sneha,George,sneha.george@zenithnova.com,sneha.george@gmail.com,+91-9888502524,1986-04-14,F,D01,R03,EMP0015,2020-01-18,,ACTIVE,PERMANENT,Mumbai,HYBRID,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0188,Rashmi Chatterjee,Rashmi,Chatterjee,rashmi.chatterjee@zenithnova.com,rashmi.chatterjee@gmail.com,+91-9915209592,1989-11-30,F,D01,R03,EMP0002,2025-04-05,,ACTIVE,PERMANENT,Bengaluru,REMOTE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0189,Miraya Iyer,Miraya,Iyer,miraya.iyer@zenithnova.com,miraya.iyer@gmail.com,+91-7967847466,1994-04-19,F,D01,R04,EMP0014,2023-09-09,,ACTIVE,PERMANENT,Hyderabad,HYBRID,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0190,Nisha Grover,Nisha,Grover,nisha.grover@zenithnova.com,,+91-8931819683,1998-07-06,F,D01,R05,EMP0020,2025-09-20,,ACTIVE,PERMANENT,Bengaluru,HYBRID,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0191,Neha Nambiar,Neha,Nambiar,neha.nambiar@zenithnova.com,neha.nambiar@gmail.com,+91-8430070821,1992-01-16,F,D01,R01,EMP0025,2019-12-29,,ACTIVE,PERMANENT,Mumbai,HYBRID,Mumbai,Maharashtra,Y,Y,N,TRUE
+EMP0192,Diya Jain,Diya,Jain,diya.jain@zenithnova.com,,+91-8215730003,2001-06-25,F,D01,R06,EMP0021,2020-09-23,,ACTIVE,PERMANENT,Mumbai,HYBRID,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0193,Samaira Nambiar,Samaira,Nambiar,samaira.nambiar@zenithnova.com,samaira.nambiar@gmail.com,+91-7872425923,1991-09-25,F,D01,R04,EMP0019,2022-11-15,,ACTIVE,PERMANENT,Hyderabad,HYBRID,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0194,Pari Subramaniam,Pari,Subramaniam,pari.subramaniam@zenithnova.com,,+91-7987922467,1989-12-04,F,D01,R01,EMP0016,2025-09-21,,ACTIVE,PERMANENT,Bengaluru,HYBRID,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0195,Deepika Modi,Deepika,Modi,deepika.modi@zenithnova.com,,+91-7726990714,1991-07-18,F,D01,R04,EMP0023,2023-03-14,,ACTIVE,PERMANENT,Pune,HYBRID,Pune,Maharashtra,Y,N,N,TRUE
+EMP0196,Arnav Parikh,Arnav,Parikh,arnav.parikh@zenithnova.com,,+91-7291920078,1982-08-20,M,D01,R01,EMP0025,2025-06-29,,ACTIVE,PERMANENT,Bengaluru,REMOTE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0197,Vivaan Jain,Vivaan,Jain,vivaan.jain@zenithnova.com,vivaan.jain@gmail.com,,1996-09-27,M,D01,R04,EMP0022,2024-07-11,,ACTIVE,CONTRACT,Pune,HYBRID,Pune,Maharashtra,Y,N,N,TRUE
+EMP0198,Kiara Kumar,Kiara,Kumar,kiara.kumar@zenithnova.com,kiara.kumar@gmail.com,+91-8704657157,1988-01-16,F,D01,R01,EMP0020,2024-03-29,,ACTIVE,PERMANENT,Pune,HYBRID,Pune,Maharashtra,Y,N,N,TRUE
+EMP0199,Ashish Ramanathan,Ashish,Ramanathan,ashish.ramanathan@zenithnova.com,ashish.ramanathan@gmail.com,+91-7136083924,1990-11-28,M,D01,R02,EMP0016,2025-10-01,,ACTIVE,PERMANENT,Delhi NCR,HYBRID,Delhi NCR,Delhi,Y,N,N,TRUE
+EMP0200,Prateek Deshpande,Prateek,Deshpande,prateek.deshpande@zenithnova.com,prateek.deshpande@gmail.com,+91-7409575959,2001-05-08,M,D01,R01,EMP0023,2025-08-11,,ACTIVE,PERMANENT,Hyderabad,ONSITE,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0201,Siddharth Jain,Siddharth,Jain,siddharth.jain@zenithnova.com,,+91-7067251004,1992-02-28,M,D01,R01,EMP0022,2024-09-29,,ACTIVE,PERMANENT,Chennai,HYBRID,Chennai,Tamil Nadu,Y,Y,N,TRUE
+EMP0202,Tanmay Pandey,Tanmay,Pandey,tanmay.pandey@zenithnova.com,tanmay.pandey@gmail.com,+91-7601083212,1993-06-04,M,D01,R02,EMP0021,2020-04-11,,ACTIVE,PERMANENT,Hyderabad,ONSITE,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0203,Neil Hegde,Neil,Hegde,neil.hegde@zenithnova.com,neil.hegde@gmail.com,+91-9723537339,1999-08-10,M,D01,R01,EMP0017,2020-07-05,,ACTIVE,PERMANENT,Bengaluru,HYBRID,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0204,Charvi Parikh,Charvi,Parikh,charvi.parikh@zenithnova.com,,,1996-11-02,F,D01,R04,EMP0013,2023-05-28,,ACTIVE,PERMANENT,Mumbai,HYBRID,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0205,Meera Deshpande,Meera,Deshpande,meera.deshpande@zenithnova.com,,,1994-03-16,F,D01,R01,EMP0002,2023-10-13,,ACTIVE,PERMANENT,Bengaluru,REMOTE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0206,Charvi Joseph,Charvi,Joseph,charvi.joseph@zenithnova.com,charvi.joseph@gmail.com,,1998-04-21,F,D01,R01,EMP0017,2025-02-27,,ACTIVE,PERMANENT,Pune,HYBRID,Pune,Maharashtra,Y,N,N,TRUE
+EMP0207,Trisha Joshi,Trisha,Joshi,trisha.joshi@zenithnova.com,,+91-8185247208,1987-08-10,F,D01,R02,EMP0014,2022-02-19,,ACTIVE,PERMANENT,Pune,HYBRID,Pune,Maharashtra,Y,N,N,TRUE
+EMP0208,Zara Trivedi,Zara,Trivedi,zara.trivedi@zenithnova.com,zara.trivedi@gmail.com,+91-7029065628,1991-04-16,F,D01,R06,EMP0022,2023-06-19,,ACTIVE,PERMANENT,Bengaluru,ONSITE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0209,Nandini Deshpande,Nandini,Deshpande,nandini.deshpande@zenithnova.com,,+91-8710425977,1995-01-06,F,D01,R02,EMP0016,2024-05-08,,ACTIVE,PERMANENT,Hyderabad,HYBRID,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0210,Aisha Parikh,Aisha,Parikh,aisha.parikh@zenithnova.com,aisha.parikh@gmail.com,+91-9927933468,1994-08-14,F,D01,R04,EMP0017,2022-02-17,,ACTIVE,PERMANENT,Chennai,HYBRID,Chennai,Tamil Nadu,Y,N,N,TRUE
+EMP0211,Aryan Bansal,Aryan,Bansal,aryan.bansal@zenithnova.com,aryan.bansal@gmail.com,+91-9828935922,1983-02-07,M,D01,R07,EMP0024,2022-09-06,,ACTIVE,PERMANENT,Delhi NCR,HYBRID,Delhi NCR,Delhi,Y,N,N,TRUE
+EMP0212,Sumit Deshpande,Sumit,Deshpande,sumit.deshpande@zenithnova.com,sumit.deshpande@gmail.com,+91-7364994639,2001-06-30,M,D01,R04,EMP0020,2024-06-13,2025-09-14,RESIGNED,PERMANENT,Bengaluru,ONSITE,Bengaluru,Karnataka,Y,N,N,FALSE
+EMP0213,Deepak Kulkarni,Deepak,Kulkarni,deepak.kulkarni@zenithnova.com,,,1981-12-26,M,D01,R04,EMP0024,2026-04-14,,ACTIVE,PERMANENT,Bengaluru,REMOTE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0214,Samar Rajan,Samar,Rajan,samar.rajan@zenithnova.com,samar.rajan@gmail.com,+91-7105495798,1989-11-30,M,D01,R04,EMP0019,2025-12-03,,ACTIVE,PERMANENT,Pune,HYBRID,Pune,Maharashtra,Y,N,N,TRUE
+EMP0215,Shreya Sen,Shreya,Sen,shreya.sen@zenithnova.com,shreya.sen@gmail.com,+91-8495938377,1985-03-16,F,D01,R06,EMP0014,2020-05-17,,ACTIVE,PERMANENT,Hyderabad,ONSITE,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0216,Pooja Bajaj,Pooja,Bajaj,pooja.bajaj@zenithnova.com,pooja.bajaj@gmail.com,+91-9216176949,1983-01-05,F,D01,R01,EMP0002,2022-12-28,,ACTIVE,PERMANENT,Delhi NCR,HYBRID,Delhi NCR,Delhi,Y,Y,N,TRUE
+EMP0217,Kartik Saxena,Kartik,Saxena,kartik.saxena@zenithnova.com,kartik.saxena@gmail.com,+91-7125379850,1999-02-15,M,D01,R02,EMP0024,2025-09-10,,ACTIVE,PERMANENT,Hyderabad,HYBRID,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0218,Shivam David,Shivam,David,shivam.david@zenithnova.com,,+91-9305920746,1980-03-13,M,D01,R02,EMP0016,2023-10-10,,ACTIVE,PERMANENT,Hyderabad,ONSITE,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0219,Piyush Roy,Piyush,Roy,piyush.roy@zenithnova.com,piyush.roy@gmail.com,+91-7490623034,1985-02-10,M,D01,R04,EMP0020,2024-07-18,,ACTIVE,PERMANENT,Mumbai,HYBRID,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0220,Esha Sethi,Esha,Sethi,esha.sethi@zenithnova.com,,+91-8603337351,1993-05-05,F,D01,R05,EMP0013,2021-05-07,,ACTIVE,PERMANENT,Chennai,HYBRID,Chennai,Tamil Nadu,Y,N,N,TRUE
+EMP0221,Samar Kamath,Samar,Kamath,samar.kamath@zenithnova.com,samar.kamath@gmail.com,+91-7744037800,1986-03-08,M,D01,R04,EMP0014,2026-02-06,,ACTIVE,PERMANENT,Hyderabad,ONSITE,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0222,Om Bose,Om,Bose,om.bose@zenithnova.com,om.bose@gmail.com,+91-8649027664,1994-02-10,M,D01,R05,EMP0002,2021-07-06,,ACTIVE,PERMANENT,Bengaluru,REMOTE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0223,Mahira Parikh,Mahira,Parikh,mahira.parikh@zenithnova.com,,+91-8964180409,2001-12-02,F,D01,R01,EMP0024,2024-05-23,,ACTIVE,PERMANENT,Hyderabad,ONSITE,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0224,Aradhana Mehta,Aradhana,Mehta,aradhana.mehta@zenithnova.com,aradhana.mehta@gmail.com,+91-7938630454,1992-01-07,F,D01,R07,EMP0017,2020-09-10,,ACTIVE,PERMANENT,Chennai,HYBRID,Chennai,Tamil Nadu,Y,N,N,TRUE
+EMP0225,Shreya Yadav,Shreya,Yadav,shreya.yadav@zenithnova.com,,+91-9959806220,2000-03-04,F,D01,R01,EMP0019,2019-10-11,,ACTIVE,PERMANENT,Mumbai,ONSITE,Mumbai,Maharashtra,Y,Y,N,TRUE
+EMP0226,Ira Kapoor,Ira,Kapoor,ira.kapoor@zenithnova.com,ira.kapoor@gmail.com,+91-8256856463,1989-04-08,F,D01,R07,EMP0002,2020-12-22,,ACTIVE,PERMANENT,Chennai,HYBRID,Chennai,Tamil Nadu,Y,N,N,TRUE
+EMP0227,Sakshi Mistry,Sakshi,Mistry,sakshi.mistry@zenithnova.com,,+91-8383394833,1998-06-18,F,D01,R03,EMP0025,2020-12-07,,ACTIVE,PERMANENT,Bengaluru,ONSITE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0228,Neeraj Parikh,Neeraj,Parikh,neeraj.parikh@zenithnova.com,neeraj.parikh@gmail.com,+91-8194970235,1992-01-20,M,D01,R04,EMP0019,2025-11-21,,ACTIVE,PERMANENT,Bengaluru,REMOTE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0229,Manasvi Parikh,Manasvi,Parikh,manasvi.parikh@zenithnova.com,manasvi.parikh@gmail.com,+91-7272003213,1980-02-10,F,D01,R07,EMP0023,2025-12-09,,ACTIVE,PERMANENT,Hyderabad,HYBRID,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0230,Lakshmi Naidu,Lakshmi,Naidu,lakshmi.naidu@zenithnova.com,lakshmi.naidu@gmail.com,+91-9931538190,1992-01-17,F,D01,R03,EMP0017,2024-12-17,,ACTIVE,PERMANENT,Mumbai,HYBRID,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0231,Sai Desai,Sai,Desai,sai.desai@zenithnova.com,sai.desai@gmail.com,+91-7566562369,1985-07-28,M,D01,R02,EMP0019,2019-08-06,,ACTIVE,PERMANENT,Delhi NCR,HYBRID,Delhi NCR,Delhi,Y,N,N,TRUE
+EMP0232,Anjali Mukherjee,Anjali,Mukherjee,anjali.mukherjee@zenithnova.com,anjali.mukherjee@gmail.com,+91-9815287619,1991-03-26,F,D01,R02,EMP0002,2023-06-16,,ACTIVE,PERMANENT,Bengaluru,ONSITE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0233,Advik Sharma,Advik,Sharma,advik.sharma@zenithnova.com,advik.sharma@gmail.com,+91-8813824517,1983-06-30,M,D01,R02,EMP0020,2024-10-05,,ACTIVE,CONTRACT,Mumbai,HYBRID,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0234,Jay Agarwal,Jay,Agarwal,jay.agarwal@zenithnova.com,jay.agarwal@gmail.com,+91-7571858688,1984-01-03,M,D01,R01,EMP0013,2023-09-17,,ACTIVE,PERMANENT,Mumbai,HYBRID,Mumbai,Maharashtra,Y,Y,N,TRUE
+EMP0235,Krishna Menon,Krishna,Menon,krishna.menon@zenithnova.com,krishna.menon@gmail.com,+91-7933058809,1987-05-12,M,D01,R02,EMP0022,2019-07-05,,ACTIVE,PERMANENT,Chennai,HYBRID,Chennai,Tamil Nadu,Y,N,N,TRUE
+EMP0236,Advik Mishra,Advik,Mishra,advik.mishra@zenithnova.com,advik.mishra@gmail.com,+91-9581271298,1997-03-23,M,D01,R04,EMP0017,2026-01-09,,ACTIVE,PERMANENT,Bengaluru,ONSITE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0237,Ananya Chatterjee,Ananya,Chatterjee,ananya.chatterjee@zenithnova.com,ananya.chatterjee@gmail.com,+91-8657365938,2002-11-09,F,D01,R04,EMP0016,2025-03-21,,ACTIVE,PERMANENT,Mumbai,HYBRID,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0238,Anand Modi,Anand,Modi,anand.modi@zenithnova.com,anand.modi@gmail.com,+91-7742042844,1980-07-16,M,D01,R03,EMP0014,2020-03-17,,ACTIVE,PERMANENT,Chennai,HYBRID,Chennai,Tamil Nadu,Y,N,N,TRUE
+EMP0239,Anika Kumar,Anika,Kumar,anika.kumar@zenithnova.com,anika.kumar@gmail.com,+91-8784266819,1980-08-13,F,D01,R01,EMP0026,2020-03-03,,ACTIVE,PERMANENT,Chennai,HYBRID,Chennai,Tamil Nadu,Y,N,N,TRUE
+EMP0240,Disha Joshi,Disha,Joshi,disha.joshi@zenithnova.com,disha.joshi@gmail.com,+91-8678179022,1986-11-06,F,D01,R03,EMP0013,2025-06-11,,ACTIVE,PERMANENT,Pune,HYBRID,Pune,Maharashtra,Y,N,N,TRUE
+EMP0241,Ravi Choudhury,Ravi,Choudhury,ravi.choudhury@zenithnova.com,ravi.choudhury@gmail.com,+91-7754393408,1990-12-19,M,D01,R04,EMP0013,2020-01-24,,ACTIVE,PERMANENT,Mumbai,HYBRID,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0242,Vivaan Mishra,Vivaan,Mishra,vivaan.mishra@zenithnova.com,,+91-8154334685,2002-04-08,M,D01,R05,EMP0020,2021-04-02,,ACTIVE,PERMANENT,Bengaluru,HYBRID,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0243,Vihaan Dutta,Vihaan,Dutta,vihaan.dutta@zenithnova.com,vihaan.dutta@gmail.com,+91-7675641216,1982-11-12,M,D01,R01,EMP0019,2022-06-19,,ACTIVE,PERMANENT,Hyderabad,ONSITE,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0244,Shreya Philip,Shreya,Philip,shreya.philip@zenithnova.com,,+91-7151885397,2002-10-28,F,D01,R01,EMP0015,2021-12-22,2025-01-07,RESIGNED,PERMANENT,Bengaluru,ONSITE,Bengaluru,Karnataka,Y,Y,N,FALSE
+EMP0245,Bhavna Roy,Bhavna,Roy,bhavna.roy@zenithnova.com,,+91-7197261797,1994-05-08,F,D01,R01,EMP0021,2024-01-30,,ACTIVE,PERMANENT,Mumbai,HYBRID,Mumbai,Maharashtra,Y,Y,N,TRUE
+EMP0246,Sara Grover,Sara,Grover,sara.grover@zenithnova.com,sara.grover@gmail.com,+91-8041890333,1994-09-06,F,D01,R04,EMP0002,2022-11-24,,ACTIVE,PERMANENT,Mumbai,ONSITE,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0247,Siya David,Siya,David,siya.david@zenithnova.com,siya.david@gmail.com,+91-8438888667,1990-12-30,F,D01,R04,EMP0002,2021-08-09,,ACTIVE,PERMANENT,Delhi NCR,HYBRID,Delhi NCR,Delhi,Y,N,N,TRUE
+EMP0248,Ajay Ghosh,Ajay,Ghosh,ajay.ghosh@zenithnova.com,ajay.ghosh@gmail.com,+91-8599840853,1990-09-07,M,D01,R01,EMP0014,2021-09-18,,ACTIVE,PERMANENT,Bengaluru,ONSITE,Bengaluru,Karnataka,Y,Y,N,TRUE
+EMP0249,Priya John,Priya,John,priya.john@zenithnova.com,priya.john@gmail.com,+91-8252738994,1985-12-27,F,D01,R04,EMP0013,2025-01-30,,ACTIVE,CONTRACT,Bengaluru,ONSITE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0250,Pari Krishnamurthy,Pari,Krishnamurthy,pari.krishnamurthy@zenithnova.com,,+91-9001691476,2000-04-22,F,D01,R01,EMP0015,2022-12-24,,ACTIVE,PERMANENT,Hyderabad,HYBRID,Hyderabad,Telangana,Y,Y,N,TRUE
+EMP0251,Mahira Verma,Mahira,Verma,mahira.verma@zenithnova.com,mahira.verma@gmail.com,+91-9993068140,1989-04-24,F,D01,R04,EMP0016,2023-06-07,,ACTIVE,PERMANENT,Pune,HYBRID,Pune,Maharashtra,Y,N,N,TRUE
+EMP0252,Karan Roy,Karan,Roy,karan.roy@zenithnova.com,karan.roy@gmail.com,,1991-02-18,M,D01,R04,EMP0020,2020-06-08,2024-11-02,RESIGNED,PERMANENT,Bengaluru,REMOTE,Bengaluru,Karnataka,Y,N,N,FALSE
+EMP0253,Charvi Joseph,Charvi,Joseph,charvi.joseph1@zenithnova.com,,+91-8720485787,1984-03-31,F,D02,R09,EMP0003,2022-03-20,2026-04-30,RESIGNED,PERMANENT,Pune,HYBRID,Pune,Maharashtra,Y,N,N,FALSE
+EMP0254,Priya John,Priya,John,priya.john1@zenithnova.com,,+91-8423995953,1983-05-13,F,D02,R09,EMP0027,2022-04-26,,ACTIVE,PERMANENT,Chennai,HYBRID,Chennai,Tamil Nadu,Y,N,N,TRUE
+EMP0255,Sai Grover,Sai,Grover,sai.grover@zenithnova.com,sai.grover@gmail.com,+91-8181037719,1999-06-06,M,D02,R10,EMP0029,2021-04-19,2025-11-30,RESIGNED,PERMANENT,Bengaluru,HYBRID,Bengaluru,Karnataka,Y,N,N,FALSE
+EMP0256,Charvi Tiwari,Charvi,Tiwari,charvi.tiwari@zenithnova.com,,+91-8800599868,1991-01-09,F,D02,R10,EMP0029,2026-04-20,,ACTIVE,PERMANENT,Bengaluru,HYBRID,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0257,Rehan Yadav,Rehan,Yadav,rehan.yadav@zenithnova.com,rehan.yadav@gmail.com,+91-8668084889,1997-02-26,M,D02,R10,EMP0029,2019-08-19,,ACTIVE,PERMANENT,Pune,HYBRID,Pune,Maharashtra,Y,N,N,TRUE
+EMP0258,Sonali Singh,Sonali,Singh,sonali.singh@zenithnova.com,sonali.singh@gmail.com,+91-7999705716,1989-10-28,F,D02,R10,EMP0003,2026-02-09,,ACTIVE,PERMANENT,Hyderabad,HYBRID,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0259,Advik Yadav,Advik,Yadav,advik.yadav@zenithnova.com,advik.yadav@gmail.com,+91-9544851934,1982-07-05,M,D02,R09,EMP0029,2022-05-27,,ACTIVE,PERMANENT,Mumbai,HYBRID,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0260,Esha David,Esha,David,esha.david@zenithnova.com,,,1986-05-17,F,D02,R09,EMP0029,2023-05-11,,ACTIVE,PERMANENT,Bengaluru,HYBRID,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0261,Aditya Menon,Aditya,Menon,aditya.menon@zenithnova.com,aditya.menon@gmail.com,+91-7255790920,1994-11-18,M,D02,R09,EMP0027,2019-06-03,,ACTIVE,PERMANENT,Delhi NCR,HYBRID,Delhi NCR,Delhi,Y,N,N,TRUE
+EMP0262,Aarush David,Aarush,David,aarush.david@zenithnova.com,aarush.david@gmail.com,+91-8876335418,1996-05-14,M,D02,R10,EMP0029,2020-08-28,,ACTIVE,PERMANENT,Bengaluru,REMOTE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0263,Pari Malhotra,Pari,Malhotra,pari.malhotra@zenithnova.com,,+91-9460306692,1996-01-03,F,D02,R09,EMP0029,2026-04-18,,ACTIVE,PERMANENT,Pune,HYBRID,Pune,Maharashtra,Y,N,N,TRUE
+EMP0264,Aadhya Bhatia,Aadhya,Bhatia,aadhya.bhatia@zenithnova.com,,+91-7721070971,1989-11-28,F,D02,R09,EMP0029,2022-12-25,,ACTIVE,PERMANENT,Chennai,HYBRID,Chennai,Tamil Nadu,Y,N,N,TRUE
+EMP0265,Raghav Dutta,Raghav,Dutta,raghav.dutta@zenithnova.com,,+91-8802396869,1991-11-24,M,D02,R09,EMP0028,2019-07-17,,ACTIVE,PERMANENT,Delhi NCR,HYBRID,Delhi NCR,Delhi,Y,N,N,TRUE
+EMP0266,Harsh Modi,Harsh,Modi,harsh.modi@zenithnova.com,harsh.modi@gmail.com,+91-8368878709,1996-11-01,M,D02,R10,EMP0027,2023-05-09,,ACTIVE,CONTRACT,Hyderabad,ONSITE,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0267,Shreya Agarwal,Shreya,Agarwal,shreya.agarwal@zenithnova.com,shreya.agarwal@gmail.com,+91-8852519609,1996-11-03,F,D02,R09,EMP0003,2021-04-27,,ACTIVE,PERMANENT,Hyderabad,HYBRID,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0268,Rishabh Choudhury,Rishabh,Choudhury,rishabh.choudhury@zenithnova.com,rishabh.choudhury@gmail.com,+91-8209132386,1984-07-17,M,D02,R09,EMP0029,2020-01-06,,ACTIVE,PERMANENT,Bengaluru,REMOTE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0269,Rashmi Desai,Rashmi,Desai,rashmi.desai@zenithnova.com,rashmi.desai@gmail.com,+91-7857596764,2002-01-08,F,D02,R10,EMP0003,2023-10-27,,ACTIVE,PERMANENT,Bengaluru,HYBRID,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0270,Vihaan Bansal,Vihaan,Bansal,vihaan.bansal@zenithnova.com,vihaan.bansal@gmail.com,+91-9756795104,1983-09-04,M,D02,R09,EMP0028,2022-09-08,,ACTIVE,PERMANENT,Bengaluru,REMOTE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0271,Sonali Pawar,Sonali,Pawar,sonali.pawar@zenithnova.com,,,1988-05-14,F,D02,R10,EMP0029,2023-07-23,,ACTIVE,PERMANENT,Hyderabad,ONSITE,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0272,Shaurya Hegde,Shaurya,Hegde,shaurya.hegde@zenithnova.com,shaurya.hegde@gmail.com,+91-8012074766,1990-03-16,M,D02,R10,EMP0029,2024-01-21,,ACTIVE,PERMANENT,Pune,HYBRID,Pune,Maharashtra,Y,N,N,TRUE
+EMP0273,Zara Joshi,Zara,Joshi,zara.joshi@zenithnova.com,zara.joshi@gmail.com,+91-7910061300,2002-07-10,F,D02,R09,EMP0003,2019-10-21,,ACTIVE,PERMANENT,Hyderabad,ONSITE,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0274,Kabir Nair,Kabir,Nair,kabir.nair@zenithnova.com,kabir.nair@gmail.com,,1999-07-13,M,D02,R09,EMP0028,2020-04-16,,ACTIVE,PERMANENT,Hyderabad,ONSITE,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0275,Tara Mukherjee,Tara,Mukherjee,tara.mukherjee@zenithnova.com,tara.mukherjee@gmail.com,+91-7430372878,1980-07-21,F,D02,R11,EMP0029,2024-07-20,,ACTIVE,PERMANENT,Pune,HYBRID,Pune,Maharashtra,Y,N,N,TRUE
+EMP0276,Chirag Desai,Chirag,Desai,chirag.desai@zenithnova.com,chirag.desai@gmail.com,+91-8730759996,1995-06-04,M,D02,R10,EMP0029,2025-06-02,,ACTIVE,PERMANENT,Mumbai,ONSITE,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0277,Anirudh Ramanathan,Anirudh,Ramanathan,anirudh.ramanathan@zenithnova.com,,+91-8301611123,1994-11-14,M,D02,R09,EMP0029,2023-11-08,,ACTIVE,PERMANENT,Bengaluru,HYBRID,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0278,Nikita Parikh,Nikita,Parikh,nikita.parikh@zenithnova.com,nikita.parikh@gmail.com,+91-7907915284,1986-01-10,F,D02,R10,EMP0028,2021-12-20,,ACTIVE,PERMANENT,Bengaluru,ONSITE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0279,Keya Rajan,Keya,Rajan,keya.rajan@zenithnova.com,keya.rajan@gmail.com,+91-7862114934,1987-02-17,F,D02,R10,EMP0027,2020-01-17,,ACTIVE,PERMANENT,Hyderabad,HYBRID,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0280,Deepak Reddy,Deepak,Reddy,deepak.reddy@zenithnova.com,deepak.reddy@gmail.com,+91-7131267917,1996-03-01,M,D02,R10,EMP0028,2019-12-25,,ACTIVE,PERMANENT,Delhi NCR,HYBRID,Delhi NCR,Delhi,Y,N,N,TRUE
+EMP0281,Ashish Parikh,Ashish,Parikh,ashish.parikh@zenithnova.com,,+91-7388230363,1987-12-19,M,D02,R10,EMP0028,2024-06-01,,ACTIVE,PERMANENT,Chennai,HYBRID,Chennai,Tamil Nadu,Y,N,N,TRUE
+EMP0282,Ananya Kamath,Ananya,Kamath,ananya.kamath@zenithnova.com,ananya.kamath@gmail.com,,1989-08-12,F,D02,R11,EMP0027,2021-03-29,,ACTIVE,PERMANENT,Bengaluru,HYBRID,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0283,Parth Chauhan,Parth,Chauhan,parth.chauhan@zenithnova.com,parth.chauhan@gmail.com,+91-9004452735,1980-05-18,M,D02,R10,EMP0028,2026-02-26,,ACTIVE,PERMANENT,Bengaluru,REMOTE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0284,Janvi Krishnamurthy,Janvi,Krishnamurthy,janvi.krishnamurthy@zenithnova.com,,+91-9751333497,1980-04-30,F,D02,R10,EMP0028,2020-07-24,,ACTIVE,PERMANENT,Chennai,HYBRID,Chennai,Tamil Nadu,Y,N,N,TRUE
+EMP0285,Nikita Varma,Nikita,Varma,nikita.varma@zenithnova.com,nikita.varma@gmail.com,+91-9923823693,1986-09-22,F,D02,R09,EMP0003,2021-07-11,,ACTIVE,PERMANENT,Mumbai,ONSITE,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0286,Vihaan Modi,Vihaan,Modi,vihaan.modi@zenithnova.com,vihaan.modi@gmail.com,+91-9043267129,1998-10-10,M,D02,R09,EMP0027,2022-04-28,,ACTIVE,PERMANENT,Mumbai,ONSITE,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0287,Shanaya Chatterjee,Shanaya,Chatterjee,shanaya.chatterjee@zenithnova.com,shanaya.chatterjee@gmail.com,+91-9919342370,1988-02-15,F,D02,R10,EMP0027,2025-09-03,,ACTIVE,PERMANENT,Bengaluru,REMOTE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0288,Neha Thakur,Neha,Thakur,neha.thakur@zenithnova.com,neha.thakur@gmail.com,+91-9724713263,1993-10-10,F,D02,R10,EMP0028,2021-12-01,,ACTIVE,PERMANENT,Hyderabad,HYBRID,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0289,Parth Khanna,Parth,Khanna,parth.khanna@zenithnova.com,parth.khanna@gmail.com,+91-9445569788,1997-02-13,M,D02,R10,EMP0003,2020-10-03,,ACTIVE,PERMANENT,Pune,HYBRID,Pune,Maharashtra,Y,N,N,TRUE
+EMP0290,Nisha Banerjee,Nisha,Banerjee,nisha.banerjee@zenithnova.com,,+91-7724156214,2001-11-14,F,D02,R09,EMP0028,2020-04-27,,ACTIVE,CONTRACT,Bengaluru,REMOTE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0291,Om Rao,Om,Rao,om.rao@zenithnova.com,,+91-8602458325,1999-06-15,M,D02,R10,EMP0029,2026-04-21,,ACTIVE,PERMANENT,Bengaluru,REMOTE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0292,Gaurav Menon,Gaurav,Menon,gaurav.menon@zenithnova.com,,+91-9528321354,1980-03-08,M,D02,R09,EMP0027,2019-08-13,,ACTIVE,PERMANENT,Mumbai,HYBRID,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0293,Swati Gupta,Swati,Gupta,swati.gupta@zenithnova.com,swati.gupta@gmail.com,+91-8542970785,1993-01-16,F,D02,R10,EMP0029,2022-10-04,,ACTIVE,PERMANENT,Bengaluru,HYBRID,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0294,Veer Ramanathan,Veer,Ramanathan,veer.ramanathan@zenithnova.com,,+91-9794049663,1990-01-23,M,D03,R14,EMP0030,2021-12-22,,ACTIVE,PERMANENT,Bengaluru,HYBRID,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0295,Ajay Pillai,Ajay,Pillai,ajay.pillai@zenithnova.com,ajay.pillai@gmail.com,+91-8633177480,1982-03-07,M,D03,R13,EMP0034,2026-05-27,,ACTIVE,PERMANENT,Pune,HYBRID,Pune,Maharashtra,Y,Y,N,TRUE
+EMP0296,Kartik Pillai,Kartik,Pillai,kartik.pillai@zenithnova.com,kartik.pillai@gmail.com,+91-9601179659,1989-03-20,M,D03,R15,EMP0004,2021-02-17,,ACTIVE,PERMANENT,Delhi NCR,HYBRID,Delhi NCR,Delhi,Y,N,N,TRUE
+EMP0297,Mohit Shah,Mohit,Shah,mohit.shah@zenithnova.com,mohit.shah@gmail.com,+91-8537262560,1985-04-12,M,D03,R13,EMP0032,2026-05-05,,ACTIVE,PERMANENT,Pune,HYBRID,Pune,Maharashtra,Y,N,N,TRUE
+EMP0298,Aisha Saxena,Aisha,Saxena,aisha.saxena@zenithnova.com,,+91-9465967350,2002-04-07,F,D03,R16,EMP0031,2025-07-24,,ACTIVE,CONTRACT,Bengaluru,HYBRID,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0299,Meera Rao,Meera,Rao,meera.rao@zenithnova.com,meera.rao@gmail.com,,1984-07-17,F,D03,R14,EMP0032,2020-04-03,,ACTIVE,PERMANENT,Pune,HYBRID,Pune,Maharashtra,Y,N,N,TRUE
+EMP0300,Sai Sen,Sai,Sen,sai.sen@zenithnova.com,sai.sen@gmail.com,+91-9670640892,1999-02-09,M,D03,R13,EMP0004,2022-12-02,2024-05-21,RESIGNED,PERMANENT,Hyderabad,HYBRID,Hyderabad,Telangana,Y,Y,N,FALSE
+EMP0301,Neha Pawar,Neha,Pawar,neha.pawar@zenithnova.com,neha.pawar@gmail.com,+91-7716309186,1985-02-08,F,D03,R14,EMP0031,2021-06-19,,ACTIVE,PERMANENT,Hyderabad,HYBRID,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0302,Kabir Menon,Kabir,Menon,kabir.menon@zenithnova.com,kabir.menon@gmail.com,+91-7123764767,1998-08-30,M,D03,R16,EMP0033,2020-07-29,,ACTIVE,PERMANENT,Bengaluru,REMOTE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0303,Jay Parikh,Jay,Parikh,jay.parikh@zenithnova.com,jay.parikh@gmail.com,+91-9476688619,1999-10-08,M,D03,R14,EMP0034,2024-01-10,,ACTIVE,PERMANENT,Bengaluru,ONSITE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0304,Vishal Rajan,Vishal,Rajan,vishal.rajan@zenithnova.com,vishal.rajan@gmail.com,+91-9398070237,1984-04-09,M,D03,R15,EMP0030,2026-05-07,,ACTIVE,PERMANENT,Pune,HYBRID,Pune,Maharashtra,Y,N,N,TRUE
+EMP0305,Vivaan Saxena,Vivaan,Saxena,vivaan.saxena@zenithnova.com,,+91-9763026830,2002-03-29,M,D03,R13,EMP0032,2024-09-04,,ACTIVE,PERMANENT,Pune,HYBRID,Pune,Maharashtra,Y,N,N,TRUE
+EMP0306,Disha Chaudhary,Disha,Chaudhary,disha.chaudhary@zenithnova.com,,+91-9806215682,1999-12-04,F,D03,R16,EMP0004,2024-07-24,,ACTIVE,PERMANENT,Bengaluru,ONSITE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0307,Pranav Ramanathan,Pranav,Ramanathan,pranav.ramanathan@zenithnova.com,pranav.ramanathan@gmail.com,+91-8959398103,1980-01-03,M,D03,R17,EMP0033,2019-10-25,,ACTIVE,PERMANENT,Hyderabad,ONSITE,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0308,Navya Iyer,Navya,Iyer,navya.iyer@zenithnova.com,navya.iyer@gmail.com,+91-9829998009,1994-11-22,F,D03,R15,EMP0033,2024-07-05,,ACTIVE,PERMANENT,Mumbai,HYBRID,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0309,Aarav Shetty,Aarav,Shetty,aarav.shetty@zenithnova.com,,+91-7805492785,1996-10-08,M,D03,R13,EMP0030,2022-09-08,,ACTIVE,PERMANENT,Hyderabad,HYBRID,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0310,Neeraj Jain,Neeraj,Jain,neeraj.jain@zenithnova.com,neeraj.jain@gmail.com,+91-8934902523,1995-02-27,M,D03,R14,EMP0004,2021-07-20,,ACTIVE,PERMANENT,Delhi NCR,HYBRID,Delhi NCR,Delhi,Y,N,N,TRUE
+EMP0311,Shanaya Mishra,Shanaya,Mishra,shanaya.mishra@zenithnova.com,shanaya.mishra@gmail.com,+91-9484872186,1982-03-06,F,D03,R14,EMP0033,2019-06-18,,ACTIVE,PERMANENT,Delhi NCR,HYBRID,Delhi NCR,Delhi,Y,N,N,TRUE
+EMP0312,Kabir Shah,Kabir,Shah,kabir.shah@zenithnova.com,kabir.shah@gmail.com,+91-8472567340,1994-06-09,M,D03,R14,EMP0032,2026-02-23,,ACTIVE,PERMANENT,Hyderabad,ONSITE,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0313,Charvi Mishra,Charvi,Mishra,charvi.mishra@zenithnova.com,charvi.mishra@gmail.com,+91-7862812038,2002-12-24,F,D03,R15,EMP0033,2024-01-16,,ACTIVE,PERMANENT,Bengaluru,REMOTE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0314,Anirudh Sen,Anirudh,Sen,anirudh.sen@zenithnova.com,anirudh.sen@gmail.com,+91-9450872378,1987-12-23,M,D03,R15,EMP0034,2020-11-25,,ACTIVE,PERMANENT,Hyderabad,HYBRID,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0315,Kiara Naidu,Kiara,Naidu,kiara.naidu@zenithnova.com,kiara.naidu@gmail.com,+91-7628905148,1984-10-10,F,D03,R13,EMP0004,2025-04-11,,ACTIVE,PERMANENT,Bengaluru,HYBRID,Bengaluru,Karnataka,Y,Y,N,TRUE
+EMP0316,Yash Bansal,Yash,Bansal,yash.bansal@zenithnova.com,yash.bansal@gmail.com,+91-8020464793,1996-02-02,M,D03,R13,EMP0033,2019-10-11,,ACTIVE,PERMANENT,Pune,HYBRID,Pune,Maharashtra,Y,Y,N,TRUE
+EMP0317,Myra Deshpande,Myra,Deshpande,myra.deshpande@zenithnova.com,myra.deshpande@gmail.com,+91-9781559918,1994-01-09,F,D03,R13,EMP0004,2024-02-01,,ACTIVE,PERMANENT,Hyderabad,ONSITE,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0318,Jyoti Khanna,Jyoti,Khanna,jyoti.khanna@zenithnova.com,jyoti.khanna@gmail.com,+91-9390572890,1987-12-16,F,D03,R13,EMP0030,2024-06-12,,ACTIVE,PERMANENT,Mumbai,ONSITE,Mumbai,Maharashtra,Y,Y,N,TRUE
+EMP0319,Riya Saxena,Riya,Saxena,riya.saxena@zenithnova.com,,+91-9644019132,1980-04-02,F,D03,R15,EMP0030,2022-04-10,2026-08-08,RESIGNED,PERMANENT,Chennai,HYBRID,Chennai,Tamil Nadu,Y,N,N,FALSE
+EMP0320,Keya Philip,Keya,Philip,keya.philip@zenithnova.com,,+91-8786411073,1983-04-09,F,D03,R15,EMP0033,2023-06-06,,ACTIVE,PERMANENT,Pune,HYBRID,Pune,Maharashtra,Y,N,N,TRUE
+EMP0321,Neha Hegde,Neha,Hegde,neha.hegde@zenithnova.com,neha.hegde@gmail.com,+91-9788722772,1994-11-20,F,D03,R14,EMP0030,2021-10-21,,ACTIVE,PERMANENT,Mumbai,HYBRID,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0322,Advaith Hegde,Advaith,Hegde,advaith.hegde@zenithnova.com,advaith.hegde@gmail.com,+91-8214741296,1990-12-08,M,D03,R15,EMP0032,2022-02-09,,ACTIVE,PERMANENT,Delhi NCR,HYBRID,Delhi NCR,Delhi,Y,N,N,TRUE
+EMP0323,Laksh Pawar,Laksh,Pawar,laksh.pawar@zenithnova.com,laksh.pawar@gmail.com,+91-9310584302,1999-12-27,M,D03,R14,EMP0034,2025-02-12,,ACTIVE,PERMANENT,Pune,HYBRID,Pune,Maharashtra,Y,N,N,TRUE
+EMP0324,Madhav Gupta,Madhav,Gupta,madhav.gupta@zenithnova.com,madhav.gupta@gmail.com,+91-8869331955,1989-07-24,M,D03,R16,EMP0004,2026-06-22,,ACTIVE,PERMANENT,Mumbai,HYBRID,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0325,Kayaan Singh,Kayaan,Singh,kayaan.singh@zenithnova.com,kayaan.singh@gmail.com,+91-8937569973,1981-09-12,M,D03,R13,EMP0030,2023-02-18,,ACTIVE,PERMANENT,Delhi NCR,HYBRID,Delhi NCR,Delhi,Y,Y,N,TRUE
+EMP0326,Pihu Banerjee,Pihu,Banerjee,pihu.banerjee@zenithnova.com,pihu.banerjee@gmail.com,+91-7311769311,1985-04-22,F,D03,R15,EMP0034,2023-10-13,,ACTIVE,PERMANENT,Bengaluru,HYBRID,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0327,Shanaya Shah,Shanaya,Shah,shanaya.shah@zenithnova.com,shanaya.shah@gmail.com,+91-7585753895,1983-11-18,F,D03,R14,EMP0032,2022-10-17,,ACTIVE,PERMANENT,Mumbai,ONSITE,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0328,Aisha Pandey,Aisha,Pandey,aisha.pandey@zenithnova.com,aisha.pandey@gmail.com,+91-7365617071,1980-07-01,F,D03,R15,EMP0030,2023-08-07,,ACTIVE,CONTRACT,Mumbai,ONSITE,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0329,Gayatri Hegde,Gayatri,Hegde,gayatri.hegde@zenithnova.com,,+91-7233595980,2002-12-28,F,D03,R13,EMP0030,2024-01-16,,ACTIVE,PERMANENT,Mumbai,HYBRID,Mumbai,Maharashtra,Y,Y,N,TRUE
+EMP0330,Anika Sen,Anika,Sen,anika.sen@zenithnova.com,anika.sen@gmail.com,+91-8224654701,1984-05-27,F,D03,R15,EMP0032,2022-03-23,,ACTIVE,PERMANENT,Bengaluru,ONSITE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0331,Rahul Banerjee,Rahul,Banerjee,rahul.banerjee@zenithnova.com,rahul.banerjee@gmail.com,+91-8839566253,1994-09-23,M,D03,R14,EMP0034,2024-06-19,,ACTIVE,PERMANENT,Delhi NCR,HYBRID,Delhi NCR,Delhi,Y,N,N,TRUE
+EMP0332,Aarav Banerjee,Aarav,Banerjee,aarav.banerjee@zenithnova.com,aarav.banerjee@gmail.com,+91-8311991364,1999-07-25,M,D03,R14,EMP0030,2021-11-24,,ACTIVE,PERMANENT,Mumbai,HYBRID,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0333,Shreya Malhotra,Shreya,Malhotra,shreya.malhotra@zenithnova.com,shreya.malhotra@gmail.com,+91-7080016490,1992-08-02,F,D03,R14,EMP0033,2020-05-01,,ACTIVE,PERMANENT,Chennai,HYBRID,Chennai,Tamil Nadu,Y,N,N,TRUE
+EMP0334,Soham John,Soham,John,soham.john@zenithnova.com,soham.john@gmail.com,+91-8571179066,1989-07-17,M,D03,R17,EMP0031,2026-01-11,,ACTIVE,PERMANENT,Hyderabad,ONSITE,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0335,Bhavna David,Bhavna,David,bhavna.david@zenithnova.com,bhavna.david@gmail.com,+91-9637264426,2000-11-04,F,D03,R13,EMP0032,2020-11-30,,ACTIVE,CONTRACT,Mumbai,ONSITE,Mumbai,Maharashtra,Y,Y,N,TRUE
+EMP0336,Samar Mishra,Samar,Mishra,samar.mishra@zenithnova.com,samar.mishra@gmail.com,+91-7173601852,1988-01-14,M,D03,R15,EMP0034,2021-03-14,,ACTIVE,PERMANENT,Delhi NCR,HYBRID,Delhi NCR,Delhi,Y,N,N,TRUE
+EMP0337,Om Sinha,Om,Sinha,om.sinha@zenithnova.com,om.sinha@gmail.com,+91-7199447370,1996-07-27,M,D03,R15,EMP0030,2022-05-18,,ACTIVE,PERMANENT,Bengaluru,ONSITE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0338,Gaurav Shah,Gaurav,Shah,gaurav.shah@zenithnova.com,gaurav.shah@gmail.com,+91-7334309386,1991-10-24,M,D03,R15,EMP0030,2022-06-25,,ACTIVE,PERMANENT,Pune,HYBRID,Pune,Maharashtra,Y,N,N,TRUE
+EMP0339,Avni Thakur,Avni,Thakur,avni.thakur@zenithnova.com,,+91-8889350539,1995-10-30,F,D03,R15,EMP0032,2023-12-19,,ACTIVE,PERMANENT,Pune,HYBRID,Pune,Maharashtra,Y,N,N,TRUE
+EMP0340,Siddharth Agarwal,Siddharth,Agarwal,siddharth.agarwal@zenithnova.com,siddharth.agarwal@gmail.com,+91-7486786005,1989-06-27,M,D03,R13,EMP0031,2022-07-25,,ACTIVE,PERMANENT,Pune,HYBRID,Pune,Maharashtra,Y,Y,N,TRUE
+EMP0341,Ridhi Trivedi,Ridhi,Trivedi,ridhi.trivedi@zenithnova.com,ridhi.trivedi@gmail.com,+91-9201784149,1987-03-26,F,D03,R14,EMP0004,2026-01-14,,ACTIVE,PERMANENT,Mumbai,HYBRID,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0342,Hemant Pandey,Hemant,Pandey,hemant.pandey@zenithnova.com,,+91-9842173377,1991-08-02,M,D03,R17,EMP0032,2021-04-12,,ACTIVE,PERMANENT,Bengaluru,HYBRID,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0343,Priya Jain,Priya,Jain,priya.jain@zenithnova.com,priya.jain@gmail.com,+91-7781186472,2001-02-22,F,D03,R14,EMP0030,2026-03-20,,ACTIVE,PERMANENT,Delhi NCR,HYBRID,Delhi NCR,Delhi,Y,N,N,TRUE
+EMP0344,Swati Shetty,Swati,Shetty,swati.shetty@zenithnova.com,swati.shetty@gmail.com,+91-8803005854,1983-02-01,F,D03,R14,EMP0030,2026-02-07,,ACTIVE,PERMANENT,Delhi NCR,HYBRID,Delhi NCR,Delhi,Y,N,N,TRUE
+EMP0345,Rishabh Desai,Rishabh,Desai,rishabh.desai@zenithnova.com,rishabh.desai@gmail.com,+91-9316215674,1981-10-01,M,D03,R17,EMP0033,2024-10-01,,ACTIVE,PERMANENT,Bengaluru,REMOTE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0346,Ankit Rajan,Ankit,Rajan,ankit.rajan@zenithnova.com,ankit.rajan@gmail.com,+91-9992336359,1981-12-12,M,D03,R14,EMP0030,2023-07-27,,ACTIVE,PERMANENT,Hyderabad,ONSITE,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0347,Sumit Mishra,Sumit,Mishra,sumit.mishra@zenithnova.com,,+91-7030554742,1990-06-06,M,D03,R13,EMP0031,2024-10-06,,ACTIVE,PERMANENT,Mumbai,ONSITE,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0348,Laksh Sharma,Laksh,Sharma,laksh.sharma@zenithnova.com,laksh.sharma@gmail.com,+91-8570429425,1994-03-03,M,D03,R13,EMP0030,2021-09-19,,ACTIVE,PERMANENT,Hyderabad,ONSITE,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0349,Rhea Bansal,Rhea,Bansal,rhea.bansal@zenithnova.com,rhea.bansal@gmail.com,+91-8709954268,2001-08-22,F,D03,R15,EMP0033,2025-08-09,,ACTIVE,PERMANENT,Hyderabad,ONSITE,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0350,Dhruv Sinha,Dhruv,Sinha,dhruv.sinha@zenithnova.com,dhruv.sinha@gmail.com,,1984-06-30,M,D03,R14,EMP0031,2021-03-24,,ACTIVE,PERMANENT,Delhi NCR,HYBRID,Delhi NCR,Delhi,Y,N,N,TRUE
+EMP0351,Aanya Rao,Aanya,Rao,aanya.rao@zenithnova.com,aanya.rao@gmail.com,+91-8720756561,1999-07-13,F,D03,R14,EMP0030,2024-09-13,,ACTIVE,PERMANENT,Bengaluru,REMOTE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0352,Isha Malhotra,Isha,Malhotra,isha.malhotra@zenithnova.com,isha.malhotra@gmail.com,+91-7995019253,1980-06-24,F,D03,R15,EMP0033,2024-05-03,,ACTIVE,CONTRACT,Delhi NCR,HYBRID,Delhi NCR,Delhi,Y,N,N,TRUE
+EMP0353,Arjun Patil,Arjun,Patil,arjun.patil@zenithnova.com,arjun.patil@gmail.com,+91-7294708501,1987-01-23,M,D03,R14,EMP0032,2019-06-02,,ACTIVE,PERMANENT,Mumbai,HYBRID,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0354,Kartik Bose,Kartik,Bose,kartik.bose@zenithnova.com,kartik.bose@gmail.com,+91-8121448210,1995-08-13,M,D03,R14,EMP0030,2025-12-13,,ACTIVE,PERMANENT,Pune,HYBRID,Pune,Maharashtra,Y,N,N,TRUE
+EMP0355,Harsh Gandhi,Harsh,Gandhi,harsh.gandhi@zenithnova.com,harsh.gandhi@gmail.com,+91-9469150409,1983-03-31,M,D03,R14,EMP0004,2025-09-05,,ACTIVE,PERMANENT,Bengaluru,ONSITE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0356,Amaira Deshpande,Amaira,Deshpande,amaira.deshpande@zenithnova.com,,+91-7290143353,1990-11-29,F,D03,R16,EMP0034,2024-11-01,,ACTIVE,PERMANENT,Chennai,HYBRID,Chennai,Tamil Nadu,Y,N,N,TRUE
+EMP0357,Bhavna Sinha,Bhavna,Sinha,bhavna.sinha@zenithnova.com,bhavna.sinha@gmail.com,+91-8468848245,1995-11-03,F,D03,R13,EMP0034,2024-01-15,,ACTIVE,PERMANENT,Hyderabad,HYBRID,Hyderabad,Telangana,Y,Y,N,TRUE
+EMP0358,Kartik Malhotra,Kartik,Malhotra,kartik.malhotra@zenithnova.com,kartik.malhotra@gmail.com,+91-7857561275,1995-11-10,M,D03,R15,EMP0031,2022-12-07,,ACTIVE,PERMANENT,Delhi NCR,HYBRID,Delhi NCR,Delhi,Y,N,N,TRUE
+EMP0359,Anand Varma,Anand,Varma,anand.varma@zenithnova.com,anand.varma@gmail.com,+91-9849384717,1989-02-04,M,D03,R17,EMP0031,2021-12-25,,ACTIVE,PERMANENT,Mumbai,HYBRID,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0360,Aanya George,Aanya,George,aanya.george@zenithnova.com,aanya.george@gmail.com,+91-8203735991,1996-08-25,F,D03,R14,EMP0033,2024-10-27,,ACTIVE,PERMANENT,Bengaluru,HYBRID,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0361,Bhavna Philip,Bhavna,Philip,bhavna.philip@zenithnova.com,bhavna.philip@gmail.com,+91-7516977385,1998-12-25,F,D03,R15,EMP0004,2020-01-08,,ACTIVE,PERMANENT,Bengaluru,REMOTE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0362,Pari Patel,Pari,Patel,pari.patel@zenithnova.com,pari.patel@gmail.com,+91-9024412906,1997-01-07,F,D03,R14,EMP0031,2021-10-11,,ACTIVE,PERMANENT,Bengaluru,HYBRID,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0363,Navya Bhatia,Navya,Bhatia,navya.bhatia@zenithnova.com,,+91-9473440423,1989-06-11,F,D03,R14,EMP0031,2024-03-02,,ACTIVE,PERMANENT,Delhi NCR,HYBRID,Delhi NCR,Delhi,Y,N,N,TRUE
+EMP0364,Advik Das,Advik,Das,advik.das@zenithnova.com,advik.das@gmail.com,,1999-05-22,M,D03,R14,EMP0030,2025-08-22,,ACTIVE,PERMANENT,Mumbai,HYBRID,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0365,Miraya Mishra,Miraya,Mishra,miraya.mishra1@zenithnova.com,miraya.mishra@gmail.com,+91-7257854279,1994-02-28,F,D03,R15,EMP0031,2025-05-27,,ACTIVE,PERMANENT,Pune,HYBRID,Pune,Maharashtra,Y,N,N,TRUE
+EMP0366,Manish Bhatt,Manish,Bhatt,manish.bhatt@zenithnova.com,manish.bhatt@gmail.com,+91-8507922155,1995-01-05,M,D03,R14,EMP0033,2024-06-16,,ACTIVE,PERMANENT,Bengaluru,ONSITE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0367,Hemant Philip,Hemant,Philip,hemant.philip@zenithnova.com,hemant.philip@gmail.com,+91-8230609389,1992-10-07,M,D03,R15,EMP0033,2021-05-15,,ACTIVE,PERMANENT,Pune,HYBRID,Pune,Maharashtra,Y,N,N,TRUE
+EMP0368,Nisha Kapoor,Nisha,Kapoor,nisha.kapoor@zenithnova.com,nisha.kapoor@gmail.com,+91-9600108647,1998-02-26,F,D03,R13,EMP0004,2024-02-22,,ACTIVE,PERMANENT,Hyderabad,HYBRID,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0369,Sakshi Bajaj,Sakshi,Bajaj,sakshi.bajaj@zenithnova.com,sakshi.bajaj@gmail.com,+91-7343875431,2000-03-13,F,D03,R13,EMP0004,2025-12-30,,ACTIVE,PERMANENT,Hyderabad,HYBRID,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0370,Veer Krishnamurthy,Veer,Krishnamurthy,veer.krishnamurthy@zenithnova.com,veer.krishnamurthy@gmail.com,+91-7446369090,1982-11-11,M,D03,R16,EMP0033,2020-06-26,,ACTIVE,PERMANENT,Bengaluru,ONSITE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0371,Meera Joshi,Meera,Joshi,meera.joshi@zenithnova.com,meera.joshi@gmail.com,,1990-04-15,F,D03,R14,EMP0032,2022-11-19,,ACTIVE,PERMANENT,Hyderabad,ONSITE,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0372,Tara Bhatt,Tara,Bhatt,tara.bhatt@zenithnova.com,tara.bhatt@gmail.com,+91-9422294927,1992-03-21,F,D03,R13,EMP0034,2025-06-23,,ACTIVE,PERMANENT,Delhi NCR,HYBRID,Delhi NCR,Delhi,Y,N,N,TRUE
+EMP0373,Mira Hegde,Mira,Hegde,mira.hegde@zenithnova.com,mira.hegde@gmail.com,,1990-03-10,F,D04,R20,EMP0036,2025-06-19,,ACTIVE,PERMANENT,Delhi NCR,HYBRID,Delhi NCR,Delhi,Y,N,N,TRUE
+EMP0374,Akash Bose,Akash,Bose,akash.bose@zenithnova.com,akash.bose@gmail.com,+91-7031001012,1980-05-16,M,D04,R20,EMP0037,2025-05-31,,ACTIVE,PERMANENT,Delhi NCR,HYBRID,Delhi NCR,Delhi,Y,N,N,TRUE
+EMP0375,Preeti Subramaniam,Preeti,Subramaniam,preeti.subramaniam@zenithnova.com,preeti.subramaniam@gmail.com,+91-9633743591,1997-09-15,F,D04,R20,EMP0037,2024-04-25,,ACTIVE,CONTRACT,Pune,HYBRID,Pune,Maharashtra,Y,N,N,TRUE
+EMP0376,Kiara Nambiar,Kiara,Nambiar,kiara.nambiar@zenithnova.com,,+91-7806549529,1988-06-07,F,D04,R19,EMP0035,2024-01-17,,ACTIVE,PERMANENT,Mumbai,ONSITE,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0377,Saanvi Tiwari,Saanvi,Tiwari,saanvi.tiwari@zenithnova.com,,+91-9119908041,1980-12-28,F,D04,R19,EMP0036,2025-05-31,,ACTIVE,PERMANENT,Bengaluru,HYBRID,Bengaluru,Karnataka,Y,Y,N,TRUE
+EMP0378,Vishal Venkatesh,Vishal,Venkatesh,vishal.venkatesh@zenithnova.com,,+91-7306594932,1996-08-28,M,D04,R19,EMP0036,2025-01-01,,ACTIVE,PERMANENT,Mumbai,ONSITE,Mumbai,Maharashtra,Y,Y,N,TRUE
+EMP0379,Sonali Khanna,Sonali,Khanna,sonali.khanna@zenithnova.com,,+91-7403556437,1980-07-25,F,D04,R19,EMP0037,2023-09-10,,ACTIVE,PERMANENT,Mumbai,ONSITE,Mumbai,Maharashtra,Y,Y,N,TRUE
+EMP0380,Parth Kamath,Parth,Kamath,parth.kamath@zenithnova.com,,+91-9863432302,1987-02-11,M,D04,R19,EMP0038,2023-01-14,,ACTIVE,PERMANENT,Mumbai,ONSITE,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0381,Advaith Chaudhary,Advaith,Chaudhary,advaith.chaudhary@zenithnova.com,,,1980-09-03,M,D04,R20,EMP0038,2023-01-20,,ACTIVE,PERMANENT,Hyderabad,ONSITE,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0382,Meera Pawar,Meera,Pawar,meera.pawar@zenithnova.com,meera.pawar@gmail.com,+91-7540424819,1987-01-27,F,D04,R20,EMP0005,2022-03-15,,ACTIVE,PERMANENT,Bengaluru,ONSITE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0383,Sneha Banerjee,Sneha,Banerjee,sneha.banerjee@zenithnova.com,sneha.banerjee@gmail.com,+91-8265789564,1999-09-05,F,D04,R19,EMP0037,2023-04-23,,ACTIVE,PERMANENT,Pune,HYBRID,Pune,Maharashtra,Y,Y,N,TRUE
+EMP0384,Preeti Abraham,Preeti,Abraham,preeti.abraham@zenithnova.com,preeti.abraham@gmail.com,+91-9281217890,1995-08-06,F,D04,R20,EMP0036,2025-07-05,,ACTIVE,PERMANENT,Bengaluru,REMOTE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0385,Shivam Sen,Shivam,Sen,shivam.sen@zenithnova.com,shivam.sen@gmail.com,+91-8377370646,1996-06-19,M,D04,R20,EMP0035,2025-06-27,,ACTIVE,PERMANENT,Mumbai,ONSITE,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0386,Viraj Kamath,Viraj,Kamath,viraj.kamath@zenithnova.com,,+91-7286387753,2002-04-26,M,D04,R19,EMP0038,2025-04-16,,ACTIVE,PERMANENT,Mumbai,HYBRID,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0387,Kabir Malhotra,Kabir,Malhotra,kabir.malhotra@zenithnova.com,kabir.malhotra@gmail.com,+91-8099247629,1984-10-19,M,D04,R19,EMP0005,2021-09-05,,ACTIVE,PERMANENT,Bengaluru,HYBRID,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0388,Piyush Thakur,Piyush,Thakur,piyush.thakur@zenithnova.com,piyush.thakur@gmail.com,,1980-08-02,M,D04,R19,EMP0037,2020-03-17,,ACTIVE,PERMANENT,Chennai,HYBRID,Chennai,Tamil Nadu,Y,N,N,TRUE
+EMP0389,Siya Menon,Siya,Menon,siya.menon@zenithnova.com,,+91-9283466831,1981-10-28,F,D04,R20,EMP0005,2022-05-24,,ACTIVE,PERMANENT,Chennai,HYBRID,Chennai,Tamil Nadu,Y,N,N,TRUE
+EMP0390,Preeti Khanna,Preeti,Khanna,preeti.khanna@zenithnova.com,preeti.khanna@gmail.com,+91-8834273114,1988-01-10,F,D04,R20,EMP0005,2022-03-15,,ACTIVE,PERMANENT,Pune,HYBRID,Pune,Maharashtra,Y,N,N,TRUE
+EMP0391,Veer Bhatia,Veer,Bhatia,veer.bhatia@zenithnova.com,veer.bhatia@gmail.com,+91-8394378770,2002-08-21,M,D04,R19,EMP0038,2023-12-01,,ACTIVE,PERMANENT,Pune,HYBRID,Pune,Maharashtra,Y,N,N,TRUE
+EMP0392,Mahira Choudhury,Mahira,Choudhury,mahira.choudhury@zenithnova.com,mahira.choudhury@gmail.com,+91-8705490992,1990-10-18,F,D04,R19,EMP0037,2026-03-28,,ACTIVE,PERMANENT,Hyderabad,HYBRID,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0393,Arjun Bose,Arjun,Bose,arjun.bose1@zenithnova.com,arjun.bose@gmail.com,,1986-01-22,M,D04,R20,EMP0005,2019-08-06,,ACTIVE,PERMANENT,Chennai,HYBRID,Chennai,Tamil Nadu,Y,N,N,TRUE
+EMP0394,Aradhana Joseph,Aradhana,Joseph,aradhana.joseph@zenithnova.com,aradhana.joseph@gmail.com,+91-8100558894,1986-12-09,F,D04,R20,EMP0036,2025-10-28,,ACTIVE,PERMANENT,Chennai,HYBRID,Chennai,Tamil Nadu,Y,N,N,TRUE
+EMP0395,Neha Philip,Neha,Philip,neha.philip@zenithnova.com,neha.philip@gmail.com,+91-9474899565,1989-10-02,F,D04,R21,EMP0036,2025-10-17,,ACTIVE,PERMANENT,Hyderabad,ONSITE,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0396,Ishan Chatterjee,Ishan,Chatterjee,ishan.chatterjee@zenithnova.com,ishan.chatterjee@gmail.com,+91-7973744985,1997-02-11,M,D04,R19,EMP0036,2025-11-16,,ACTIVE,PERMANENT,Bengaluru,HYBRID,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0397,Raghav Deshpande,Raghav,Deshpande,raghav.deshpande@zenithnova.com,raghav.deshpande@gmail.com,+91-8913907148,1981-11-05,M,D04,R19,EMP0036,2022-10-31,,ACTIVE,PERMANENT,Bengaluru,HYBRID,Bengaluru,Karnataka,Y,Y,N,TRUE
+EMP0398,Nikhil Choudhury,Nikhil,Choudhury,nikhil.choudhury@zenithnova.com,,+91-8866125107,1986-08-22,M,D04,R19,EMP0037,2023-11-02,,ACTIVE,CONTRACT,Mumbai,ONSITE,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0399,Ritvik Trivedi,Ritvik,Trivedi,ritvik.trivedi@zenithnova.com,,+91-8847118259,2001-11-19,M,D04,R19,EMP0038,2021-08-20,,ACTIVE,PERMANENT,Pune,HYBRID,Pune,Maharashtra,Y,Y,N,TRUE
+EMP0400,Neha Mehta,Neha,Mehta,neha.mehta@zenithnova.com,neha.mehta@gmail.com,+91-9646649013,1996-05-20,F,D04,R20,EMP0036,2024-02-29,,ACTIVE,CONTRACT,Hyderabad,ONSITE,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0401,Nisha Bajaj,Nisha,Bajaj,nisha.bajaj@zenithnova.com,nisha.bajaj@gmail.com,+91-7058984033,1988-12-15,F,D04,R19,EMP0005,2022-01-12,,ACTIVE,CONTRACT,Bengaluru,HYBRID,Bengaluru,Karnataka,Y,Y,N,TRUE
+EMP0402,Divya Ghosh,Divya,Ghosh,divya.ghosh@zenithnova.com,divya.ghosh@gmail.com,+91-9985307816,1981-01-07,F,D04,R19,EMP0035,2024-09-11,,ACTIVE,PERMANENT,Delhi NCR,HYBRID,Delhi NCR,Delhi,Y,N,N,TRUE
+EMP0403,Ajay John,Ajay,John,ajay.john@zenithnova.com,,+91-7035795037,1991-06-17,M,D04,R20,EMP0035,2019-11-26,,ACTIVE,PERMANENT,Pune,HYBRID,Pune,Maharashtra,Y,N,N,TRUE
+EMP0404,Varun Das,Varun,Das,varun.das@zenithnova.com,varun.das@gmail.com,+91-9081608088,1980-11-08,M,D04,R20,EMP0035,2020-08-15,,ACTIVE,PERMANENT,Hyderabad,HYBRID,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0405,Rohan Arora,Rohan,Arora,rohan.arora@zenithnova.com,,+91-8526337459,1980-12-18,M,D04,R20,EMP0036,2024-07-19,,ACTIVE,PERMANENT,Pune,HYBRID,Pune,Maharashtra,Y,N,N,TRUE
+EMP0406,Rashmi Gandhi,Rashmi,Gandhi,rashmi.gandhi@zenithnova.com,rashmi.gandhi@gmail.com,+91-7377076704,1991-07-23,F,D04,R19,EMP0038,2020-02-09,,ACTIVE,PERMANENT,Mumbai,ONSITE,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0407,Janvi Sinha,Janvi,Sinha,janvi.sinha@zenithnova.com,,+91-9325096977,1986-11-07,F,D04,R20,EMP0038,2022-02-09,,ACTIVE,PERMANENT,Hyderabad,ONSITE,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0408,Ritvik Ghosh,Ritvik,Ghosh,ritvik.ghosh@zenithnova.com,,+91-7625015806,1999-04-17,M,D04,R19,EMP0038,2020-12-05,,ACTIVE,PERMANENT,Pune,HYBRID,Pune,Maharashtra,Y,Y,N,TRUE
+EMP0409,Kunal Subramaniam,Kunal,Subramaniam,kunal.subramaniam@zenithnova.com,,,1999-11-15,M,D04,R21,EMP0036,2022-10-25,,ACTIVE,PERMANENT,Hyderabad,ONSITE,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0410,Sneha Sinha,Sneha,Sinha,sneha.sinha@zenithnova.com,sneha.sinha@gmail.com,+91-8664129261,1996-02-12,F,D04,R20,EMP0035,2019-09-15,,ACTIVE,PERMANENT,Mumbai,HYBRID,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0411,Vanya Mishra,Vanya,Mishra,vanya.mishra@zenithnova.com,vanya.mishra@gmail.com,,1990-02-24,F,D04,R19,EMP0036,2021-07-31,,ACTIVE,PERMANENT,Bengaluru,REMOTE,Bengaluru,Karnataka,Y,Y,N,TRUE
+EMP0412,Keya Roy,Keya,Roy,keya.roy@zenithnova.com,keya.roy@gmail.com,+91-9456439760,1999-03-07,F,D04,R19,EMP0038,2022-03-07,,ACTIVE,PERMANENT,Delhi NCR,HYBRID,Delhi NCR,Delhi,Y,N,N,TRUE
+EMP0413,Laksh Shah,Laksh,Shah,laksh.shah@zenithnova.com,laksh.shah@gmail.com,+91-9708614883,1981-11-25,M,D04,R19,EMP0038,2024-07-15,,ACTIVE,PERMANENT,Delhi NCR,HYBRID,Delhi NCR,Delhi,Y,Y,N,TRUE
+EMP0414,Rahul Sen,Rahul,Sen,rahul.sen@zenithnova.com,rahul.sen@gmail.com,+91-7610914498,1993-08-29,M,D04,R20,EMP0037,2023-11-17,,ACTIVE,PERMANENT,Delhi NCR,HYBRID,Delhi NCR,Delhi,Y,N,N,TRUE
+EMP0415,Charvi Rao,Charvi,Rao,charvi.rao@zenithnova.com,charvi.rao@gmail.com,+91-9535385657,1988-01-24,F,D04,R21,EMP0038,2020-09-06,,ACTIVE,PERMANENT,Pune,HYBRID,Pune,Maharashtra,Y,N,N,TRUE
+EMP0416,Mayank Rao,Mayank,Rao,mayank.rao@zenithnova.com,,+91-9197590676,1987-05-10,M,D04,R19,EMP0005,2023-01-18,,ACTIVE,PERMANENT,Mumbai,ONSITE,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0417,Ajay Thomas,Ajay,Thomas,ajay.thomas@zenithnova.com,ajay.thomas@gmail.com,,1987-08-31,M,D04,R21,EMP0035,2019-11-27,,ACTIVE,PERMANENT,Hyderabad,ONSITE,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0418,Mira Ahuja,Mira,Ahuja,mira.ahuja@zenithnova.com,mira.ahuja@gmail.com,+91-9334319685,1988-02-08,F,D04,R19,EMP0035,2026-06-09,,ACTIVE,PERMANENT,Mumbai,ONSITE,Mumbai,Maharashtra,Y,Y,N,TRUE
+EMP0419,Rishabh Modi,Rishabh,Modi,rishabh.modi1@zenithnova.com,rishabh.modi@gmail.com,+91-9699968591,2001-05-04,M,D04,R20,EMP0005,2021-11-05,,ACTIVE,CONTRACT,Mumbai,HYBRID,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0420,Reyansh Bhatia,Reyansh,Bhatia,reyansh.bhatia@zenithnova.com,,+91-7765571034,1995-08-28,M,D04,R19,EMP0038,2020-01-12,,ACTIVE,PERMANENT,Bengaluru,REMOTE,Bengaluru,Karnataka,Y,Y,N,TRUE
+EMP0421,Harish Philip,Harish,Philip,harish.philip@zenithnova.com,harish.philip@gmail.com,+91-7290626163,2000-06-04,M,D04,R20,EMP0005,2021-05-27,,ACTIVE,PERMANENT,Pune,HYBRID,Pune,Maharashtra,Y,N,N,TRUE
+EMP0422,Sara Sen,Sara,Sen,sara.sen@zenithnova.com,sara.sen@gmail.com,+91-7469449533,1985-06-22,F,D04,R20,EMP0036,2020-12-03,,ACTIVE,PERMANENT,Delhi NCR,HYBRID,Delhi NCR,Delhi,Y,N,N,TRUE
+EMP0423,Jay Bose,Jay,Bose,jay.bose@zenithnova.com,jay.bose@gmail.com,+91-7772695667,1994-03-13,M,D04,R20,EMP0035,2026-03-29,,ACTIVE,PERMANENT,Hyderabad,ONSITE,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0424,Yash Khanna,Yash,Khanna,yash.khanna@zenithnova.com,,+91-9738056872,1981-01-27,M,D04,R19,EMP0035,2020-09-27,,ACTIVE,PERMANENT,Bengaluru,HYBRID,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0425,Vivaan Arora,Vivaan,Arora,vivaan.arora@zenithnova.com,vivaan.arora@gmail.com,+91-7125058196,1983-01-16,M,D04,R20,EMP0005,2022-04-08,,ACTIVE,PERMANENT,Mumbai,ONSITE,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0426,Rahul Dutta,Rahul,Dutta,rahul.dutta@zenithnova.com,rahul.dutta@gmail.com,+91-8439285007,2001-04-14,M,D04,R21,EMP0035,2024-10-14,,ACTIVE,PERMANENT,Hyderabad,HYBRID,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0427,Mahira Menon,Mahira,Menon,mahira.menon@zenithnova.com,,+91-7133887735,1994-02-25,F,D04,R19,EMP0035,2022-10-09,,ACTIVE,PERMANENT,Pune,HYBRID,Pune,Maharashtra,Y,N,N,TRUE
+EMP0428,Avni Nambiar,Avni,Nambiar,avni.nambiar@zenithnova.com,,,1997-06-22,F,D05,R23,EMP0039,2025-10-25,,ACTIVE,PERMANENT,Bengaluru,REMOTE,Bengaluru,Karnataka,Y,Y,N,TRUE
+EMP0429,Ashish Ahuja,Ashish,Ahuja,ashish.ahuja@zenithnova.com,ashish.ahuja@gmail.com,,1993-07-24,M,D05,R24,EMP0006,2021-11-02,,ACTIVE,PERMANENT,Mumbai,ONSITE,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0430,Shanaya Tiwari,Shanaya,Tiwari,shanaya.tiwari@zenithnova.com,shanaya.tiwari@gmail.com,+91-9906478622,2001-09-08,F,D05,R25,EMP0039,2023-03-25,,ACTIVE,PERMANENT,Mumbai,HYBRID,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0431,Vikram Reddy,Vikram,Reddy,vikram.reddy@zenithnova.com,vikram.reddy@gmail.com,,1985-03-12,M,D05,R23,EMP0040,2023-10-05,,ACTIVE,PERMANENT,Delhi NCR,HYBRID,Delhi NCR,Delhi,Y,N,N,TRUE
+EMP0432,Saanvi Philip,Saanvi,Philip,saanvi.philip@zenithnova.com,saanvi.philip@gmail.com,+91-7676440254,1994-05-24,F,D05,R24,EMP0039,2021-10-07,,ACTIVE,PERMANENT,Mumbai,ONSITE,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0433,Divya Patel,Divya,Patel,divya.patel@zenithnova.com,divya.patel@gmail.com,+91-8051515688,1984-08-04,F,D05,R24,EMP0040,2025-09-09,,ACTIVE,PERMANENT,Chennai,HYBRID,Chennai,Tamil Nadu,Y,N,N,TRUE
+EMP0434,Ishaan Ghosh,Ishaan,Ghosh,ishaan.ghosh@zenithnova.com,,+91-7768726107,1999-11-25,M,D05,R23,EMP0039,2023-03-19,,ACTIVE,CONTRACT,Chennai,HYBRID,Chennai,Tamil Nadu,Y,N,N,TRUE
+EMP0435,Esha Ghosh,Esha,Ghosh,esha.ghosh@zenithnova.com,esha.ghosh@gmail.com,+91-8956719117,1983-07-10,F,D05,R26,EMP0040,2021-08-20,,ACTIVE,PERMANENT,Hyderabad,HYBRID,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0436,Samaira Bhatt,Samaira,Bhatt,samaira.bhatt@zenithnova.com,samaira.bhatt@gmail.com,+91-8394838271,1986-06-12,F,D05,R25,EMP0039,2021-12-03,,ACTIVE,PERMANENT,Mumbai,HYBRID,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0437,Keya Singh,Keya,Singh,keya.singh@zenithnova.com,keya.singh@gmail.com,+91-8742408003,1985-01-23,F,D05,R24,EMP0006,2024-09-28,,ACTIVE,PERMANENT,Bengaluru,ONSITE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0438,Gaurav Joseph,Gaurav,Joseph,gaurav.joseph@zenithnova.com,gaurav.joseph@gmail.com,+91-8463356163,2000-09-04,M,D05,R24,EMP0006,2022-10-20,,ACTIVE,PERMANENT,Bengaluru,ONSITE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0439,Tanmay Choudhury,Tanmay,Choudhury,tanmay.choudhury@zenithnova.com,,+91-8397488262,1995-05-08,M,D05,R23,EMP0006,2025-10-10,,ACTIVE,CONTRACT,Hyderabad,ONSITE,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0440,Tushar Malhotra,Tushar,Malhotra,tushar.malhotra@zenithnova.com,,+91-9494379098,1983-02-14,M,D05,R24,EMP0039,2023-12-19,,ACTIVE,PERMANENT,Mumbai,ONSITE,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0441,Aarush Tiwari,Aarush,Tiwari,aarush.tiwari@zenithnova.com,,+91-9918683391,1993-01-27,M,D05,R24,EMP0006,2025-05-16,,ACTIVE,PERMANENT,Delhi NCR,HYBRID,Delhi NCR,Delhi,Y,N,N,TRUE
+EMP0442,Pihu Hegde,Pihu,Hegde,pihu.hegde@zenithnova.com,pihu.hegde@gmail.com,+91-7003622015,1980-05-13,F,D05,R24,EMP0006,2025-12-12,,ACTIVE,CONTRACT,Bengaluru,ONSITE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0443,Divya Bose,Divya,Bose,divya.bose2@zenithnova.com,divya.bose@gmail.com,+91-9845362401,1999-05-14,F,D05,R26,EMP0040,2022-01-19,,ACTIVE,PERMANENT,Bengaluru,HYBRID,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0444,Parth Mishra,Parth,Mishra,parth.mishra@zenithnova.com,parth.mishra@gmail.com,+91-7308146694,1997-04-02,M,D05,R25,EMP0039,2025-08-23,,ACTIVE,PERMANENT,Mumbai,HYBRID,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0445,Aarush Parikh,Aarush,Parikh,aarush.parikh@zenithnova.com,aarush.parikh@gmail.com,+91-8951608900,1983-10-19,M,D05,R24,EMP0039,2020-12-08,,ACTIVE,PERMANENT,Hyderabad,ONSITE,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0446,Charvi Kamath,Charvi,Kamath,charvi.kamath@zenithnova.com,charvi.kamath@gmail.com,+91-8576124271,1988-05-02,F,D05,R23,EMP0040,2021-12-11,,ACTIVE,PERMANENT,Hyderabad,HYBRID,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0447,Arjun Abraham,Arjun,Abraham,arjun.abraham@zenithnova.com,arjun.abraham@gmail.com,,1985-01-28,M,D05,R23,EMP0006,2023-07-19,,ACTIVE,PERMANENT,Delhi NCR,HYBRID,Delhi NCR,Delhi,Y,N,N,TRUE
+EMP0448,Deepak Bhatt,Deepak,Bhatt,deepak.bhatt@zenithnova.com,deepak.bhatt@gmail.com,+91-8423841741,1994-01-06,M,D05,R24,EMP0040,2025-06-17,,ACTIVE,PERMANENT,Bengaluru,ONSITE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0449,Esha Sen,Esha,Sen,esha.sen@zenithnova.com,esha.sen@gmail.com,+91-9460414950,1981-08-01,F,D05,R24,EMP0040,2021-04-17,,ACTIVE,PERMANENT,Mumbai,ONSITE,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0450,Yash Singh,Yash,Singh,yash.singh@zenithnova.com,yash.singh@gmail.com,,1983-09-13,M,D05,R23,EMP0039,2024-11-06,,ACTIVE,PERMANENT,Mumbai,ONSITE,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0451,Rishabh Malhotra,Rishabh,Malhotra,rishabh.malhotra@zenithnova.com,rishabh.malhotra@gmail.com,+91-8472520899,2000-01-13,M,D05,R23,EMP0039,2021-02-09,,ACTIVE,PERMANENT,Chennai,HYBRID,Chennai,Tamil Nadu,Y,Y,N,TRUE
+EMP0452,Aarush Tiwari,Aarush,Tiwari,aarush.tiwari1@zenithnova.com,aarush.tiwari@gmail.com,+91-9758490418,1997-03-09,M,D05,R24,EMP0040,2024-01-17,,ACTIVE,PERMANENT,Delhi NCR,HYBRID,Delhi NCR,Delhi,Y,N,N,TRUE
+EMP0453,Divya Iyer,Divya,Iyer,divya.iyer@zenithnova.com,,+91-8675339976,1997-11-20,F,D05,R24,EMP0040,2024-08-13,,ACTIVE,PERMANENT,Bengaluru,REMOTE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0454,Ritika Pandey,Ritika,Pandey,ritika.pandey@zenithnova.com,ritika.pandey@gmail.com,,1980-07-13,F,D05,R24,EMP0039,2024-04-15,,ACTIVE,PERMANENT,Pune,HYBRID,Pune,Maharashtra,Y,N,N,TRUE
+EMP0455,Pihu Das,Pihu,Das,pihu.das@zenithnova.com,pihu.das@gmail.com,+91-9885744937,1991-12-24,F,D05,R25,EMP0040,2022-06-12,,ACTIVE,PERMANENT,Hyderabad,HYBRID,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0456,Laksh Shetty,Laksh,Shetty,laksh.shetty@zenithnova.com,laksh.shetty@gmail.com,+91-8081885552,1980-06-22,M,D05,R23,EMP0006,2022-12-05,,ACTIVE,PERMANENT,Bengaluru,REMOTE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0457,Arjun Singh,Arjun,Singh,arjun.singh@zenithnova.com,,+91-7557947412,1982-07-20,M,D05,R24,EMP0040,2020-06-11,,ACTIVE,PERMANENT,Chennai,HYBRID,Chennai,Tamil Nadu,Y,N,N,TRUE
+EMP0458,Sonali Mehta,Sonali,Mehta,sonali.mehta@zenithnova.com,sonali.mehta@gmail.com,+91-8389010157,1993-03-19,F,D05,R23,EMP0040,2022-04-03,,ACTIVE,PERMANENT,Bengaluru,REMOTE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0459,Anjali Agarwal,Anjali,Agarwal,anjali.agarwal@zenithnova.com,,+91-7861867284,1997-03-03,F,D05,R23,EMP0039,2020-02-11,,ACTIVE,PERMANENT,Mumbai,ONSITE,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0460,Pallavi Parikh,Pallavi,Parikh,pallavi.parikh@zenithnova.com,,,1999-05-06,F,D06,R30,EMP0007,2021-01-10,,ACTIVE,PERMANENT,Bengaluru,ONSITE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0461,Charvi Kumar,Charvi,Kumar,charvi.kumar@zenithnova.com,charvi.kumar@gmail.com,,1980-01-15,F,D06,R31,EMP0041,2021-01-30,,ACTIVE,PERMANENT,Delhi NCR,HYBRID,Delhi NCR,Delhi,Y,N,N,TRUE
+EMP0462,Ridhi Choudhury,Ridhi,Choudhury,ridhi.choudhury@zenithnova.com,ridhi.choudhury@gmail.com,+91-8300636690,1990-02-17,F,D06,R30,EMP0041,2020-03-14,,ACTIVE,PERMANENT,Hyderabad,ONSITE,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0463,Isha Rao,Isha,Rao,isha.rao@zenithnova.com,,+91-7820352323,1995-04-03,F,D06,R29,EMP0041,2025-05-29,,ACTIVE,PERMANENT,Hyderabad,HYBRID,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0464,Trisha Shah,Trisha,Shah,trisha.shah@zenithnova.com,,+91-8024285839,1983-10-22,F,D06,R31,EMP0042,2024-11-13,,ACTIVE,CONTRACT,Hyderabad,HYBRID,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0465,Trisha Gupta,Trisha,Gupta,trisha.gupta@zenithnova.com,trisha.gupta@gmail.com,+91-7909150816,2002-05-31,F,D06,R29,EMP0007,2022-11-12,2024-02-27,RESIGNED,PERMANENT,Pune,HYBRID,Pune,Maharashtra,Y,N,N,FALSE
+EMP0466,Meera John,Meera,John,meera.john@zenithnova.com,,+91-7560655311,1981-08-27,F,D06,R31,EMP0042,2020-03-22,2026-07-17,RESIGNED,PERMANENT,Mumbai,HYBRID,Mumbai,Maharashtra,Y,N,N,FALSE
+EMP0467,Sahil Iyer,Sahil,Iyer,sahil.iyer@zenithnova.com,sahil.iyer@gmail.com,+91-7947351792,2000-06-18,M,D06,R30,EMP0007,2020-07-03,,ACTIVE,PERMANENT,Mumbai,ONSITE,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0468,Amit Naidu,Amit,Naidu,amit.naidu@zenithnova.com,amit.naidu@gmail.com,+91-7195792723,1994-07-18,M,D06,R30,EMP0042,2023-12-03,,ACTIVE,PERMANENT,Hyderabad,HYBRID,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0469,Tarun Gupta,Tarun,Gupta,tarun.gupta@zenithnova.com,,+91-7572823571,1986-05-03,M,D06,R29,EMP0042,2022-06-26,,ACTIVE,PERMANENT,Bengaluru,ONSITE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0470,Madhav Deshpande,Madhav,Deshpande,madhav.deshpande@zenithnova.com,madhav.deshpande@gmail.com,+91-9044457991,2001-11-04,M,D06,R28,EMP0007,2019-08-04,,ACTIVE,PERMANENT,Bengaluru,REMOTE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0471,Vikram Pandey,Vikram,Pandey,vikram.pandey@zenithnova.com,vikram.pandey@gmail.com,,2000-03-15,M,D06,R28,EMP0042,2025-04-12,,ACTIVE,PERMANENT,Mumbai,ONSITE,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0472,Kriti Venkatesh,Kriti,Venkatesh,kriti.venkatesh@zenithnova.com,kriti.venkatesh@gmail.com,+91-8993792569,1990-07-27,F,D06,R30,EMP0007,2025-09-01,,ACTIVE,PERMANENT,Bengaluru,HYBRID,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0473,Ganesh Iyer,Ganesh,Iyer,ganesh.iyer@zenithnova.com,,+91-8224342797,1986-09-10,M,D06,R29,EMP0041,2020-09-04,,ACTIVE,PERMANENT,Mumbai,HYBRID,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0474,Ankit Pillai,Ankit,Pillai,ankit.pillai@zenithnova.com,ankit.pillai@gmail.com,+91-7498495745,2000-04-29,M,D06,R30,EMP0007,2026-05-01,,ACTIVE,PERMANENT,Hyderabad,HYBRID,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0475,Anand Bajaj,Anand,Bajaj,anand.bajaj@zenithnova.com,,+91-8018415610,1994-08-15,M,D06,R30,EMP0042,2025-11-30,,ACTIVE,PERMANENT,Chennai,HYBRID,Chennai,Tamil Nadu,Y,N,N,TRUE
+EMP0476,Jyoti Deshpande,Jyoti,Deshpande,jyoti.deshpande@zenithnova.com,,+91-8965979155,2001-02-15,F,D06,R28,EMP0041,2020-03-28,,ACTIVE,PERMANENT,Mumbai,HYBRID,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0477,Madhav Kulkarni,Madhav,Kulkarni,madhav.kulkarni@zenithnova.com,madhav.kulkarni@gmail.com,+91-7735304049,1995-01-25,M,D06,R30,EMP0042,2021-09-06,,ACTIVE,PERMANENT,Mumbai,ONSITE,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0478,Bhavna Sen,Bhavna,Sen,bhavna.sen@zenithnova.com,bhavna.sen@gmail.com,+91-9540820491,1987-08-16,F,D06,R30,EMP0007,2021-03-04,,ACTIVE,PERMANENT,Chennai,HYBRID,Chennai,Tamil Nadu,Y,N,N,TRUE
+EMP0479,Samaira Mukherjee,Samaira,Mukherjee,samaira.mukherjee@zenithnova.com,samaira.mukherjee@gmail.com,+91-7021808033,1991-01-24,F,D06,R29,EMP0042,2024-03-19,,ACTIVE,PERMANENT,Bengaluru,HYBRID,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0480,Aaradhya Nair,Aaradhya,Nair,aaradhya.nair@zenithnova.com,,+91-7356875364,1981-07-04,F,D06,R29,EMP0041,2025-01-25,,ACTIVE,PERMANENT,Delhi NCR,HYBRID,Delhi NCR,Delhi,Y,N,N,TRUE
+EMP0481,Harsh Jain,Harsh,Jain,harsh.jain@zenithnova.com,harsh.jain@gmail.com,+91-7104855070,1993-04-08,M,D06,R28,EMP0007,2023-06-08,,ACTIVE,PERMANENT,Bengaluru,REMOTE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0482,Samaira Mishra,Samaira,Mishra,samaira.mishra@zenithnova.com,samaira.mishra@gmail.com,+91-7140506321,1996-08-12,F,D06,R30,EMP0042,2021-06-27,2025-10-04,RESIGNED,CONTRACT,Hyderabad,ONSITE,Hyderabad,Telangana,Y,N,N,FALSE
+EMP0483,Ira Das,Ira,Das,ira.das@zenithnova.com,ira.das@gmail.com,+91-8563327376,1989-04-16,F,D06,R28,EMP0042,2025-06-30,,ACTIVE,PERMANENT,Chennai,HYBRID,Chennai,Tamil Nadu,Y,Y,N,TRUE
+EMP0484,Advaith Kamath,Advaith,Kamath,advaith.kamath@zenithnova.com,,+91-9317709657,1981-10-31,M,D06,R28,EMP0042,2024-08-19,,ACTIVE,CONTRACT,Hyderabad,HYBRID,Hyderabad,Telangana,Y,Y,N,TRUE
+EMP0485,Jay John,Jay,John,jay.john@zenithnova.com,,+91-9088328665,1994-05-17,M,D06,R29,EMP0042,2021-12-10,,ACTIVE,PERMANENT,Mumbai,HYBRID,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0486,Parth Nambiar,Parth,Nambiar,parth.nambiar@zenithnova.com,,+91-8966554388,2000-04-10,M,D06,R30,EMP0042,2022-09-10,,ACTIVE,PERMANENT,Pune,HYBRID,Pune,Maharashtra,Y,N,N,TRUE
+EMP0487,Shaurya Krishnamurthy,Shaurya,Krishnamurthy,shaurya.krishnamurthy@zenithnova.com,shaurya.krishnamurthy@gmail.com,+91-9694130765,1983-06-14,M,D06,R29,EMP0007,2022-08-25,,ACTIVE,PERMANENT,Bengaluru,REMOTE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0488,Yash Venkatesh,Yash,Venkatesh,yash.venkatesh@zenithnova.com,,+91-7997841438,2001-04-04,M,D06,R29,EMP0042,2020-11-22,,ACTIVE,PERMANENT,Pune,HYBRID,Pune,Maharashtra,Y,N,N,TRUE
+EMP0489,Mahira John,Mahira,John,mahira.john@zenithnova.com,mahira.john@gmail.com,+91-8316386025,2001-10-22,F,D06,R30,EMP0042,2023-01-27,,ACTIVE,PERMANENT,Hyderabad,HYBRID,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0490,Rajesh Sinha,Rajesh,Sinha,rajesh.sinha@zenithnova.com,rajesh.sinha@gmail.com,+91-9299167668,1992-12-03,M,D06,R28,EMP0007,2023-08-02,,ACTIVE,PERMANENT,Delhi NCR,HYBRID,Delhi NCR,Delhi,Y,Y,N,TRUE
+EMP0491,Sonali Malhotra,Sonali,Malhotra,sonali.malhotra@zenithnova.com,,+91-7148988494,1990-09-02,F,D06,R29,EMP0042,2021-03-22,,ACTIVE,PERMANENT,Bengaluru,REMOTE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0492,Kriti Pandey,Kriti,Pandey,kriti.pandey@zenithnova.com,kriti.pandey@gmail.com,+91-7670243704,1987-04-17,F,D06,R28,EMP0007,2024-06-10,,ACTIVE,PERMANENT,Hyderabad,HYBRID,Hyderabad,Telangana,Y,Y,N,TRUE
+EMP0493,Arnav Gandhi,Arnav,Gandhi,arnav.gandhi@zenithnova.com,arnav.gandhi@gmail.com,+91-9959863754,2001-04-04,M,D06,R32,EMP0042,2022-09-23,,ACTIVE,PERMANENT,Hyderabad,HYBRID,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0494,Jay Nair,Jay,Nair,jay.nair@zenithnova.com,,,1985-03-29,M,D06,R29,EMP0042,2025-08-04,,ACTIVE,PERMANENT,Bengaluru,REMOTE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0495,Soham Menon,Soham,Menon,soham.menon@zenithnova.com,soham.menon@gmail.com,+91-9106532688,1988-10-11,M,D06,R30,EMP0041,2022-07-13,,ACTIVE,PERMANENT,Mumbai,HYBRID,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0496,Aradhana Menon,Aradhana,Menon,aradhana.menon@zenithnova.com,aradhana.menon@gmail.com,+91-8913734517,1986-08-20,F,D06,R31,EMP0041,2023-11-15,,ACTIVE,CONTRACT,Hyderabad,HYBRID,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0497,Karan Bajaj,Karan,Bajaj,karan.bajaj@zenithnova.com,,+91-9038447866,1992-12-11,M,D07,R35,EMP0045,2024-05-17,,ACTIVE,PERMANENT,Hyderabad,ONSITE,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0498,Sara David,Sara,David,sara.david@zenithnova.com,sara.david@gmail.com,+91-7855804722,1980-04-18,F,D07,R35,EMP0045,2020-05-28,,ACTIVE,PERMANENT,Hyderabad,ONSITE,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0499,Ajay Sen,Ajay,Sen,ajay.sen@zenithnova.com,ajay.sen@gmail.com,,1981-11-22,M,D07,R36,EMP0046,2024-11-30,,ACTIVE,PERMANENT,Pune,HYBRID,Pune,Maharashtra,Y,N,N,TRUE
+EMP0500,Kayaan Varma,Kayaan,Varma,kayaan.varma@zenithnova.com,kayaan.varma@gmail.com,,1985-07-27,M,D07,R35,EMP0045,2024-09-17,,ACTIVE,PERMANENT,Mumbai,ONSITE,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0501,Miraya Gupta,Miraya,Gupta,miraya.gupta@zenithnova.com,miraya.gupta@gmail.com,+91-7075355523,2001-07-21,F,D07,R35,EMP0045,2023-06-21,,ACTIVE,PERMANENT,Chennai,HYBRID,Chennai,Tamil Nadu,Y,N,N,TRUE
+EMP0502,Anjali John,Anjali,John,anjali.john@zenithnova.com,anjali.john@gmail.com,+91-7209228923,1994-05-04,F,D07,R34,EMP0044,2021-01-19,,ACTIVE,PERMANENT,Bengaluru,HYBRID,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0503,Aisha Menon,Aisha,Menon,aisha.menon@zenithnova.com,aisha.menon@gmail.com,+91-9941911500,1988-09-10,F,D07,R35,EMP0008,2025-03-05,,ACTIVE,PERMANENT,Bengaluru,ONSITE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0504,Sakshi Patil,Sakshi,Patil,sakshi.patil@zenithnova.com,sakshi.patil@gmail.com,+91-7700204852,1995-10-10,F,D07,R34,EMP0043,2025-05-28,,ACTIVE,PERMANENT,Bengaluru,ONSITE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0505,Karan Tiwari,Karan,Tiwari,karan.tiwari@zenithnova.com,karan.tiwari@gmail.com,+91-8338197849,1988-06-14,M,D07,R34,EMP0045,2021-11-22,,ACTIVE,CONTRACT,Pune,HYBRID,Pune,Maharashtra,Y,Y,N,TRUE
+EMP0506,Tanvi Bajaj,Tanvi,Bajaj,tanvi.bajaj@zenithnova.com,,+91-9955140035,1995-05-06,F,D07,R35,EMP0008,2025-04-12,,ACTIVE,PERMANENT,Chennai,HYBRID,Chennai,Tamil Nadu,Y,N,N,TRUE
+EMP0507,Ravi Chauhan,Ravi,Chauhan,ravi.chauhan@zenithnova.com,,,1983-07-11,M,D07,R34,EMP0008,2020-11-15,2025-05-10,RESIGNED,PERMANENT,Mumbai,HYBRID,Mumbai,Maharashtra,Y,Y,N,FALSE
+EMP0508,Parth Verma,Parth,Verma,parth.verma@zenithnova.com,parth.verma@gmail.com,+91-9880207864,1982-12-21,M,D07,R34,EMP0008,2019-11-25,,ACTIVE,PERMANENT,Mumbai,ONSITE,Mumbai,Maharashtra,Y,Y,N,TRUE
+EMP0509,Ananya Rao,Ananya,Rao,ananya.rao1@zenithnova.com,ananya.rao@gmail.com,+91-8210565696,1995-08-08,F,D07,R34,EMP0046,2022-07-11,,ACTIVE,PERMANENT,Bengaluru,REMOTE,Bengaluru,Karnataka,Y,Y,N,TRUE
+EMP0510,Viraj Sharma,Viraj,Sharma,viraj.sharma@zenithnova.com,viraj.sharma@gmail.com,+91-8523950345,2002-08-13,M,D07,R37,EMP0044,2021-10-24,,ACTIVE,PERMANENT,Bengaluru,ONSITE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0511,Ira Jain,Ira,Jain,ira.jain@zenithnova.com,ira.jain@gmail.com,+91-8238115647,1998-04-13,F,D07,R35,EMP0008,2021-12-19,,ACTIVE,PERMANENT,Pune,HYBRID,Pune,Maharashtra,Y,N,N,TRUE
+EMP0512,Shaurya Roy,Shaurya,Roy,shaurya.roy@zenithnova.com,shaurya.roy@gmail.com,+91-7298969045,1997-04-05,M,D07,R35,EMP0045,2020-09-16,,ACTIVE,PERMANENT,Delhi NCR,HYBRID,Delhi NCR,Delhi,Y,N,N,TRUE
+EMP0513,Siya Malhotra,Siya,Malhotra,siya.malhotra@zenithnova.com,siya.malhotra@gmail.com,+91-7724660700,1984-09-19,F,D07,R34,EMP0008,2024-12-04,,ACTIVE,PERMANENT,Bengaluru,HYBRID,Bengaluru,Karnataka,Y,Y,N,TRUE
+EMP0514,Piyush Arora,Piyush,Arora,piyush.arora@zenithnova.com,piyush.arora@gmail.com,+91-9765233838,1998-02-18,M,D07,R35,EMP0045,2021-08-29,,ACTIVE,PERMANENT,Hyderabad,HYBRID,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0515,Esha Bhatt,Esha,Bhatt,esha.bhatt@zenithnova.com,,+91-7127661542,2001-09-25,F,D07,R34,EMP0045,2023-12-13,,ACTIVE,PERMANENT,Chennai,HYBRID,Chennai,Tamil Nadu,Y,N,N,TRUE
+EMP0516,Reyansh Gupta,Reyansh,Gupta,reyansh.gupta@zenithnova.com,reyansh.gupta@gmail.com,+91-9233163576,1988-01-13,M,D07,R35,EMP0043,2019-09-18,,ACTIVE,PERMANENT,Delhi NCR,HYBRID,Delhi NCR,Delhi,Y,N,N,TRUE
+EMP0517,Samaira Arora,Samaira,Arora,samaira.arora@zenithnova.com,,+91-7511677101,2001-12-28,F,D07,R35,EMP0046,2024-12-30,,ACTIVE,PERMANENT,Mumbai,ONSITE,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0518,Charvi Banerjee,Charvi,Banerjee,charvi.banerjee@zenithnova.com,charvi.banerjee@gmail.com,+91-8671087985,2000-08-14,F,D07,R34,EMP0046,2024-05-17,,ACTIVE,PERMANENT,Hyderabad,ONSITE,Hyderabad,Telangana,Y,Y,N,TRUE
+EMP0519,Divya Abraham,Divya,Abraham,divya.abraham@zenithnova.com,divya.abraham@gmail.com,+91-8221649922,2001-01-27,F,D07,R34,EMP0046,2025-08-16,,ACTIVE,PERMANENT,Delhi NCR,HYBRID,Delhi NCR,Delhi,Y,N,N,TRUE
+EMP0520,Isha Singh,Isha,Singh,isha.singh@zenithnova.com,isha.singh@gmail.com,+91-8534875624,1985-10-01,F,D07,R36,EMP0046,2019-12-02,2026-07-01,RESIGNED,PERMANENT,Chennai,HYBRID,Chennai,Tamil Nadu,Y,N,N,FALSE
+EMP0521,Kriti Menon,Kriti,Menon,kriti.menon@zenithnova.com,,+91-8979590743,1990-07-11,F,D07,R34,EMP0008,2022-03-11,,ACTIVE,PERMANENT,Mumbai,HYBRID,Mumbai,Maharashtra,Y,Y,N,TRUE
+EMP0522,Aradhana Venkatesh,Aradhana,Venkatesh,aradhana.venkatesh@zenithnova.com,,+91-9967238139,2001-01-25,F,D07,R35,EMP0045,2019-08-23,,ACTIVE,PERMANENT,Mumbai,ONSITE,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0523,Vishal Modi,Vishal,Modi,vishal.modi@zenithnova.com,vishal.modi@gmail.com,,1987-06-23,M,D07,R35,EMP0045,2023-03-22,,ACTIVE,PERMANENT,Pune,HYBRID,Pune,Maharashtra,Y,N,N,TRUE
+EMP0524,Harish Varma,Harish,Varma,harish.varma@zenithnova.com,harish.varma@gmail.com,+91-8834405845,1998-01-12,M,D07,R34,EMP0046,2022-09-30,,ACTIVE,PERMANENT,Bengaluru,HYBRID,Bengaluru,Karnataka,Y,Y,N,TRUE
+EMP0525,Akash Agarwal,Akash,Agarwal,akash.agarwal@zenithnova.com,akash.agarwal@gmail.com,+91-9351762983,1993-06-14,M,D07,R35,EMP0043,2025-01-27,,ACTIVE,PERMANENT,Mumbai,ONSITE,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0526,Aditya Rajan,Aditya,Rajan,aditya.rajan@zenithnova.com,aditya.rajan@gmail.com,+91-8862832469,2002-05-23,M,D07,R35,EMP0044,2025-11-18,,ACTIVE,PERMANENT,Bengaluru,REMOTE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0527,Laksh Arora,Laksh,Arora,laksh.arora@zenithnova.com,laksh.arora@gmail.com,+91-8771409361,1986-08-17,M,D07,R35,EMP0045,2024-08-07,,ACTIVE,PERMANENT,Hyderabad,HYBRID,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0528,Kiara Saxena,Kiara,Saxena,kiara.saxena@zenithnova.com,kiara.saxena@gmail.com,+91-8873176604,1990-08-04,F,D07,R34,EMP0043,2026-02-26,,ACTIVE,PERMANENT,Mumbai,ONSITE,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0529,Aadhya Arora,Aadhya,Arora,aadhya.arora@zenithnova.com,aadhya.arora@gmail.com,+91-7085507405,1986-02-13,F,D07,R35,EMP0046,2022-06-22,,ACTIVE,PERMANENT,Bengaluru,REMOTE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0530,Shaurya Banerjee,Shaurya,Banerjee,shaurya.banerjee@zenithnova.com,shaurya.banerjee@gmail.com,+91-7603701279,1982-11-07,M,D07,R37,EMP0044,2022-10-03,,ACTIVE,PERMANENT,Chennai,HYBRID,Chennai,Tamil Nadu,Y,N,N,TRUE
+EMP0531,Advaith Philip,Advaith,Philip,advaith.philip@zenithnova.com,advaith.philip@gmail.com,+91-8674825358,1991-04-18,M,D07,R34,EMP0043,2020-10-07,,ACTIVE,PERMANENT,Pune,HYBRID,Pune,Maharashtra,Y,N,N,TRUE
+EMP0532,Sumit Jain,Sumit,Jain,sumit.jain@zenithnova.com,,+91-7485165310,1987-11-09,M,D07,R35,EMP0045,2020-08-11,,ACTIVE,PERMANENT,Bengaluru,REMOTE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0533,Ira Bhatt,Ira,Bhatt,ira.bhatt@zenithnova.com,ira.bhatt@gmail.com,+91-7234815930,1986-07-02,F,D07,R35,EMP0044,2022-07-12,2026-07-15,RESIGNED,PERMANENT,Mumbai,HYBRID,Mumbai,Maharashtra,Y,N,N,FALSE
+EMP0534,Manish Thomas,Manish,Thomas,manish.thomas@zenithnova.com,,+91-8097508854,1996-04-11,M,D07,R34,EMP0046,2022-11-18,,ACTIVE,PERMANENT,Hyderabad,ONSITE,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0535,Neha Chaudhary,Neha,Chaudhary,neha.chaudhary@zenithnova.com,,+91-9111800452,1987-03-10,F,D07,R36,EMP0045,2021-10-09,,ACTIVE,PERMANENT,Mumbai,ONSITE,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0536,Mahira Dutta,Mahira,Dutta,mahira.dutta@zenithnova.com,mahira.dutta@gmail.com,,1987-03-12,F,D07,R34,EMP0044,2020-07-16,,ACTIVE,PERMANENT,Hyderabad,ONSITE,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0537,Rohan Bajaj,Rohan,Bajaj,rohan.bajaj@zenithnova.com,,+91-9788209287,1997-12-21,M,D07,R35,EMP0044,2019-06-13,,ACTIVE,PERMANENT,Bengaluru,REMOTE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0538,Ishan Subramaniam,Ishan,Subramaniam,ishan.subramaniam@zenithnova.com,ishan.subramaniam@gmail.com,+91-7362490731,2001-06-16,M,D07,R35,EMP0044,2024-06-23,,ACTIVE,PERMANENT,Hyderabad,HYBRID,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0539,Siya Bhatia,Siya,Bhatia,siya.bhatia@zenithnova.com,siya.bhatia@gmail.com,+91-7724801332,1990-01-25,F,D07,R34,EMP0046,2023-08-24,,ACTIVE,PERMANENT,Hyderabad,ONSITE,Hyderabad,Telangana,Y,Y,N,TRUE
+EMP0540,Prateek Naidu,Prateek,Naidu,prateek.naidu@zenithnova.com,prateek.naidu@gmail.com,+91-8948660439,1986-09-11,M,D07,R35,EMP0043,2022-05-01,,ACTIVE,PERMANENT,Chennai,HYBRID,Chennai,Tamil Nadu,Y,N,N,TRUE
+EMP0541,Kavya Thakur,Kavya,Thakur,kavya.thakur@zenithnova.com,kavya.thakur@gmail.com,+91-8215335058,1991-12-10,F,D07,R35,EMP0045,2021-07-20,,ACTIVE,PERMANENT,Mumbai,HYBRID,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0542,Mohit Bhatia,Mohit,Bhatia,mohit.bhatia@zenithnova.com,mohit.bhatia@gmail.com,+91-8967799880,1981-04-16,M,D07,R35,EMP0043,2021-01-18,,ACTIVE,PERMANENT,Hyderabad,ONSITE,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0543,Vivaan Bhatt,Vivaan,Bhatt,vivaan.bhatt@zenithnova.com,,,1997-10-31,M,D07,R35,EMP0045,2023-01-15,,ACTIVE,PERMANENT,Bengaluru,REMOTE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0544,Rashmi Bhatt,Rashmi,Bhatt,rashmi.bhatt@zenithnova.com,,+91-7176630466,1982-01-15,F,D07,R35,EMP0044,2026-03-19,,ACTIVE,PERMANENT,Hyderabad,HYBRID,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0545,Rajesh Kapoor,Rajesh,Kapoor,rajesh.kapoor@zenithnova.com,,+91-7189675018,1995-03-20,M,D07,R35,EMP0008,2024-12-09,,ACTIVE,PERMANENT,Pune,HYBRID,Pune,Maharashtra,Y,N,N,TRUE
+EMP0546,Rudra Mukherjee,Rudra,Mukherjee,rudra.mukherjee@zenithnova.com,rudra.mukherjee@gmail.com,+91-7708600119,1992-09-09,M,D07,R36,EMP0046,2024-03-27,,ACTIVE,PERMANENT,Hyderabad,HYBRID,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0547,Keya Tiwari,Keya,Tiwari,keya.tiwari@zenithnova.com,keya.tiwari@gmail.com,+91-9125625600,1982-05-21,F,D07,R34,EMP0043,2024-05-07,,ACTIVE,PERMANENT,Pune,HYBRID,Pune,Maharashtra,Y,Y,N,TRUE
+EMP0548,Tushar Kulkarni,Tushar,Kulkarni,tushar.kulkarni@zenithnova.com,,+91-9185012042,2000-07-13,M,D07,R34,EMP0008,2024-11-08,,ACTIVE,PERMANENT,Pune,HYBRID,Pune,Maharashtra,Y,N,N,TRUE
+EMP0549,Lakshmi John,Lakshmi,John,lakshmi.john@zenithnova.com,,+91-9923324008,1988-02-06,F,D07,R34,EMP0043,2025-04-24,,ACTIVE,PERMANENT,Bengaluru,HYBRID,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0550,Neeraj Pawar,Neeraj,Pawar,neeraj.pawar@zenithnova.com,neeraj.pawar@gmail.com,+91-9826115582,1994-07-06,M,D07,R34,EMP0045,2020-08-08,,ACTIVE,PERMANENT,Chennai,HYBRID,Chennai,Tamil Nadu,Y,N,N,TRUE
+EMP0551,Tarun Nair,Tarun,Nair,tarun.nair@zenithnova.com,,+91-7303757650,1994-07-29,M,D07,R35,EMP0043,2024-06-29,,ACTIVE,PERMANENT,Chennai,HYBRID,Chennai,Tamil Nadu,Y,N,N,TRUE
+EMP0552,Neha Ramanathan,Neha,Ramanathan,neha.ramanathan@zenithnova.com,neha.ramanathan@gmail.com,+91-9809184791,1990-10-08,F,D07,R37,EMP0008,2021-05-30,2024-08-01,RESIGNED,PERMANENT,Mumbai,ONSITE,Mumbai,Maharashtra,Y,N,N,FALSE
+EMP0553,Dhruv Chatterjee,Dhruv,Chatterjee,dhruv.chatterjee@zenithnova.com,dhruv.chatterjee@gmail.com,+91-8666831822,1993-11-28,M,D07,R35,EMP0044,2024-04-05,,ACTIVE,PERMANENT,Delhi NCR,HYBRID,Delhi NCR,Delhi,Y,N,N,TRUE
+EMP0554,Sakshi Abraham,Sakshi,Abraham,sakshi.abraham@zenithnova.com,,+91-8990824177,1984-01-18,F,D07,R36,EMP0046,2024-02-27,,ACTIVE,PERMANENT,Chennai,HYBRID,Chennai,Tamil Nadu,Y,N,N,TRUE
+EMP0555,Kayaan Modi,Kayaan,Modi,kayaan.modi@zenithnova.com,,+91-8290245335,1983-10-07,M,D07,R35,EMP0008,2026-06-22,,ACTIVE,PERMANENT,Pune,HYBRID,Pune,Maharashtra,Y,N,N,TRUE
+EMP0556,Laksh Naidu,Laksh,Naidu,laksh.naidu@zenithnova.com,laksh.naidu@gmail.com,+91-8088260245,1982-02-20,M,D07,R34,EMP0046,2025-10-15,,ACTIVE,PERMANENT,Mumbai,ONSITE,Mumbai,Maharashtra,Y,Y,N,TRUE
+EMP0557,Simran John,Simran,John,simran.john@zenithnova.com,,+91-8278386338,1980-09-23,F,D08,R40,EMP0047,2025-01-22,,ACTIVE,PERMANENT,Bengaluru,ONSITE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0558,Manasvi Ahuja,Manasvi,Ahuja,manasvi.ahuja@zenithnova.com,manasvi.ahuja@gmail.com,+91-7456686706,1995-04-24,F,D08,R40,EMP0047,2022-05-21,,ACTIVE,PERMANENT,Chennai,HYBRID,Chennai,Tamil Nadu,Y,N,N,TRUE
+EMP0559,Saanvi Sharma,Saanvi,Sharma,saanvi.sharma@zenithnova.com,saanvi.sharma@gmail.com,+91-9090457198,1980-08-05,F,D08,R40,EMP0049,2020-09-20,,ACTIVE,PERMANENT,Hyderabad,ONSITE,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0560,Navya Krishnamurthy,Navya,Krishnamurthy,navya.krishnamurthy@zenithnova.com,navya.krishnamurthy@gmail.com,+91-9785815533,1985-08-11,F,D08,R39,EMP0009,2020-05-24,,ACTIVE,PERMANENT,Mumbai,ONSITE,Mumbai,Maharashtra,Y,Y,N,TRUE
+EMP0561,Anand Choudhury,Anand,Choudhury,anand.choudhury@zenithnova.com,,+91-8912402662,1983-11-11,M,D08,R40,EMP0047,2021-07-21,,ACTIVE,CONTRACT,Pune,HYBRID,Pune,Maharashtra,Y,N,N,TRUE
+EMP0562,Vanya Kumar,Vanya,Kumar,vanya.kumar@zenithnova.com,vanya.kumar@gmail.com,+91-8785357355,1990-11-19,F,D08,R40,EMP0009,2025-12-23,,ACTIVE,PERMANENT,Delhi NCR,HYBRID,Delhi NCR,Delhi,Y,N,N,TRUE
+EMP0563,Aisha Reddy,Aisha,Reddy,aisha.reddy@zenithnova.com,aisha.reddy@gmail.com,+91-7272775822,2001-10-21,F,D08,R40,EMP0047,2023-11-24,,ACTIVE,PERMANENT,Delhi NCR,HYBRID,Delhi NCR,Delhi,Y,N,N,TRUE
+EMP0564,Anvi Bhatt,Anvi,Bhatt,anvi.bhatt@zenithnova.com,anvi.bhatt@gmail.com,+91-9180279805,1995-07-22,F,D08,R40,EMP0009,2024-12-17,,ACTIVE,PERMANENT,Bengaluru,ONSITE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0565,Tanmay Shetty,Tanmay,Shetty,tanmay.shetty@zenithnova.com,tanmay.shetty@gmail.com,+91-7695895299,1985-11-18,M,D08,R42,EMP0049,2024-08-31,,ACTIVE,PERMANENT,Chennai,HYBRID,Chennai,Tamil Nadu,Y,N,N,TRUE
+EMP0566,Harish Rao,Harish,Rao,harish.rao@zenithnova.com,harish.rao@gmail.com,+91-9391568856,1987-10-10,M,D08,R40,EMP0009,2020-11-10,,ACTIVE,PERMANENT,Delhi NCR,HYBRID,Delhi NCR,Delhi,Y,N,N,TRUE
+EMP0567,Aditya Kulkarni,Aditya,Kulkarni,aditya.kulkarni@zenithnova.com,,+91-8107337642,1987-02-11,M,D08,R39,EMP0009,2023-06-02,,ACTIVE,PERMANENT,Mumbai,ONSITE,Mumbai,Maharashtra,Y,Y,N,TRUE
+EMP0568,Esha Nair,Esha,Nair,esha.nair@zenithnova.com,esha.nair@gmail.com,+91-7454802068,1986-10-12,F,D08,R39,EMP0009,2022-05-31,,ACTIVE,PERMANENT,Pune,HYBRID,Pune,Maharashtra,Y,N,N,TRUE
+EMP0569,Mihir Nair,Mihir,Nair,mihir.nair@zenithnova.com,mihir.nair@gmail.com,+91-7426465521,1987-06-29,M,D08,R39,EMP0048,2020-08-05,,ACTIVE,PERMANENT,Pune,HYBRID,Pune,Maharashtra,Y,N,N,TRUE
+EMP0570,Piyush Dutta,Piyush,Dutta,piyush.dutta@zenithnova.com,piyush.dutta@gmail.com,+91-7366076664,1989-01-20,M,D08,R40,EMP0009,2020-10-16,,ACTIVE,PERMANENT,Bengaluru,REMOTE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0571,Siya Venkatesh,Siya,Venkatesh,siya.venkatesh@zenithnova.com,siya.venkatesh@gmail.com,+91-9216870095,1991-01-04,F,D08,R40,EMP0047,2026-06-22,,ACTIVE,PERMANENT,Hyderabad,HYBRID,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0572,Ananya Bajaj,Ananya,Bajaj,ananya.bajaj@zenithnova.com,,+91-9835435059,1983-02-14,F,D08,R40,EMP0049,2019-07-11,,ACTIVE,PERMANENT,Bengaluru,REMOTE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0573,Hemant Menon,Hemant,Menon,hemant.menon@zenithnova.com,,+91-7630766676,1998-10-22,M,D08,R40,EMP0048,2022-09-24,,ACTIVE,CONTRACT,Pune,HYBRID,Pune,Maharashtra,Y,N,N,TRUE
+EMP0574,Charvi Bansal,Charvi,Bansal,charvi.bansal@zenithnova.com,charvi.bansal@gmail.com,+91-7541190125,1999-11-01,F,D08,R40,EMP0047,2026-06-01,,ACTIVE,PERMANENT,Pune,HYBRID,Pune,Maharashtra,Y,N,N,TRUE
+EMP0575,Lakshmi Rao,Lakshmi,Rao,lakshmi.rao@zenithnova.com,lakshmi.rao@gmail.com,+91-8815679727,1994-01-02,F,D08,R39,EMP0009,2025-08-08,2026-08-09,RESIGNED,PERMANENT,Pune,HYBRID,Pune,Maharashtra,Y,Y,N,FALSE
+EMP0576,Ayaan Pawar,Ayaan,Pawar,ayaan.pawar1@zenithnova.com,ayaan.pawar@gmail.com,+91-9497926443,2002-10-06,M,D08,R39,EMP0009,2026-06-12,,ACTIVE,PERMANENT,Mumbai,ONSITE,Mumbai,Maharashtra,Y,Y,N,TRUE
+EMP0577,Akash Chatterjee,Akash,Chatterjee,akash.chatterjee@zenithnova.com,akash.chatterjee@gmail.com,+91-7420854556,1986-04-12,M,D08,R40,EMP0009,2025-11-02,,ACTIVE,PERMANENT,Mumbai,ONSITE,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0578,Sumit Subramaniam,Sumit,Subramaniam,sumit.subramaniam@zenithnova.com,sumit.subramaniam@gmail.com,+91-8695577814,1982-10-15,M,D08,R39,EMP0049,2020-06-12,,ACTIVE,CONTRACT,Bengaluru,ONSITE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0579,Miraya Naidu,Miraya,Naidu,miraya.naidu@zenithnova.com,miraya.naidu@gmail.com,+91-9272643775,1998-09-13,F,D08,R40,EMP0047,2024-11-26,,ACTIVE,PERMANENT,Delhi NCR,HYBRID,Delhi NCR,Delhi,Y,N,N,TRUE
+EMP0580,Karan Sethi,Karan,Sethi,karan.sethi@zenithnova.com,,+91-7173010491,1987-01-13,M,D08,R41,EMP0009,2019-10-12,,ACTIVE,PERMANENT,Delhi NCR,HYBRID,Delhi NCR,Delhi,Y,N,N,TRUE
+EMP0581,Dhruv Pawar,Dhruv,Pawar,dhruv.pawar@zenithnova.com,dhruv.pawar@gmail.com,+91-8217547222,1993-08-08,M,D08,R39,EMP0047,2023-08-12,,ACTIVE,PERMANENT,Mumbai,ONSITE,Mumbai,Maharashtra,Y,Y,N,TRUE
+EMP0582,Rohan Parikh,Rohan,Parikh,rohan.parikh@zenithnova.com,rohan.parikh@gmail.com,+91-9041086767,1995-08-22,M,D08,R39,EMP0049,2020-10-14,,ACTIVE,PERMANENT,Bengaluru,HYBRID,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0583,Ritvik Gandhi,Ritvik,Gandhi,ritvik.gandhi@zenithnova.com,ritvik.gandhi@gmail.com,+91-8698217745,2000-02-22,M,D08,R40,EMP0009,2024-06-16,,ACTIVE,PERMANENT,Delhi NCR,HYBRID,Delhi NCR,Delhi,Y,N,N,TRUE
+EMP0584,Aaradhya Bajaj,Aaradhya,Bajaj,aaradhya.bajaj@zenithnova.com,aaradhya.bajaj@gmail.com,+91-7227093741,1987-06-06,F,D08,R41,EMP0009,2020-05-28,,ACTIVE,PERMANENT,Mumbai,ONSITE,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0585,Parth Gandhi,Parth,Gandhi,parth.gandhi@zenithnova.com,parth.gandhi@gmail.com,+91-9291553458,1988-01-23,M,D08,R41,EMP0047,2020-10-05,,ACTIVE,PERMANENT,Bengaluru,HYBRID,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0586,Disha David,Disha,David,disha.david@zenithnova.com,,+91-9326924276,1981-01-16,F,D08,R39,EMP0049,2024-12-04,2026-08-26,RESIGNED,PERMANENT,Bengaluru,HYBRID,Bengaluru,Karnataka,Y,N,N,FALSE
+EMP0587,Harish Pandey,Harish,Pandey,harish.pandey@zenithnova.com,,+91-8280004778,1984-01-08,M,D08,R40,EMP0047,2022-04-12,,ACTIVE,PERMANENT,Bengaluru,REMOTE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0588,Pooja Banerjee,Pooja,Banerjee,pooja.banerjee@zenithnova.com,pooja.banerjee@gmail.com,+91-8653771484,1994-07-17,F,D08,R39,EMP0009,2024-01-16,,ACTIVE,PERMANENT,Bengaluru,REMOTE,Bengaluru,Karnataka,Y,Y,N,TRUE
+EMP0589,Suresh Menon,Suresh,Menon,suresh.menon@zenithnova.com,,+91-9899521378,1998-04-05,M,D08,R39,EMP0049,2024-08-16,,ACTIVE,PERMANENT,Hyderabad,HYBRID,Hyderabad,Telangana,Y,Y,N,TRUE
+EMP0590,Deepak Joseph,Deepak,Joseph,deepak.joseph@zenithnova.com,deepak.joseph@gmail.com,+91-9384360741,1998-03-31,M,D08,R39,EMP0047,2022-10-30,,ACTIVE,PERMANENT,Bengaluru,REMOTE,Bengaluru,Karnataka,Y,Y,N,TRUE
+EMP0591,Aaradhya Sharma,Aaradhya,Sharma,aaradhya.sharma@zenithnova.com,aaradhya.sharma@gmail.com,+91-8632746899,1992-12-22,F,D08,R39,EMP0009,2026-05-17,,ACTIVE,PERMANENT,Delhi NCR,HYBRID,Delhi NCR,Delhi,Y,N,N,TRUE
+EMP0592,Lakshmi John,Lakshmi,John,lakshmi.john1@zenithnova.com,lakshmi.john@gmail.com,+91-8855264537,1982-01-15,F,D08,R39,EMP0048,2022-07-27,,ACTIVE,PERMANENT,Pune,HYBRID,Pune,Maharashtra,Y,Y,N,TRUE
+EMP0593,Abhinav Gandhi,Abhinav,Gandhi,abhinav.gandhi@zenithnova.com,abhinav.gandhi@gmail.com,+91-9574891590,1991-09-22,M,D08,R42,EMP0048,2023-04-04,,ACTIVE,PERMANENT,Hyderabad,HYBRID,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0594,Saanvi Mishra,Saanvi,Mishra,saanvi.mishra@zenithnova.com,saanvi.mishra@gmail.com,+91-9787851568,2001-05-17,F,D08,R39,EMP0047,2026-03-29,,ACTIVE,PERMANENT,Bengaluru,HYBRID,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0595,Viraj Singh,Viraj,Singh,viraj.singh@zenithnova.com,viraj.singh@gmail.com,+91-7535856716,1995-11-01,M,D08,R42,EMP0048,2020-10-18,,ACTIVE,PERMANENT,Delhi NCR,HYBRID,Delhi NCR,Delhi,Y,N,N,TRUE
+EMP0596,Siya Khanna,Siya,Khanna,siya.khanna@zenithnova.com,siya.khanna@gmail.com,+91-7949822055,1989-12-08,F,D08,R41,EMP0048,2019-07-09,,ACTIVE,PERMANENT,Delhi NCR,HYBRID,Delhi NCR,Delhi,Y,N,N,TRUE
+EMP0597,Rudra Patil,Rudra,Patil,rudra.patil@zenithnova.com,rudra.patil@gmail.com,+91-9444275463,2002-02-08,M,D08,R40,EMP0009,2022-07-24,,ACTIVE,PERMANENT,Bengaluru,HYBRID,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0598,Swati Thomas,Swati,Thomas,swati.thomas@zenithnova.com,swati.thomas@gmail.com,+91-8178229686,1987-11-15,F,D08,R39,EMP0009,2025-10-04,,ACTIVE,PERMANENT,Mumbai,HYBRID,Mumbai,Maharashtra,Y,Y,N,TRUE
+EMP0599,Aditya Nambiar,Aditya,Nambiar,aditya.nambiar@zenithnova.com,aditya.nambiar@gmail.com,+91-7522773527,2000-05-12,M,D08,R40,EMP0009,2022-04-01,,ACTIVE,PERMANENT,Chennai,HYBRID,Chennai,Tamil Nadu,Y,N,N,TRUE
+EMP0600,Miraya Patil,Miraya,Patil,miraya.patil@zenithnova.com,miraya.patil@gmail.com,+91-7108971634,1990-01-26,F,D08,R40,EMP0049,2019-11-26,,ACTIVE,PERMANENT,Pune,HYBRID,Pune,Maharashtra,Y,N,N,TRUE
+EMP0601,Sumit Agarwal,Sumit,Agarwal,sumit.agarwal@zenithnova.com,sumit.agarwal@gmail.com,+91-9033995711,1987-05-18,M,D08,R39,EMP0009,2021-08-15,2025-03-18,RESIGNED,PERMANENT,Mumbai,HYBRID,Mumbai,Maharashtra,Y,N,N,FALSE
+EMP0602,Vishal Iyer,Vishal,Iyer,vishal.iyer@zenithnova.com,,,1990-08-14,M,D08,R42,EMP0009,2025-03-29,,ACTIVE,PERMANENT,Hyderabad,HYBRID,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0603,Ajay Banerjee,Ajay,Banerjee,ajay.banerjee@zenithnova.com,,+91-9401995051,1982-10-12,M,D09,R47,EMP0010,2020-11-04,,ACTIVE,PERMANENT,Bengaluru,ONSITE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0604,Yash Deshpande,Yash,Deshpande,yash.deshpande@zenithnova.com,yash.deshpande@gmail.com,+91-7111549245,1998-06-10,M,D09,R44,EMP0052,2020-06-27,,ACTIVE,PERMANENT,Hyderabad,ONSITE,Hyderabad,Telangana,Y,Y,N,TRUE
+EMP0605,Janvi Dutta,Janvi,Dutta,janvi.dutta@zenithnova.com,janvi.dutta@gmail.com,+91-9666534263,1984-11-04,F,D09,R44,EMP0050,2021-07-28,,ACTIVE,PERMANENT,Chennai,HYBRID,Chennai,Tamil Nadu,Y,N,N,TRUE
+EMP0606,Sonali Yadav,Sonali,Yadav,sonali.yadav@zenithnova.com,sonali.yadav@gmail.com,+91-8325746526,1982-09-18,F,D09,R45,EMP0051,2019-11-28,,ACTIVE,PERMANENT,Bengaluru,REMOTE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0607,Aisha Pawar,Aisha,Pawar,aisha.pawar@zenithnova.com,aisha.pawar@gmail.com,+91-9868437461,1986-06-27,F,D09,R44,EMP0052,2025-03-21,,ACTIVE,PERMANENT,Bengaluru,HYBRID,Bengaluru,Karnataka,Y,Y,N,TRUE
+EMP0608,Samaira Dutta,Samaira,Dutta,samaira.dutta@zenithnova.com,samaira.dutta@gmail.com,,1995-01-21,F,D09,R45,EMP0051,2025-10-05,,ACTIVE,PERMANENT,Chennai,HYBRID,Chennai,Tamil Nadu,Y,N,N,TRUE
+EMP0609,Aarav Thakur,Aarav,Thakur,aarav.thakur@zenithnova.com,aarav.thakur@gmail.com,+91-7316672924,1989-07-24,M,D09,R45,EMP0052,2024-08-23,,ACTIVE,PERMANENT,Mumbai,HYBRID,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0610,Ananya Joseph,Ananya,Joseph,ananya.joseph@zenithnova.com,,+91-8125276504,1993-01-12,F,D09,R45,EMP0010,2021-01-04,,ACTIVE,PERMANENT,Bengaluru,ONSITE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0611,Vishal Thomas,Vishal,Thomas,vishal.thomas@zenithnova.com,vishal.thomas@gmail.com,+91-8453345091,1988-10-16,M,D09,R45,EMP0010,2021-06-01,2025-11-24,RESIGNED,PERMANENT,Mumbai,HYBRID,Mumbai,Maharashtra,Y,N,N,FALSE
+EMP0612,Ravi Sethi,Ravi,Sethi,ravi.sethi@zenithnova.com,,+91-9287305085,1996-09-13,M,D09,R45,EMP0010,2023-07-24,,ACTIVE,PERMANENT,Mumbai,HYBRID,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0613,Siya Banerjee,Siya,Banerjee,siya.banerjee@zenithnova.com,,+91-7543135257,1990-12-20,F,D09,R45,EMP0051,2024-03-25,,ACTIVE,PERMANENT,Chennai,HYBRID,Chennai,Tamil Nadu,Y,N,N,TRUE
+EMP0614,Gayatri Joshi,Gayatri,Joshi,gayatri.joshi@zenithnova.com,gayatri.joshi@gmail.com,+91-9982896336,1982-11-28,F,D09,R45,EMP0051,2026-04-23,,ACTIVE,PERMANENT,Delhi NCR,HYBRID,Delhi NCR,Delhi,Y,N,N,TRUE
+EMP0615,Miraya Bhatt,Miraya,Bhatt,miraya.bhatt@zenithnova.com,miraya.bhatt@gmail.com,+91-8619559006,1997-12-26,F,D09,R44,EMP0050,2025-12-06,,ACTIVE,PERMANENT,Mumbai,ONSITE,Mumbai,Maharashtra,Y,Y,N,TRUE
+EMP0616,Ashish Pillai,Ashish,Pillai,ashish.pillai@zenithnova.com,,+91-8444715251,1986-01-09,M,D09,R46,EMP0052,2020-05-13,,ACTIVE,PERMANENT,Pune,HYBRID,Pune,Maharashtra,Y,N,N,TRUE
+EMP0617,Charvi Grover,Charvi,Grover,charvi.grover@zenithnova.com,,+91-8542292414,1996-06-26,F,D09,R46,EMP0051,2024-01-01,,ACTIVE,PERMANENT,Hyderabad,ONSITE,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0618,Yash Gandhi,Yash,Gandhi,yash.gandhi@zenithnova.com,yash.gandhi@gmail.com,+91-9899563887,1983-07-04,M,D09,R45,EMP0010,2025-07-18,,ACTIVE,PERMANENT,Pune,HYBRID,Pune,Maharashtra,Y,N,N,TRUE
+EMP0619,Simran Chatterjee,Simran,Chatterjee,simran.chatterjee@zenithnova.com,simran.chatterjee@gmail.com,+91-8742719407,1986-03-08,F,D09,R46,EMP0010,2021-07-20,,ACTIVE,PERMANENT,Mumbai,ONSITE,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0620,Parth Mistry,Parth,Mistry,parth.mistry@zenithnova.com,parth.mistry@gmail.com,+91-7368834012,1990-03-17,M,D09,R44,EMP0052,2023-11-15,,ACTIVE,PERMANENT,Bengaluru,REMOTE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0621,Preeti Naidu,Preeti,Naidu,preeti.naidu@zenithnova.com,preeti.naidu@gmail.com,,1999-09-05,F,D09,R44,EMP0051,2021-10-06,,ACTIVE,PERMANENT,Hyderabad,ONSITE,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0622,Aditi Thakur,Aditi,Thakur,aditi.thakur@zenithnova.com,,+91-8418415203,1998-02-03,F,D09,R46,EMP0051,2024-03-09,,ACTIVE,PERMANENT,Hyderabad,ONSITE,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0623,Avni Bansal,Avni,Bansal,avni.bansal@zenithnova.com,,+91-9374716512,1997-05-02,F,D09,R44,EMP0051,2020-02-16,,ACTIVE,PERMANENT,Hyderabad,ONSITE,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0624,Arjun Parikh,Arjun,Parikh,arjun.parikh@zenithnova.com,arjun.parikh@gmail.com,+91-8583349418,1988-12-04,M,D09,R45,EMP0051,2021-07-04,,ACTIVE,PERMANENT,Bengaluru,HYBRID,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0625,Veer Roy,Veer,Roy,veer.roy@zenithnova.com,veer.roy@gmail.com,+91-7558054908,1987-01-16,M,D09,R45,EMP0052,2023-10-19,,ACTIVE,CONTRACT,Hyderabad,ONSITE,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0626,Ravi Choudhury,Ravi,Choudhury,ravi.choudhury1@zenithnova.com,ravi.choudhury@gmail.com,+91-9597804948,1993-12-02,M,D09,R45,EMP0051,2021-03-12,,ACTIVE,PERMANENT,Delhi NCR,HYBRID,Delhi NCR,Delhi,Y,N,N,TRUE
+EMP0627,Rehan Dutta,Rehan,Dutta,rehan.dutta@zenithnova.com,rehan.dutta@gmail.com,+91-8277532558,2000-08-22,M,D09,R44,EMP0010,2024-12-01,,ACTIVE,PERMANENT,Chennai,HYBRID,Chennai,Tamil Nadu,Y,N,N,TRUE
+EMP0628,Pallavi Venkatesh,Pallavi,Venkatesh,pallavi.venkatesh@zenithnova.com,pallavi.venkatesh@gmail.com,+91-9697596814,1999-05-20,F,D09,R44,EMP0010,2021-06-05,,ACTIVE,PERMANENT,Mumbai,HYBRID,Mumbai,Maharashtra,Y,Y,N,TRUE
+EMP0629,Sara Jain,Sara,Jain,sara.jain@zenithnova.com,sara.jain@gmail.com,+91-9173530799,1985-06-09,F,D09,R44,EMP0010,2024-01-10,,ACTIVE,PERMANENT,Delhi NCR,HYBRID,Delhi NCR,Delhi,Y,N,N,TRUE
+EMP0630,Aryan Singh,Aryan,Singh,aryan.singh@zenithnova.com,,+91-8404928296,1997-02-04,M,D09,R45,EMP0050,2024-08-04,,ACTIVE,CONTRACT,Bengaluru,ONSITE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0631,Keya Grover,Keya,Grover,keya.grover@zenithnova.com,,+91-9606996024,1990-11-13,F,D09,R47,EMP0050,2020-05-04,,ACTIVE,PERMANENT,Bengaluru,ONSITE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0632,Sahil Sen,Sahil,Sen,sahil.sen@zenithnova.com,sahil.sen@gmail.com,+91-9286205964,1997-07-13,M,D09,R44,EMP0051,2025-05-29,,ACTIVE,PERMANENT,Bengaluru,ONSITE,Bengaluru,Karnataka,Y,Y,N,TRUE
+EMP0633,Tushar Iyer,Tushar,Iyer,tushar.iyer@zenithnova.com,tushar.iyer@gmail.com,+91-8072452389,1997-07-09,M,D09,R45,EMP0010,2020-07-26,,ACTIVE,CONTRACT,Pune,HYBRID,Pune,Maharashtra,Y,N,N,TRUE
+EMP0634,Rashmi Arora,Rashmi,Arora,rashmi.arora@zenithnova.com,,+91-9852325403,1998-11-30,F,D09,R44,EMP0051,2019-08-05,,ACTIVE,PERMANENT,Bengaluru,ONSITE,Bengaluru,Karnataka,Y,Y,N,TRUE
+EMP0635,Veer Nair,Veer,Nair,veer.nair@zenithnova.com,veer.nair@gmail.com,+91-7998185368,1984-10-30,M,D09,R46,EMP0050,2025-02-28,,ACTIVE,PERMANENT,Hyderabad,ONSITE,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0636,Pranav Kulkarni,Pranav,Kulkarni,pranav.kulkarni@zenithnova.com,,+91-9791492498,1980-09-02,M,D09,R45,EMP0010,2021-05-12,,ACTIVE,PERMANENT,Hyderabad,HYBRID,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0637,Aaradhya Gupta,Aaradhya,Gupta,aaradhya.gupta@zenithnova.com,aaradhya.gupta@gmail.com,+91-8082074708,1993-07-11,F,D09,R47,EMP0010,2024-01-09,,ACTIVE,PERMANENT,Mumbai,HYBRID,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0638,Ishan Roy,Ishan,Roy,ishan.roy@zenithnova.com,ishan.roy@gmail.com,+91-9194840568,1994-11-23,M,D09,R45,EMP0052,2020-11-26,,ACTIVE,CONTRACT,Hyderabad,ONSITE,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0639,Neil David,Neil,David,neil.david@zenithnova.com,neil.david@gmail.com,,1980-12-13,M,D09,R44,EMP0051,2022-01-08,,ACTIVE,PERMANENT,Bengaluru,HYBRID,Bengaluru,Karnataka,Y,Y,N,TRUE
+EMP0640,Miraya Sen,Miraya,Sen,miraya.sen@zenithnova.com,miraya.sen@gmail.com,+91-8194543987,1996-11-08,F,D09,R44,EMP0050,2021-02-11,,ACTIVE,PERMANENT,Mumbai,HYBRID,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0641,Aaradhya Rajan,Aaradhya,Rajan,aaradhya.rajan@zenithnova.com,aaradhya.rajan@gmail.com,+91-8066603783,1981-01-23,F,D09,R45,EMP0051,2022-08-25,,ACTIVE,PERMANENT,Hyderabad,ONSITE,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0642,Rishabh Deshpande,Rishabh,Deshpande,rishabh.deshpande@zenithnova.com,,+91-7877118282,1988-03-26,M,D09,R44,EMP0010,2023-01-08,,ACTIVE,CONTRACT,Pune,HYBRID,Pune,Maharashtra,Y,Y,N,TRUE
+EMP0643,Atharva Malhotra,Atharva,Malhotra,atharva.malhotra@zenithnova.com,,+91-8069315552,1989-03-02,M,D09,R44,EMP0052,2025-07-27,,ACTIVE,PERMANENT,Chennai,HYBRID,Chennai,Tamil Nadu,Y,Y,N,TRUE
+EMP0644,Kiara Philip,Kiara,Philip,kiara.philip@zenithnova.com,kiara.philip@gmail.com,+91-8815470908,1992-03-12,F,D09,R47,EMP0010,2021-09-02,,ACTIVE,PERMANENT,Delhi NCR,HYBRID,Delhi NCR,Delhi,Y,N,N,TRUE
+EMP0645,Meera Trivedi,Meera,Trivedi,meera.trivedi@zenithnova.com,meera.trivedi@gmail.com,+91-8216445336,1999-03-04,F,D09,R46,EMP0050,2023-09-10,,ACTIVE,PERMANENT,Bengaluru,HYBRID,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0646,Ridhi Agarwal,Ridhi,Agarwal,ridhi.agarwal@zenithnova.com,ridhi.agarwal@gmail.com,+91-8695007521,2001-01-18,F,D09,R44,EMP0010,2020-12-11,2025-05-27,RESIGNED,PERMANENT,Hyderabad,HYBRID,Hyderabad,Telangana,Y,N,N,FALSE
+EMP0647,Trisha Parikh,Trisha,Parikh,trisha.parikh@zenithnova.com,trisha.parikh@gmail.com,+91-8497134066,1983-03-13,F,D09,R44,EMP0010,2026-01-04,,ACTIVE,PERMANENT,Mumbai,ONSITE,Mumbai,Maharashtra,Y,Y,N,TRUE
+EMP0648,Siya Menon,Siya,Menon,siya.menon1@zenithnova.com,,+91-9925158297,1991-01-26,F,D09,R44,EMP0051,2024-03-02,,ACTIVE,PERMANENT,Hyderabad,ONSITE,Hyderabad,Telangana,Y,Y,N,TRUE
+EMP0649,Manish Yadav,Manish,Yadav,manish.yadav@zenithnova.com,manish.yadav@gmail.com,+91-8816534344,1987-03-29,M,D09,R44,EMP0052,2025-11-24,,ACTIVE,PERMANENT,Chennai,HYBRID,Chennai,Tamil Nadu,Y,Y,N,TRUE
+EMP0650,Sumit Pillai,Sumit,Pillai,sumit.pillai@zenithnova.com,sumit.pillai@gmail.com,+91-8155437839,1997-03-03,M,D09,R45,EMP0010,2025-01-10,,ACTIVE,PERMANENT,Mumbai,ONSITE,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0651,Neeraj Ghosh,Neeraj,Ghosh,neeraj.ghosh@zenithnova.com,,+91-7576951818,2002-01-21,M,D09,R44,EMP0052,2021-04-20,,ACTIVE,PERMANENT,Bengaluru,HYBRID,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0652,Om Bhatia,Om,Bhatia,om.bhatia@zenithnova.com,,+91-8755750001,2000-03-19,M,D09,R44,EMP0050,2020-08-25,,ACTIVE,PERMANENT,Pune,HYBRID,Pune,Maharashtra,Y,Y,N,TRUE
+EMP0653,Shreya Kapoor,Shreya,Kapoor,shreya.kapoor@zenithnova.com,shreya.kapoor@gmail.com,+91-7432971971,1983-11-05,F,D09,R45,EMP0010,2022-09-13,,ACTIVE,PERMANENT,Bengaluru,ONSITE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0654,Ayaan Das,Ayaan,Das,ayaan.das@zenithnova.com,ayaan.das@gmail.com,+91-9032515029,1981-11-16,M,D10,R49,EMP0053,2025-12-11,,ACTIVE,PERMANENT,Bengaluru,HYBRID,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0655,Ira Shetty,Ira,Shetty,ira.shetty@zenithnova.com,ira.shetty@gmail.com,+91-7430258498,1994-02-20,F,D10,R50,EMP0053,2023-04-06,,ACTIVE,CONTRACT,Hyderabad,HYBRID,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0656,Mayank Ramanathan,Mayank,Ramanathan,mayank.ramanathan@zenithnova.com,mayank.ramanathan@gmail.com,+91-8774365207,1985-07-06,M,D10,R50,EMP0011,2019-09-14,,ACTIVE,PERMANENT,Bengaluru,REMOTE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0657,Aarav Roy,Aarav,Roy,aarav.roy@zenithnova.com,aarav.roy@gmail.com,+91-7349478202,1982-01-19,M,D10,R51,EMP0053,2023-06-15,,ACTIVE,PERMANENT,Bengaluru,HYBRID,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0658,Ira Bhatt,Ira,Bhatt,ira.bhatt1@zenithnova.com,ira.bhatt@gmail.com,+91-9356848953,1993-03-07,F,D10,R49,EMP0011,2023-09-24,,ACTIVE,PERMANENT,Bengaluru,ONSITE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0659,Swati Ahuja,Swati,Ahuja,swati.ahuja@zenithnova.com,,+91-8402310236,1990-10-21,F,D10,R49,EMP0011,2024-10-26,,ACTIVE,PERMANENT,Bengaluru,ONSITE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0660,Nikita Thakur,Nikita,Thakur,nikita.thakur@zenithnova.com,,+91-9579898495,1985-07-09,F,D10,R50,EMP0011,2024-10-02,,ACTIVE,PERMANENT,Mumbai,ONSITE,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0661,Vishal Deshpande,Vishal,Deshpande,vishal.deshpande@zenithnova.com,,+91-7808125441,1999-08-08,M,D10,R49,EMP0053,2025-09-18,,ACTIVE,PERMANENT,Hyderabad,ONSITE,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0662,Hemant Pawar,Hemant,Pawar,hemant.pawar@zenithnova.com,hemant.pawar@gmail.com,+91-8372856178,1997-01-20,M,D10,R49,EMP0053,2022-12-05,,ACTIVE,PERMANENT,Bengaluru,REMOTE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0663,Riya Rajan,Riya,Rajan,riya.rajan@zenithnova.com,,+91-9920495836,1989-12-18,F,D10,R49,EMP0053,2026-01-14,,ACTIVE,PERMANENT,Chennai,HYBRID,Chennai,Tamil Nadu,Y,N,N,TRUE
+EMP0664,Nisha Bose,Nisha,Bose,nisha.bose@zenithnova.com,nisha.bose@gmail.com,+91-9126118445,1994-05-12,F,D10,R49,EMP0053,2019-10-19,,ACTIVE,PERMANENT,Bengaluru,REMOTE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0665,Avni Menon,Avni,Menon,avni.menon@zenithnova.com,avni.menon@gmail.com,+91-8284632334,1989-06-12,F,D10,R49,EMP0011,2021-02-15,,ACTIVE,PERMANENT,Hyderabad,HYBRID,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0666,Aditya Thomas,Aditya,Thomas,aditya.thomas@zenithnova.com,,+91-7837914507,1998-12-13,M,D10,R50,EMP0053,2023-03-14,,ACTIVE,PERMANENT,Hyderabad,ONSITE,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0667,Pooja Chauhan,Pooja,Chauhan,pooja.chauhan@zenithnova.com,,+91-8250185823,1982-06-05,F,D10,R51,EMP0053,2025-12-03,,ACTIVE,PERMANENT,Hyderabad,HYBRID,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0668,Vikram Jain,Vikram,Jain,vikram.jain@zenithnova.com,,+91-8834428050,1996-03-31,M,D10,R51,EMP0011,2019-07-08,,ACTIVE,PERMANENT,Mumbai,HYBRID,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0669,Ayaan Desai,Ayaan,Desai,ayaan.desai@zenithnova.com,ayaan.desai@gmail.com,+91-7145998097,1988-01-22,M,D10,R49,EMP0053,2024-09-22,,ACTIVE,PERMANENT,Hyderabad,HYBRID,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0670,Anand Krishnamurthy,Anand,Krishnamurthy,anand.krishnamurthy@zenithnova.com,anand.krishnamurthy@gmail.com,+91-9805453211,1987-09-27,M,D10,R50,EMP0011,2022-10-22,,ACTIVE,PERMANENT,Delhi NCR,HYBRID,Delhi NCR,Delhi,Y,N,N,TRUE
+EMP0671,Siya Patel,Siya,Patel,siya.patel@zenithnova.com,siya.patel@gmail.com,+91-7406103053,1983-09-15,F,D10,R49,EMP0011,2020-09-20,,ACTIVE,PERMANENT,Bengaluru,ONSITE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0672,Varun Trivedi,Varun,Trivedi,varun.trivedi@zenithnova.com,varun.trivedi@gmail.com,+91-9276709161,1985-08-13,M,D10,R49,EMP0011,2022-10-05,,ACTIVE,PERMANENT,Hyderabad,ONSITE,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0673,Sara Rajan,Sara,Rajan,sara.rajan@zenithnova.com,,+91-8349891418,1985-07-26,F,D10,R49,EMP0011,2025-06-16,,ACTIVE,PERMANENT,Chennai,HYBRID,Chennai,Tamil Nadu,Y,N,N,TRUE
+EMP0674,Sai Chauhan,Sai,Chauhan,sai.chauhan@zenithnova.com,,+91-7737030143,1987-03-26,M,D10,R50,EMP0011,2021-09-22,,ACTIVE,PERMANENT,Chennai,HYBRID,Chennai,Tamil Nadu,Y,N,N,TRUE
+EMP0675,Aanya Yadav,Aanya,Yadav,aanya.yadav@zenithnova.com,aanya.yadav@gmail.com,+91-8512331549,1993-02-28,F,D10,R50,EMP0011,2019-12-07,,ACTIVE,PERMANENT,Mumbai,ONSITE,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0676,Advik Nair,Advik,Nair,advik.nair@zenithnova.com,advik.nair@gmail.com,+91-9672812885,1988-06-08,M,D10,R49,EMP0011,2019-10-29,,ACTIVE,PERMANENT,Mumbai,HYBRID,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0677,Anika Thomas,Anika,Thomas,anika.thomas@zenithnova.com,anika.thomas@gmail.com,+91-7875155003,1997-02-15,F,D11,R53,EMP0056,2022-05-03,,ACTIVE,PERMANENT,Mumbai,ONSITE,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0678,Madhav Das,Madhav,Das,madhav.das@zenithnova.com,,+91-7332965606,2002-12-10,M,D11,R54,EMP0054,2023-08-03,,ACTIVE,PERMANENT,Mumbai,HYBRID,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0679,Kavya Nambiar,Kavya,Nambiar,kavya.nambiar@zenithnova.com,kavya.nambiar@gmail.com,+91-7042362717,1998-03-31,F,D11,R53,EMP0055,2025-07-25,,ACTIVE,PERMANENT,Bengaluru,ONSITE,Bengaluru,Karnataka,Y,Y,N,TRUE
+EMP0680,Ajay Thakur,Ajay,Thakur,ajay.thakur@zenithnova.com,ajay.thakur@gmail.com,+91-9368855860,1985-07-16,M,D11,R54,EMP0057,2020-08-04,,ACTIVE,PERMANENT,Hyderabad,ONSITE,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0681,Pooja Iyer,Pooja,Iyer,pooja.iyer1@zenithnova.com,pooja.iyer@gmail.com,+91-9437654971,1997-06-22,F,D11,R54,EMP0056,2022-12-24,,ACTIVE,PERMANENT,Bengaluru,REMOTE,Bengaluru,Karnataka,Y,Y,N,TRUE
+EMP0682,Myra Pawar,Myra,Pawar,myra.pawar@zenithnova.com,,+91-7982534348,1998-10-05,F,D11,R54,EMP0056,2026-03-29,,ACTIVE,PERMANENT,Mumbai,HYBRID,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0683,Neha Ghosh,Neha,Ghosh,neha.ghosh@zenithnova.com,,+91-9116776910,1984-01-16,F,D11,R53,EMP0058,2022-12-02,,ACTIVE,PERMANENT,Hyderabad,ONSITE,Hyderabad,Telangana,Y,Y,N,TRUE
+EMP0684,Sumit Mistry,Sumit,Mistry,sumit.mistry@zenithnova.com,sumit.mistry@gmail.com,+91-8482024096,2002-05-01,M,D11,R53,EMP0056,2024-10-16,2025-07-27,RESIGNED,PERMANENT,Bengaluru,REMOTE,Bengaluru,Karnataka,Y,Y,N,FALSE
+EMP0685,Rehan Nair,Rehan,Nair,rehan.nair@zenithnova.com,rehan.nair@gmail.com,+91-8628199646,1987-07-24,M,D11,R53,EMP0054,2024-06-11,,ACTIVE,PERMANENT,Chennai,HYBRID,Chennai,Tamil Nadu,Y,N,N,TRUE
+EMP0686,Ashish Mehta,Ashish,Mehta,ashish.mehta@zenithnova.com,,+91-9761550738,1985-04-15,M,D11,R54,EMP0055,2022-03-20,,ACTIVE,CONTRACT,Hyderabad,HYBRID,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0687,Aryan Parikh,Aryan,Parikh,aryan.parikh@zenithnova.com,aryan.parikh@gmail.com,,1980-04-06,M,D11,R54,EMP0055,2023-05-28,,ACTIVE,CONTRACT,Bengaluru,HYBRID,Bengaluru,Karnataka,Y,Y,N,TRUE
+EMP0688,Keya Arora,Keya,Arora,keya.arora1@zenithnova.com,keya.arora@gmail.com,+91-8565497109,1986-11-23,F,D11,R54,EMP0012,2025-05-07,,ACTIVE,PERMANENT,Bengaluru,ONSITE,Bengaluru,Karnataka,Y,Y,N,TRUE
+EMP0689,Sonali Nambiar,Sonali,Nambiar,sonali.nambiar@zenithnova.com,sonali.nambiar@gmail.com,+91-7852399067,1999-09-03,F,D11,R54,EMP0054,2020-08-19,,ACTIVE,PERMANENT,Mumbai,ONSITE,Mumbai,Maharashtra,Y,Y,N,TRUE
+EMP0690,Rahul Bose,Rahul,Bose,rahul.bose@zenithnova.com,rahul.bose@gmail.com,+91-7510209087,1997-09-12,M,D11,R54,EMP0012,2020-11-29,,ACTIVE,PERMANENT,Bengaluru,HYBRID,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0691,Keya Thomas,Keya,Thomas,keya.thomas@zenithnova.com,keya.thomas@gmail.com,+91-7463339291,1994-07-28,F,D11,R56,EMP0057,2020-11-03,,ACTIVE,PERMANENT,Delhi NCR,HYBRID,Delhi NCR,Delhi,Y,N,N,TRUE
+EMP0692,Kabir Tiwari,Kabir,Tiwari,kabir.tiwari@zenithnova.com,kabir.tiwari@gmail.com,+91-9087050235,1980-08-11,M,D11,R54,EMP0012,2025-01-08,,ACTIVE,PERMANENT,Hyderabad,HYBRID,Hyderabad,Telangana,Y,Y,N,TRUE
+EMP0693,Sumit Yadav,Sumit,Yadav,sumit.yadav@zenithnova.com,sumit.yadav@gmail.com,+91-9035354181,2002-12-07,M,D11,R54,EMP0012,2021-02-14,,ACTIVE,PERMANENT,Chennai,HYBRID,Chennai,Tamil Nadu,Y,Y,N,TRUE
+EMP0694,Neil Bhatia,Neil,Bhatia,neil.bhatia@zenithnova.com,,+91-7218851616,1986-09-02,M,D11,R53,EMP0056,2026-01-16,2026-06-04,RESIGNED,PERMANENT,Mumbai,HYBRID,Mumbai,Maharashtra,Y,N,N,FALSE
+EMP0695,Mahira Menon,Mahira,Menon,mahira.menon1@zenithnova.com,,+91-8507638799,1989-12-12,F,D11,R54,EMP0012,2022-01-03,,ACTIVE,PERMANENT,Mumbai,ONSITE,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0696,Deepika Banerjee,Deepika,Banerjee,deepika.banerjee@zenithnova.com,deepika.banerjee@gmail.com,+91-9110058795,1981-10-31,F,D11,R54,EMP0054,2021-06-14,,ACTIVE,PERMANENT,Bengaluru,HYBRID,Bengaluru,Karnataka,Y,Y,N,TRUE
+EMP0697,Nandini Chatterjee,Nandini,Chatterjee,nandini.chatterjee@zenithnova.com,,+91-9509666281,1980-08-11,F,D11,R53,EMP0055,2020-07-01,,ACTIVE,PERMANENT,Bengaluru,ONSITE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0698,Neha Shah,Neha,Shah,neha.shah@zenithnova.com,neha.shah@gmail.com,+91-8294831357,1985-05-25,F,D11,R53,EMP0054,2026-06-22,,ACTIVE,PERMANENT,Bengaluru,REMOTE,Bengaluru,Karnataka,Y,Y,N,TRUE
+EMP0699,Jyoti Nambiar,Jyoti,Nambiar,jyoti.nambiar@zenithnova.com,jyoti.nambiar@gmail.com,+91-8873145919,1985-09-25,F,D11,R54,EMP0057,2019-11-27,,ACTIVE,PERMANENT,Bengaluru,REMOTE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0700,Jay Venkatesh,Jay,Venkatesh,jay.venkatesh@zenithnova.com,jay.venkatesh@gmail.com,+91-8707222976,1980-12-24,M,D11,R54,EMP0058,2025-01-23,,ACTIVE,PERMANENT,Pune,HYBRID,Pune,Maharashtra,Y,Y,N,TRUE
+EMP0701,Aradhana Agarwal,Aradhana,Agarwal,aradhana.agarwal@zenithnova.com,,+91-9992397136,2002-11-05,F,D11,R54,EMP0056,2024-04-28,,ACTIVE,PERMANENT,Bengaluru,REMOTE,Bengaluru,Karnataka,Y,Y,N,TRUE
+EMP0702,Samar Sethi,Samar,Sethi,samar.sethi@zenithnova.com,,+91-8253457423,1991-08-11,M,D11,R53,EMP0055,2025-04-20,,ACTIVE,PERMANENT,Pune,HYBRID,Pune,Maharashtra,Y,Y,N,TRUE
+EMP0703,Raghav Pandey,Raghav,Pandey,raghav.pandey@zenithnova.com,raghav.pandey@gmail.com,,1992-02-17,M,D11,R53,EMP0058,2020-11-26,,ACTIVE,PERMANENT,Mumbai,ONSITE,Mumbai,Maharashtra,Y,Y,N,TRUE
+EMP0704,Siya Roy,Siya,Roy,siya.roy@zenithnova.com,siya.roy@gmail.com,,1991-11-05,F,D11,R56,EMP0057,2025-07-28,,ACTIVE,PERMANENT,Bengaluru,ONSITE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0705,Bhavna Mukherjee,Bhavna,Mukherjee,bhavna.mukherjee@zenithnova.com,bhavna.mukherjee@gmail.com,+91-9366002146,1980-09-13,F,D11,R53,EMP0058,2022-04-14,,ACTIVE,PERMANENT,Bengaluru,REMOTE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0706,Tushar Thakur,Tushar,Thakur,tushar.thakur@zenithnova.com,tushar.thakur@gmail.com,+91-7402400053,1989-02-23,M,D11,R54,EMP0054,2022-06-05,,ACTIVE,PERMANENT,Hyderabad,HYBRID,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0707,Sonali Sethi,Sonali,Sethi,sonali.sethi@zenithnova.com,sonali.sethi@gmail.com,+91-7806801100,1988-06-21,F,D11,R53,EMP0058,2021-05-22,,ACTIVE,PERMANENT,Bengaluru,REMOTE,Bengaluru,Karnataka,Y,Y,N,TRUE
+EMP0708,Aarush Agarwal,Aarush,Agarwal,aarush.agarwal@zenithnova.com,aarush.agarwal@gmail.com,,2000-05-30,M,D11,R56,EMP0012,2022-03-01,,ACTIVE,PERMANENT,Hyderabad,ONSITE,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0709,Ajay Kamath,Ajay,Kamath,ajay.kamath@zenithnova.com,ajay.kamath@gmail.com,+91-7040356227,1980-08-10,M,D11,R53,EMP0054,2020-08-24,,ACTIVE,PERMANENT,Bengaluru,HYBRID,Bengaluru,Karnataka,Y,Y,N,TRUE
+EMP0710,Arnav Shetty,Arnav,Shetty,arnav.shetty@zenithnova.com,,+91-9695031229,1986-03-31,M,D11,R54,EMP0054,2021-09-06,,ACTIVE,PERMANENT,Bengaluru,ONSITE,Bengaluru,Karnataka,Y,Y,N,TRUE
+EMP0711,Aditya Nair,Aditya,Nair,aditya.nair@zenithnova.com,aditya.nair@gmail.com,+91-8231995081,1993-04-23,M,D11,R54,EMP0054,2025-07-09,2026-01-29,RESIGNED,CONTRACT,Bengaluru,ONSITE,Bengaluru,Karnataka,Y,N,N,FALSE
+EMP0712,Varun Mehta,Varun,Mehta,varun.mehta@zenithnova.com,varun.mehta@gmail.com,+91-7186173244,1984-12-09,M,D11,R54,EMP0055,2021-04-25,,ACTIVE,PERMANENT,Delhi NCR,HYBRID,Delhi NCR,Delhi,Y,N,N,TRUE
+EMP0713,Sahil Naidu,Sahil,Naidu,sahil.naidu@zenithnova.com,sahil.naidu@gmail.com,+91-9144265769,1988-02-19,M,D11,R53,EMP0058,2023-03-03,,ACTIVE,PERMANENT,Pune,HYBRID,Pune,Maharashtra,Y,N,N,TRUE
+EMP0714,Ritika Agarwal,Ritika,Agarwal,ritika.agarwal@zenithnova.com,ritika.agarwal@gmail.com,+91-8835897313,1986-07-29,F,D11,R54,EMP0056,2021-01-29,,ACTIVE,PERMANENT,Bengaluru,HYBRID,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0715,Nisha Rao,Nisha,Rao,nisha.rao@zenithnova.com,nisha.rao@gmail.com,+91-9734194154,1988-02-27,F,D11,R55,EMP0055,2020-11-04,,ACTIVE,PERMANENT,Hyderabad,HYBRID,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0716,Tanvi Yadav,Tanvi,Yadav,tanvi.yadav@zenithnova.com,tanvi.yadav@gmail.com,+91-9481960388,2002-04-19,F,D11,R54,EMP0057,2024-02-09,,ACTIVE,PERMANENT,Hyderabad,ONSITE,Hyderabad,Telangana,Y,Y,N,TRUE
+EMP0717,Atharva Chaudhary,Atharva,Chaudhary,atharva.chaudhary@zenithnova.com,,+91-7598500581,1989-02-12,M,D11,R53,EMP0055,2019-06-12,,ACTIVE,PERMANENT,Hyderabad,HYBRID,Hyderabad,Telangana,Y,Y,N,TRUE
+EMP0718,Manasvi Pandey,Manasvi,Pandey,manasvi.pandey@zenithnova.com,manasvi.pandey@gmail.com,,1990-11-17,F,D11,R53,EMP0012,2024-02-19,,ACTIVE,PERMANENT,Pune,HYBRID,Pune,Maharashtra,Y,Y,N,TRUE
+EMP0719,Siya Iyer,Siya,Iyer,siya.iyer@zenithnova.com,,+91-8788831866,1983-04-23,F,D11,R53,EMP0012,2025-12-08,,ACTIVE,PERMANENT,Bengaluru,ONSITE,Bengaluru,Karnataka,Y,Y,N,TRUE
+EMP0720,Rohan Bhatt,Rohan,Bhatt,rohan.bhatt@zenithnova.com,,,1993-06-08,M,D11,R54,EMP0056,2025-04-30,,ACTIVE,PERMANENT,Bengaluru,REMOTE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0721,Rishabh Malhotra,Rishabh,Malhotra,rishabh.malhotra1@zenithnova.com,rishabh.malhotra@gmail.com,+91-7976309863,1980-06-27,M,D11,R54,EMP0058,2021-03-18,,ACTIVE,PERMANENT,Pune,HYBRID,Pune,Maharashtra,Y,N,N,TRUE
+EMP0722,Anjali Das,Anjali,Das,anjali.das@zenithnova.com,anjali.das@gmail.com,+91-9402150664,1996-12-07,F,D11,R54,EMP0058,2025-04-06,,ACTIVE,PERMANENT,Bengaluru,ONSITE,Bengaluru,Karnataka,Y,Y,N,TRUE
+EMP0723,Aryan Trivedi,Aryan,Trivedi,aryan.trivedi@zenithnova.com,,+91-8440839808,1997-01-24,M,D11,R54,EMP0058,2023-12-16,,ACTIVE,PERMANENT,Hyderabad,HYBRID,Hyderabad,Telangana,Y,Y,N,TRUE
+EMP0724,Anand Bose,Anand,Bose,anand.bose@zenithnova.com,,,1984-10-10,M,D11,R53,EMP0055,2025-06-27,,ACTIVE,PERMANENT,Bengaluru,REMOTE,Bengaluru,Karnataka,Y,Y,N,TRUE
+EMP0725,Chirag Trivedi,Chirag,Trivedi,chirag.trivedi@zenithnova.com,chirag.trivedi@gmail.com,+91-8677791629,1994-02-10,M,D11,R54,EMP0012,2019-12-14,,ACTIVE,PERMANENT,Bengaluru,HYBRID,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0726,Riya Desai,Riya,Desai,riya.desai@zenithnova.com,,+91-8989026093,2002-08-03,F,D11,R53,EMP0012,2023-12-25,,ACTIVE,PERMANENT,Hyderabad,HYBRID,Hyderabad,Telangana,Y,Y,N,TRUE
+EMP0727,Madhav Rao,Madhav,Rao,madhav.rao@zenithnova.com,madhav.rao@gmail.com,+91-8249155118,1986-04-26,M,D11,R54,EMP0057,2021-10-31,,ACTIVE,PERMANENT,Mumbai,HYBRID,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0728,Pihu Nair,Pihu,Nair,pihu.nair@zenithnova.com,pihu.nair@gmail.com,+91-8329474092,1989-05-14,F,D11,R53,EMP0054,2022-02-04,,ACTIVE,PERMANENT,Hyderabad,ONSITE,Hyderabad,Telangana,Y,Y,N,TRUE
+EMP0729,Rudra Desai,Rudra,Desai,rudra.desai@zenithnova.com,,+91-8978868171,1987-08-12,M,D11,R54,EMP0012,2022-12-06,,ACTIVE,PERMANENT,Delhi NCR,HYBRID,Delhi NCR,Delhi,Y,Y,N,TRUE
+EMP0730,Vanya Pillai,Vanya,Pillai,vanya.pillai@zenithnova.com,vanya.pillai@gmail.com,+91-9923089394,1985-07-24,F,D11,R56,EMP0012,2020-12-27,,ACTIVE,PERMANENT,Delhi NCR,HYBRID,Delhi NCR,Delhi,Y,N,N,TRUE
+EMP0731,Tushar Patil,Tushar,Patil,tushar.patil@zenithnova.com,tushar.patil@gmail.com,+91-8051480085,1994-01-25,M,D11,R54,EMP0057,2026-06-02,,ACTIVE,PERMANENT,Pune,HYBRID,Pune,Maharashtra,Y,Y,N,TRUE
+EMP0732,Kayaan Shah,Kayaan,Shah,kayaan.shah@zenithnova.com,kayaan.shah@gmail.com,+91-9298304656,1987-02-05,M,D11,R53,EMP0054,2023-08-18,,ACTIVE,PERMANENT,Mumbai,ONSITE,Mumbai,Maharashtra,Y,Y,N,TRUE
+EMP0733,Shreya Joshi,Shreya,Joshi,shreya.joshi@zenithnova.com,,+91-7491028289,1997-10-21,F,D11,R54,EMP0056,2020-08-17,,ACTIVE,PERMANENT,Bengaluru,REMOTE,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0734,Manasvi Reddy,Manasvi,Reddy,manasvi.reddy@zenithnova.com,,+91-8847307234,2001-01-29,F,D11,R53,EMP0055,2021-02-27,,ACTIVE,PERMANENT,Pune,HYBRID,Pune,Maharashtra,Y,N,N,TRUE
+EMP0735,Lakshmi Iyer,Lakshmi,Iyer,lakshmi.iyer@zenithnova.com,,+91-8802691665,1998-12-21,F,D11,R53,EMP0012,2019-09-02,,ACTIVE,PERMANENT,Mumbai,HYBRID,Mumbai,Maharashtra,Y,Y,N,TRUE
+EMP0736,Rajesh Bhatia,Rajesh,Bhatia,rajesh.bhatia@zenithnova.com,rajesh.bhatia@gmail.com,+91-7690154672,1999-03-23,M,D11,R54,EMP0054,2020-06-13,,ACTIVE,PERMANENT,Bengaluru,HYBRID,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0737,Esha Philip,Esha,Philip,esha.philip@zenithnova.com,,+91-7633450049,1988-11-27,F,D11,R53,EMP0055,2019-07-11,,ACTIVE,PERMANENT,Hyderabad,ONSITE,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0738,Pari Mehta,Pari,Mehta,pari.mehta@zenithnova.com,,+91-7805980442,1980-03-01,F,D11,R54,EMP0058,2022-05-12,,ACTIVE,PERMANENT,Hyderabad,ONSITE,Hyderabad,Telangana,Y,Y,N,TRUE
+EMP0739,Swati Deshpande,Swati,Deshpande,swati.deshpande@zenithnova.com,swati.deshpande@gmail.com,+91-9143749872,1989-05-29,F,D11,R53,EMP0055,2023-04-26,,ACTIVE,CONTRACT,Mumbai,HYBRID,Mumbai,Maharashtra,Y,N,N,TRUE
+EMP0740,Mahira Subramaniam,Mahira,Subramaniam,mahira.subramaniam@zenithnova.com,,+91-9331148814,1999-02-07,F,D11,R54,EMP0012,2023-05-13,,ACTIVE,PERMANENT,Hyderabad,HYBRID,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0741,Avni Bose,Avni,Bose,avni.bose@zenithnova.com,,+91-9679310925,1984-06-13,F,D11,R53,EMP0012,2022-08-04,,ACTIVE,PERMANENT,Hyderabad,ONSITE,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0742,Raghav Bajaj,Raghav,Bajaj,raghav.bajaj@zenithnova.com,,+91-7534468154,1981-06-18,M,D11,R54,EMP0054,2025-12-06,,ACTIVE,PERMANENT,Pune,HYBRID,Pune,Maharashtra,Y,N,N,TRUE
+EMP0743,Samaira Subramaniam,Samaira,Subramaniam,samaira.subramaniam@zenithnova.com,samaira.subramaniam@gmail.com,+91-8781193901,1996-10-21,F,D11,R55,EMP0055,2019-07-02,,ACTIVE,PERMANENT,Hyderabad,ONSITE,Hyderabad,Telangana,Y,N,N,TRUE
+EMP0744,Aarav Venkatesh,Aarav,Venkatesh,aarav.venkatesh@zenithnova.com,,+91-8846920487,1981-03-06,M,D11,R54,EMP0057,2019-08-03,,ACTIVE,PERMANENT,Bengaluru,HYBRID,Bengaluru,Karnataka,Y,N,N,TRUE
+EMP0745,Mihir Krishnamurthy,Mihir,Krishnamurthy,mihir.krishnamurthy@zenithnova.com,mihir.krishnamurthy@gmail.com,+91-8366336239,1997-08-23,M,D11,R56,EMP0054,2026-04-29,,ACTIVE,PERMANENT,Mumbai,HYBRID,Mumbai,Maharashtra,Y,N,N,TRUE
