@@ -78,6 +78,19 @@ Open **[http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)** to explore and
 
 ---
 
+Phase Deliverables
+------------------
+
+This repository contains one integrated LedgerForge application. The shared runtime code stays in `app/`, with the database migrations, tests, sample data, and setup instructions alongside it. Use the phase folders below to review each phase's scope and find its implementation, documentation, and evidence.
+
+- [Phase 1 — Foundation](phase-1/README.md)
+- [Phase 2 — Core Development](phase-2/README.md)
+- [Phase 3 — Connected System](phase-3/README.md)
+
+Phase 4 will be added to this repository when it is complete.
+
+---
+
 Architecture & Database Design
 ------------------------------
 
