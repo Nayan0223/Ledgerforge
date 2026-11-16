@@ -15,6 +15,7 @@ from app.services.tax_rules import configuration_for
 
 client = TestClient(app)
 TEST_RUN_ID = "PR-2026-12"
+BASELINE_RUN_ID = "PR-2026-09"
 SLAB_VERSIONS = (date(2026, 12, 1), date(2027, 1, 1))
 
 
@@ -43,8 +44,9 @@ def item_tds(run_id: str, employee_id: str) -> Decimal:
 
 def test_tax_slab_versions_drive_payroll_and_statutory_report_totals():
     try:
+        create_and_process(BASELINE_RUN_ID, 2026, 9)
         with SessionLocal() as db:
-            past_item = db.query(PayrollRunItem).filter_by(run_id="PR-2026-09", employee_id="EMP-0006").one()
+            past_item = db.query(PayrollRunItem).filter_by(run_id=BASELINE_RUN_ID, employee_id="EMP0006").one()
             past_tds_before = past_item.tds
         december_spec = [{
             "run_id": "PR-2026-12",
@@ -56,22 +58,22 @@ def test_tax_slab_versions_drive_payroll_and_statutory_report_totals():
         from app.services.payroll_batch import calculate_rows
         before_row = next(
             row for row in calculate_rows(Path(settings.payroll_data_dir), december_spec, before_rules)
-            if row["employee_id"] == "EMP-0006"
+            if row["employee_id"] == "EMP0006"
         )
         before_tds = Decimal(before_row["tds"])
 
-        hr_login = client.post("/auth/login", json={
+        hr_login = client.post("/api/v1/auth/login", json={
             "username": "hr@zenithnova.com", "password": "HrPass123!",
         })
         hr_headers = {"Authorization": f"Bearer {hr_login.json()['access_token']}"}
         denied = client.patch(
-            "/tax-rules/slabs/TS-014",
+            "/api/v1/tax-rules/slabs/TS-014",
             json={"rate_percent": "31", "effective_from": "2026-12-01"},
             headers=hr_headers,
         )
         assert denied.status_code == 403
 
-        changed = client.patch("/tax-rules/slabs/TS-014", json={
+        changed = client.patch("/api/v1/tax-rules/slabs/TS-014", json={
             "rate_percent": "31",
             "effective_from": "2026-12-01",
             "note": "Task 14 temporary rate-change verification",
@@ -80,11 +82,11 @@ def test_tax_slab_versions_drive_payroll_and_statutory_report_totals():
         assert Decimal(changed.json()["rate_percent"]) == Decimal("31")
 
         create_and_process("PR-2026-12", 2026, 12)
-        after_tds = item_tds("PR-2026-12", "EMP-0006")
+        after_tds = item_tds("PR-2026-12", "EMP0006")
         assert after_tds > before_tds
-        assert item_tds("PR-2026-09", "EMP-0006") == past_tds_before
+        assert item_tds(BASELINE_RUN_ID, "EMP0006") == past_tds_before
 
-        report = client.get("/statutory-reports?period=2026-12")
+        report = client.get("/api/v1/statutory-reports?period=2026-12")
         assert report.status_code == 200, report.text
         body = report.json()
         assert body["run_id"] == "PR-2026-12"
@@ -106,7 +108,7 @@ def test_tax_slab_versions_drive_payroll_and_statutory_report_totals():
         assert Decimal(totals["esi_total"]) == sums["esi_employee"] + sums["esi_employer"]
         assert Decimal(totals["tds"]) == sums["tds"]
 
-        restored = client.patch("/tax-rules/slabs/TS-014", json={
+        restored = client.patch("/api/v1/tax-rules/slabs/TS-014", json={
             "rate_percent": "30",
             "effective_from": "2027-01-01",
             "note": "Restored after task verification",
@@ -117,9 +119,10 @@ def test_tax_slab_versions_drive_payroll_and_statutory_report_totals():
         assert january_rules["slabs"][-1][2] == Decimal("0.30")
     finally:
         with SessionLocal() as db:
-            run = db.get(PayrollRun, TEST_RUN_ID)
-            if run is not None:
-                db.delete(run)
+            for run_id in (TEST_RUN_ID, BASELINE_RUN_ID):
+                run = db.get(PayrollRun, run_id)
+                if run is not None:
+                    db.delete(run)
             for effective_from in SLAB_VERSIONS:
                 slab = db.get(TaxSlab, ("TS-014", effective_from))
                 if slab is not None:
@@ -128,13 +131,13 @@ def test_tax_slab_versions_drive_payroll_and_statutory_report_totals():
 
 
 def test_employee_role_cannot_read_statutory_reports_or_change_tax_rules():
-    login = client.post("/auth/login", json={
+    login = client.post("/api/v1/auth/login", json={
         "username": "employee@zenithnova.com", "password": "EmployeePass123!",
     })
     headers = {"Authorization": f"Bearer {login.json()['access_token']}"}
-    assert client.get("/statutory-reports?period=2026-12", headers=headers).status_code == 403
+    assert client.get("/api/v1/statutory-reports?period=2026-12", headers=headers).status_code == 403
     assert client.patch(
-        "/tax-rules/slabs/TS-014",
+        "/api/v1/tax-rules/slabs/TS-014",
         json={"rate_percent": "31", "effective_from": "2026-12-01"},
         headers=headers,
     ).status_code == 403

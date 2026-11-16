@@ -5,9 +5,9 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 class Settings(BaseSettings):
     database_url: str = "sqlite:///./ledgerforge.db"
     data_dir: str = "data/csv"
-    payroll_data_dir: str = "03_Data/csv"
-    invoice_data_dir: str = "03_Data/csv"
-    ledger_db_path: str = "03_Data/phase2_day9_ledger_run.db"
+    payroll_data_dir: str = "data/csv"
+    invoice_data_dir: str = "data/csv"
+    ledger_db_path: str = "data/ledgerforge_demo.db"
     # Must be supplied through SECRET_KEY; an ephemeral fallback makes tokens
     # unpredictable across workers and can hide a broken production setup.
     secret_key: str = ""

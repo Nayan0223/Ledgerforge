@@ -21,7 +21,6 @@ def upgrade() -> None:
         sa.Column("gst_registration", sa.String(length=30), nullable=True),
         sa.Column("is_active", sa.Boolean(), nullable=False),
         sa.CheckConstraint("payment_terms_days >= 0", name="ck_vendors_payment_terms_nonnegative"),
-        sa.CheckConstraint("is_active IN (0, 1)", name="ck_vendors_active_boolean"),
     )
     op.create_table(
         "expenses",

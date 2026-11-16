@@ -17,7 +17,7 @@ def setup_database():
 
 
 def test_get_salary_structure_success():
-    response = client.get("/employees/EMP0001/salary?as_of=2026-09-30")
+    response = client.get("/api/v1/employees/EMP0001/salary?as_of=2026-09-30")
     assert response.status_code == 200
     data = response.json()
     assert data["employee_id"] == "EMP0001"
@@ -32,12 +32,12 @@ def test_get_salary_structure_success():
 
 
 def test_salary_structure_not_found_404():
-    response = client.get("/employees/EMP999999/salary")
+    response = client.get("/api/v1/employees/EMP999999/salary")
     assert response.status_code == 404
 
 
 def test_salary_decimal_precision():
-    response = client.get("/employees/EMP0001/salary?as_of=2026-09-30")
+    response = client.get("/api/v1/employees/EMP0001/salary?as_of=2026-09-30")
     assert response.status_code == 200
     data = response.json()
     gross = Decimal(str(data["monthly_fixed_gross"]))
@@ -51,7 +51,7 @@ def test_salary_decimal_precision():
 
 
 def test_salary_revisions_history():
-    response = client.get("/employees/EMP0001/salary/revisions")
+    response = client.get("/api/v1/employees/EMP0001/salary/revisions")
     assert response.status_code == 200
     revisions = response.json()
     assert isinstance(revisions, list)
@@ -73,7 +73,7 @@ def test_salary_boundary_dates():
         "role_id": "R02",
         "hire_date": "2025-06-01",
     }
-    emp_res = client.post("/employees", json=emp_payload)
+    emp_res = client.post("/api/v1/employees", json=emp_payload)
     assert emp_res.status_code == 201
     eid = emp_res.json()["employee_id"]
 
@@ -82,7 +82,7 @@ def test_salary_boundary_dates():
         "monthly_fixed_gross": "50000.00",
         "reason": "INITIAL_HIRE",
     }
-    r1 = client.post(f"/employees/{eid}/salary/revisions", json=rev1_payload)
+    r1 = client.post(f"/api/v1/employees/{eid}/salary/revisions", json=rev1_payload)
     assert r1.status_code == 201
 
     rev2_payload = {
@@ -90,19 +90,19 @@ def test_salary_boundary_dates():
         "monthly_fixed_gross": "65000.00",
         "reason": "ANNUAL_RAISE",
     }
-    r2 = client.post(f"/employees/{eid}/salary/revisions", json=rev2_payload)
+    r2 = client.post(f"/api/v1/employees/{eid}/salary/revisions", json=rev2_payload)
     assert r2.status_code == 201
     assert Decimal(str(r2.json()["percent_change"])) == Decimal("30.0000")
 
-    before_raise = client.get(f"/employees/{eid}/salary?as_of=2025-12-31")
+    before_raise = client.get(f"/api/v1/employees/{eid}/salary?as_of=2025-12-31")
     assert before_raise.status_code == 200
     assert Decimal(str(before_raise.json()["monthly_fixed_gross"])) == Decimal("50000.00")
 
-    on_raise = client.get(f"/employees/{eid}/salary?as_of=2026-01-01")
+    on_raise = client.get(f"/api/v1/employees/{eid}/salary?as_of=2026-01-01")
     assert on_raise.status_code == 200
     assert Decimal(str(on_raise.json()["monthly_fixed_gross"])) == Decimal("65000.00")
 
-    after_raise = client.get(f"/employees/{eid}/salary?as_of=2026-06-30")
+    after_raise = client.get(f"/api/v1/employees/{eid}/salary?as_of=2026-06-30")
     assert after_raise.status_code == 200
     assert Decimal(str(after_raise.json()["monthly_fixed_gross"])) == Decimal("65000.00")
 
@@ -115,22 +115,22 @@ def test_revise_salary_validation():
         "role_id": "R01",
         "hire_date": "2025-01-01",
     }
-    emp_res = client.post("/employees", json=emp_payload)
+    emp_res = client.post("/api/v1/employees", json=emp_payload)
     eid = emp_res.json()["employee_id"]
 
     client.post(
-        f"/employees/{eid}/salary/revisions",
+        f"/api/v1/employees/{eid}/salary/revisions",
         json={"effective_date": "2025-01-01", "monthly_fixed_gross": "40000.00", "reason": "INITIAL_HIRE"},
     )
 
     bad_date = client.post(
-        f"/employees/{eid}/salary/revisions",
+        f"/api/v1/employees/{eid}/salary/revisions",
         json={"effective_date": "2024-12-31", "monthly_fixed_gross": "45000.00", "reason": "BACKDATED"},
     )
     assert bad_date.status_code == 422
 
     neg_gross = client.post(
-        f"/employees/{eid}/salary/revisions",
+        f"/api/v1/employees/{eid}/salary/revisions",
         json={"effective_date": "2025-06-01", "monthly_fixed_gross": "-5000.00", "reason": "NEGATIVE"},
     )
     assert neg_gross.status_code == 422
@@ -144,33 +144,33 @@ def test_revise_salary_closes_old_structures():
         "role_id": "R03",
         "hire_date": "2025-01-01",
     }
-    emp_res = client.post("/employees", json=emp_payload)
+    emp_res = client.post("/api/v1/employees", json=emp_payload)
     eid = emp_res.json()["employee_id"]
 
     r1 = client.post(
-        f"/employees/{eid}/salary/revisions",
+        f"/api/v1/employees/{eid}/salary/revisions",
         json={"effective_date": "2025-01-01", "monthly_fixed_gross": "100000.00", "reason": "INITIAL_HIRE"},
     )
     assert r1.status_code == 201
 
-    s1 = client.get(f"/employees/{eid}/salary?as_of=2025-06-01")
+    s1 = client.get(f"/api/v1/employees/{eid}/salary?as_of=2025-06-01")
     assert s1.status_code == 200
     for comp in s1.json()["components"]:
         assert comp["effective_to"] is None
 
     r2 = client.post(
-        f"/employees/{eid}/salary/revisions",
+        f"/api/v1/employees/{eid}/salary/revisions",
         json={"effective_date": "2025-07-01", "monthly_fixed_gross": "120000.00", "reason": "PROMOTION"},
     )
     assert r2.status_code == 201
 
-    past_structure = client.get(f"/employees/{eid}/salary?as_of=2025-06-01")
+    past_structure = client.get(f"/api/v1/employees/{eid}/salary?as_of=2025-06-01")
     assert past_structure.status_code == 200
     assert Decimal(str(past_structure.json()["monthly_fixed_gross"])) == Decimal("100000.00")
     for comp in past_structure.json()["components"]:
         assert comp["effective_to"] == "2025-06-30"
 
-    cur_structure = client.get(f"/employees/{eid}/salary?as_of=2025-07-01")
+    cur_structure = client.get(f"/api/v1/employees/{eid}/salary?as_of=2025-07-01")
     assert cur_structure.status_code == 200
     assert Decimal(str(cur_structure.json()["monthly_fixed_gross"])) == Decimal("120000.00")
     for comp in cur_structure.json()["components"]:

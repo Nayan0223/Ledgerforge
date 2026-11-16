@@ -25,7 +25,7 @@ def setup_database():
     ],
 )
 def test_monthly_attendance_summary_matches_hand_counted_csv(employee_id, expected):
-    response = client.get(f"/employees/{employee_id}/attendance/monthly-summary?year=2026&month=9")
+    response = client.get(f"/api/v1/employees/{employee_id}/attendance/monthly-summary?year=2026&month=9")
     assert response.status_code == 200
     data = response.json()
     assert data.pop("employee_id") == employee_id
@@ -36,7 +36,7 @@ def test_monthly_attendance_summary_matches_hand_counted_csv(employee_id, expect
 
 def test_leave_day_count_skips_weekends_and_holiday_and_debits_balance():
     applied = client.post(
-        "/employees/EMP0002/leave-requests",
+        "/api/v1/employees/EMP0002/leave-requests",
         json={
             "leave_type_id": "LT_CL",
             "start_date": "2026-09-12",
@@ -49,12 +49,12 @@ def test_leave_day_count_skips_weekends_and_holiday_and_debits_balance():
     assert Decimal(request["requested_days"]) == Decimal("2.00")
 
     decided = client.patch(
-        f"/leave-requests/{request['request_id']}/decision",
+        f"/api/v1/leave-requests/{request['request_id']}/decision",
         json={"status": "APPROVED", "decided_by": "EMP0001"},
     )
     assert decided.status_code == 200
 
-    balances = client.get("/employees/EMP0002/leave-balances?year=2026")
+    balances = client.get("/api/v1/employees/EMP0002/leave-balances?year=2026")
     casual = next(row for row in balances.json() if row["leave_type_id"] == "LT_CL")
     assert Decimal(casual["approved_days"]) == Decimal("2.00")
     assert Decimal(casual["available_days"]) == Decimal("10.00")
@@ -62,7 +62,7 @@ def test_leave_day_count_skips_weekends_and_holiday_and_debits_balance():
 
 def test_leave_approval_rejects_insufficient_balance():
     applied = client.post(
-        "/employees/EMP0001/leave-requests",
+        "/api/v1/employees/EMP0001/leave-requests",
         json={
             "leave_type_id": "LT_CL",
             "start_date": "2026-10-01",
@@ -75,7 +75,7 @@ def test_leave_approval_rejects_insufficient_balance():
     assert Decimal(request["requested_days"]) == Decimal("14.00")
 
     decided = client.patch(
-        f"/leave-requests/{request['request_id']}/decision",
+        f"/api/v1/leave-requests/{request['request_id']}/decision",
         json={"status": "APPROVED", "decided_by": "EMP0002"},
     )
     assert decided.status_code == 422
@@ -84,7 +84,7 @@ def test_leave_approval_rejects_insufficient_balance():
 
 def test_half_day_leave_is_counted_as_half_a_workday():
     applied = client.post(
-        "/employees/EMP0003/leave-requests",
+        "/api/v1/employees/EMP0003/leave-requests",
         json={
             "leave_type_id": "LT_SL",
             "start_date": "2026-09-16",

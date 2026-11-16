@@ -70,11 +70,13 @@ Step 10: Run the test suite
 pytest -v
 ```
 
-To run the interactive API server locally:
+To run the API locally (routes use the `/api/v1` prefix):
 ```bash
 uvicorn app.main:app --reload
 ```
-Open **[http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)** to explore and test the interactive Swagger documentation.
+Interactive API documentation is disabled in this release candidate. Use `POST /api/v1/auth/login` to authenticate before calling protected routes.
+
+For the containerized seeded release candidate, follow the [Phase 4 Day 16 guide](docs/phase4_day16_release_candidate.md).
 
 ---
 
@@ -86,8 +88,9 @@ This repository contains the current integrated LedgerForge application at the r
 - [Phase 1 — Foundation project snapshot](phase-1/README.md)
 - [Phase 2 — Core Development project snapshot](phase-2/README.md)
 - [Phase 3 — Connected System project snapshot](phase-3/README.md)
+- [Phase 4 — Release candidate](docs/phase4_day16_release_candidate.md)
 
-Phase 4 will be added to this repository when it is complete.
+The release candidate tag is `v1.0.0-rc1`.
 
 ---
 
@@ -128,6 +131,7 @@ API Endpoints Reference
 -----------------------
 
 **1. System**
+- Every endpoint below is prefixed with `/api/v1`.
 - `GET /health` — Service health check.
 
 **2. Departments**

@@ -55,7 +55,7 @@ def expense_ledger(tmp_path, monkeypatch):
 
 def create_vendor():
     vendor_id = f"V-{uuid4().hex[:10].upper()}"
-    response = client.post("/vendors", json={
+    response = client.post("/api/v1/vendors", json={
         "vendor_id": vendor_id,
         "vendor_name": f"Test Vendor {vendor_id}",
         "primary_expense_account": "5101",
@@ -66,7 +66,7 @@ def create_vendor():
 
 
 def create_bill(vendor_id, reference=None, submitter="EMP-1"):
-    response = client.post("/expenses", json={
+    response = client.post("/api/v1/expenses", json={
         "expense_date": "2026-10-01",
         "vendor_id": vendor_id,
         "bill_reference": reference or f"BILL-{uuid4().hex[:8]}",
@@ -85,20 +85,20 @@ def test_bill_requires_separate_approval_and_payment_clears_only_payable(expense
     assert bill["status"] == "SUBMITTED"
     assert bill["total_amount"] == "1180.00"
 
-    early_payment = client.post(f"/expenses/{bill['expense_id']}/pay", json={
+    early_payment = client.post(f"/api/v1/expenses/{bill['expense_id']}/pay", json={
         "paid_date": "2026-10-05", "payment_mode": "NEFT",
     })
     assert early_payment.status_code == 409
 
-    self_approval = client.post(f"/expenses/{bill['expense_id']}/approve", json={"approved_by": "EMP-1"})
+    self_approval = client.post(f"/api/v1/expenses/{bill['expense_id']}/approve", json={"approved_by": "EMP-1"})
     assert self_approval.status_code == 422
 
-    approved = client.post(f"/expenses/{bill['expense_id']}/approve", json={"approved_by": "EMP-2"})
+    approved = client.post(f"/api/v1/expenses/{bill['expense_id']}/approve", json={"approved_by": "EMP-2"})
     assert approved.status_code == 200, approved.text
     assert approved.json()["status"] == "APPROVED"
     assert approved.json()["ledger_entry_id"]
 
-    paid = client.post(f"/expenses/{bill['expense_id']}/pay", json={
+    paid = client.post(f"/api/v1/expenses/{bill['expense_id']}/pay", json={
         "paid_date": "2026-10-05", "payment_mode": "NEFT",
     })
     assert paid.status_code == 200, paid.text
@@ -128,7 +128,7 @@ def test_likely_duplicate_detector_flags_matching_vendor_date_amount_and_descrip
     first = create_bill(vendor_id, "BILL-ORIGINAL")
     second = create_bill(vendor_id, "INV-OTHER-REF")
 
-    response = client.get("/expenses/duplicates")
+    response = client.get("/api/v1/expenses/duplicates")
     assert response.status_code == 200
     expected = {first["expense_id"], second["expense_id"]}
     assert any(
@@ -138,7 +138,7 @@ def test_likely_duplicate_detector_flags_matching_vendor_date_amount_and_descrip
 
 
 def test_csv_loader_and_monthly_comparison_reconcile_all_source_bills(monkeypatch):
-    data_dir = Path(__file__).resolve().parents[1] / "03_Data" / "csv"
+    data_dir = Path(__file__).resolve().parents[1] / "data" / "csv"
     monkeypatch.setattr(settings, "invoice_data_dir", str(data_dir))
     engine = create_engine("sqlite://")
     Base.metadata.create_all(engine)

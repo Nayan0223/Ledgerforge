@@ -77,7 +77,7 @@ def active_salary_components(rows: list[dict[str, str]], as_of: date) -> dict[st
         start = date.fromisoformat(row["effective_from"])
         end = date.fromisoformat(row["effective_to"]) if row["effective_to"] else None
         if start <= as_of and (end is None or end >= as_of):
-            components[row["component_id"]] = decimal(row["monthly_amount"])
+            components[row["component_id"]] = decimal(row.get("monthly_amount") or row.get("amount"))
     return components
 
 
@@ -132,7 +132,7 @@ def calculate_variable_pay(
         return amount, ("Performance Bonus" if amount > ZERO else "")
 
     amount = calculate_festival_bonus(
-        employee["employment_type"],
+        "Permanent" if employee["employment_type"].casefold() == "permanent" else employee["employment_type"],
         date.fromisoformat(employee["hire_date"]),
         int(role["level"]),
         period_start,
@@ -187,7 +187,7 @@ def calculate_rows(
             components = active_salary_components(structures[employee_id], employed_start)
             monthly_fixed = sum(components.values(), ZERO)
             eligible = roles[role_id]["overtime_eligible"] == "Y"
-            hours = sum((decimal(item["overtime_hours"]) for item in month_attendance), ZERO)
+            hours = sum((decimal(item.get("overtime_hours", "0")) for item in month_attendance), ZERO)
             variable, vp_type = calculate_variable_pay(run, employee_id, monthly_fixed, reviews, employee, roles[role_id])
             adjustment = adjustments.get((run["run_id"], employee_id), {})
             sales = adjustment.get("sales_incentive", ZERO)
@@ -198,7 +198,7 @@ def calculate_rows(
                 vp_type = "Sales Incentive"
             elif spot > ZERO:
                 vp_type = "Spot Award"
-            esi_eligible = employee["employment_type"] == "Permanent" and monthly_fixed <= rates["ESI_WAGE_LIMIT"]
+            esi_eligible = employee["employment_type"].casefold() == "permanent" and monthly_fixed <= rates["ESI_WAGE_LIMIT"]
             year_key = f"{period_end.year}-{period_end.month}"
             if year_key not in slab_cache:
                 slab_cache[year_key] = rule_overrides["slabs"] if rule_overrides else slabs_for(data_dir, period_end)

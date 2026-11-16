@@ -14,7 +14,7 @@ client = TestClient(app)
 
 
 def token(username: str = "employee@zenithnova.com", password: str = "EmployeePass123!") -> str:
-    response = client.post("/auth/login", json={"username": username, "password": password})
+    response = client.post("/api/v1/auth/login", json={"username": username, "password": password})
     assert response.status_code == 200
     return response.json()["access_token"]
 
@@ -55,7 +55,7 @@ def mocked_payroll_rows(monkeypatch):
 
 def test_owner_can_read_their_payslip(mocked_payroll_rows):
     response = client.get(
-        "/payslips/EMP0001/PR-2025-04",
+        "/api/v1/payslips/EMP0001/PR-2025-04",
         headers={"Authorization": f"Bearer {token()}"},
     )
     assert response.status_code == 200
@@ -64,7 +64,7 @@ def test_owner_can_read_their_payslip(mocked_payroll_rows):
 
 def test_hr_can_read_an_employee_payslip(mocked_payroll_rows):
     response = client.get(
-        "/payslips/EMP0001/PR-2025-04",
+        "/api/v1/payslips/EMP0001/PR-2025-04",
         headers={"Authorization": f"Bearer {token('hr@zenithnova.com', 'HrPass123!')}"},
     )
     assert response.status_code == 200
@@ -72,20 +72,20 @@ def test_hr_can_read_an_employee_payslip(mocked_payroll_rows):
 
 def test_stranger_is_refused(mocked_payroll_rows):
     response = client.get(
-        "/payslips/EMP0002/PR-2025-04",
+        "/api/v1/payslips/EMP0002/PR-2025-04",
         headers={"Authorization": f"Bearer {token()}"},
     )
     assert response.status_code == 403
 
 
 def test_missing_token_is_refused(mocked_payroll_rows):
-    response = client.get("/payslips/EMP0001/PR-2025-04")
+    response = client.get("/api/v1/payslips/EMP0001/PR-2025-04")
     assert response.status_code == 401
 
 
 def test_pdf_response_is_valid_and_uses_indian_number_format(mocked_payroll_rows):
     response = client.get(
-        "/payslips/EMP0001/PR-2025-04/pdf",
+        "/api/v1/payslips/EMP0001/PR-2025-04/pdf",
         headers={"Authorization": f"Bearer {token()}"},
     )
     assert response.status_code == 200

@@ -12,7 +12,7 @@ REPORT_END = "2026-09-30"
 
 def test_trial_balance_matches_official_ledger_without_group_accounts():
     response = client.get(
-        f"/financial-reports/trial-balance?start_date={REPORT_START}&end_date={REPORT_END}"
+        f"/api/v1/financial-reports/trial-balance?start_date={REPORT_START}&end_date={REPORT_END}"
     )
     assert response.status_code == 200, response.text
     report = response.json()
@@ -25,7 +25,7 @@ def test_trial_balance_matches_official_ledger_without_group_accounts():
 
 def test_profit_and_loss_reproduces_official_headline_totals_and_group_rollups():
     response = client.get(
-        f"/financial-reports/profit-and-loss?start_date={REPORT_START}&end_date={REPORT_END}"
+        f"/api/v1/financial-reports/profit-and-loss?start_date={REPORT_START}&end_date={REPORT_END}"
     )
     assert response.status_code == 200, response.text
     report = response.json()
@@ -38,7 +38,7 @@ def test_profit_and_loss_reproduces_official_headline_totals_and_group_rollups()
 
 
 def test_balance_sheet_matches_official_totals_and_balances():
-    response = client.get("/financial-reports/balance-sheet?as_of=2026-09-30")
+    response = client.get("/api/v1/financial-reports/balance-sheet?as_of=2026-09-30")
     assert response.status_code == 200, response.text
     report = response.json()
     assert Decimal(report["total_assets"]) == Decimal("874074145.58")
@@ -55,14 +55,14 @@ def test_balance_sheet_matches_official_totals_and_balances():
 
 
 def test_employee_cannot_read_financial_reports():
-    login = client.post("/auth/login", json={
+    login = client.post("/api/v1/auth/login", json={
         "username": "employee@zenithnova.com",
         "password": "EmployeePass123!",
     })
     assert login.status_code == 200
     headers = {"Authorization": f"Bearer {login.json()['access_token']}"}
     response = client.get(
-        f"/financial-reports/trial-balance?start_date={REPORT_START}&end_date={REPORT_END}",
+        f"/api/v1/financial-reports/trial-balance?start_date={REPORT_START}&end_date={REPORT_END}",
         headers=headers,
     )
     assert response.status_code == 403

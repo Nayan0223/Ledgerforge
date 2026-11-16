@@ -1,0 +1,84 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-ledger}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:-ledgerforge}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  seed:
+    build: .
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-ledger}:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@db:5432/${POSTGRES_DB:-ledgerforge}
+      DATA_DIR: data/csv
+      PAYROLL_DATA_DIR: data/csv
+      INVOICE_DATA_DIR: data/csv
+      LEDGER_DB_PATH: /var/lib/ledgerforge/ledgerforge_ledger.db
+    command: ["python", "-m", "scripts.seed_demo"]
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: "no"
+    volumes:
+      - ledger_data:/var/lib/ledgerforge
+
+  api:
+    build: .
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-ledger}:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@db:5432/${POSTGRES_DB:-ledgerforge}
+      DATA_DIR: data/csv
+      PAYROLL_DATA_DIR: data/csv
+      INVOICE_DATA_DIR: data/csv
+      LEDGER_DB_PATH: /var/lib/ledgerforge/ledgerforge_ledger.db
+      REDIS_URL: redis://redis:6379/0
+    ports:
+      - "8000:8000"
+    volumes:
+      - ledger_data:/var/lib/ledgerforge
+    depends_on:
+      seed:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+
+  worker:
+    build: .
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-ledger}:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@db:5432/${POSTGRES_DB:-ledgerforge}
+      DATA_DIR: data/csv
+      PAYROLL_DATA_DIR: data/csv
+      INVOICE_DATA_DIR: data/csv
+      LEDGER_DB_PATH: /var/lib/ledgerforge/ledgerforge_ledger.db
+      REDIS_URL: redis://redis:6379/0
+    command: ["celery", "-A", "app.celery_app:celery_app", "worker", "--loglevel=INFO"]
+    volumes:
+      - ledger_data:/var/lib/ledgerforge
+    depends_on:
+      seed:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+  ledger_data:

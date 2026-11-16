@@ -16,24 +16,24 @@ def seeded_users():
 
 
 def login(username="employee@zenithnova.com", password="EmployeePass123!"):
-    response = client.post("/auth/login", json={"username": username, "password": password})
+    response = client.post("/api/v1/auth/login", json={"username": username, "password": password})
     assert response.status_code == 200
     return {"Authorization": f"Bearer {response.json()['access_token']}"}
 
 
 @pytest.mark.parametrize("path", [
-    "/health", "/departments", "/employees", "/employees/EMP0001", "/payroll-runs",
+    "/api/v1/health", "/api/v1/departments", "/api/v1/employees", "/api/v1/employees/EMP0001", "/api/v1/payroll-runs",
 ])
 def test_missing_token_is_401(path):
     assert client.get(path).status_code == 401
 
 
 @pytest.mark.parametrize("method,path", [
-    ("get", "/employees"),
-    ("get", "/invoices"),
-    ("get", "/expenses"),
-    ("get", "/payroll-runs"),
-    ("delete", "/employees/EMP0001"),
+    ("get", "/api/v1/employees"),
+    ("get", "/api/v1/invoices"),
+    ("get", "/api/v1/expenses"),
+    ("get", "/api/v1/payroll-runs"),
+    ("delete", "/api/v1/employees/EMP0001"),
 ])
 def test_employee_wrong_role_is_403(method, path):
     response = getattr(client, method)(path, headers=login())
@@ -45,7 +45,7 @@ def test_login_hashes_password_and_token_expires_in_30_minutes():
         user = db.query(User).filter_by(username="employee@zenithnova.com").one()
         assert user.password_hash != "EmployeePass123!"
         assert user.password_hash.startswith("$2")
-    result = client.post("/auth/login", json={
+    result = client.post("/api/v1/auth/login", json={
         "username": "employee@zenithnova.com", "password": "EmployeePass123!"
     })
     assert result.status_code == 200
@@ -54,8 +54,8 @@ def test_login_hashes_password_and_token_expires_in_30_minutes():
 
 def test_employee_cannot_change_id_to_read_another_payslip_or_employee():
     headers = login()
-    assert client.get("/employees/EMP0002", headers=headers).status_code == 403
-    assert client.get("/payslips/EMP0002/run-does-not-matter", headers=headers).status_code == 403
+    assert client.get("/api/v1/employees/EMP0002", headers=headers).status_code == 403
+    assert client.get("/api/v1/payslips/EMP0002/run-does-not-matter", headers=headers).status_code == 403
 
 
 def test_deactivated_user_token_is_rejected_immediately():
@@ -65,7 +65,7 @@ def test_deactivated_user_token_is_rejected_immediately():
         user.is_active = False
         db.commit()
     try:
-        assert client.get("/departments", headers=headers).status_code == 401
+        assert client.get("/api/v1/departments", headers=headers).status_code == 401
     finally:
         with SessionLocal() as db:
             user = db.query(User).filter_by(username="employee@zenithnova.com").one()

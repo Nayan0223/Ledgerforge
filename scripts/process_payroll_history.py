@@ -2,6 +2,7 @@ import argparse
 import csv
 from datetime import date
 from pathlib import Path
+from typing import Callable
 
 from app.config import settings
 from app.database import Base, SessionLocal, engine
@@ -14,11 +15,14 @@ def source_runs(data_dir: Path) -> list[dict[str, str]]:
         return list(csv.DictReader(source))
 
 
-def process_all(data_dir: Path) -> int:
+def process_all(data_dir: Path, progress_callback: Callable[[int, int, str], None] | None = None) -> int:
     Base.metadata.create_all(engine)
     count = 0
+    runs = source_runs(data_dir)
     with SessionLocal() as db:
-        for source in source_runs(data_dir):
+        for index, source in enumerate(runs, start=1):
+            if progress_callback:
+                progress_callback(index - 1, len(runs), source["run_id"])
             run = create_run(db, PayrollRunCreate(
                 period_start=date.fromisoformat(source["period_start"]),
                 period_end=date.fromisoformat(source["period_end"]),
@@ -32,6 +36,8 @@ def process_all(data_dir: Path) -> int:
                 run = pay_run(db, run.run_id, date.fromisoformat(source["pay_date"]))
             print(f"{run.run_id}: {run.status}; employees={run.employees_paid}; journal={run.journal_entry_id}")
             count += 1
+            if progress_callback:
+                progress_callback(index, len(runs), source["run_id"])
     return count
 
 

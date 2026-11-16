@@ -367,7 +367,6 @@ class Client(Base):
     __tablename__ = "clients"
     __table_args__ = (
         CheckConstraint("payment_terms_days >= 0", name="ck_clients_payment_terms_nonnegative"),
-        CheckConstraint("is_active IN (0, 1)", name="ck_clients_active_boolean"),
     )
 
     client_id: Mapped[str] = mapped_column(String(20), primary_key=True)
@@ -470,7 +469,6 @@ class Vendor(Base):
     __tablename__ = "vendors"
     __table_args__ = (
         CheckConstraint("payment_terms_days >= 0", name="ck_vendors_payment_terms_nonnegative"),
-        CheckConstraint("is_active IN (0, 1)", name="ck_vendors_active_boolean"),
     )
 
     vendor_id: Mapped[str] = mapped_column(String(20), primary_key=True)

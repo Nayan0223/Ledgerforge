@@ -31,7 +31,7 @@ def authorize_legacy_api_tests(request):
         return
     global _admin_headers
     if _admin_headers is None:
-        response = client.post("/auth/login", json={
+        response = client.post("/api/v1/auth/login", json={
             "username": "admin@zenithnova.com",
             "password": "AdminPass123!",
         })

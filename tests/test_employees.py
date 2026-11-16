@@ -15,7 +15,7 @@ def setup_database():
 
 
 def test_list_employees_pagination():
-    response = client.get("/employees?page=1&size=20")
+    response = client.get("/api/v1/employees?page=1&size=20")
     assert response.status_code == 200
     data = response.json()
     assert "items" in data
@@ -31,7 +31,7 @@ def test_list_employees_pagination():
 
 
 def test_list_employees_no_sensitive_fields():
-    response = client.get("/employees?page=1&size=5")
+    response = client.get("/api/v1/employees?page=1&size=5")
     assert response.status_code == 200
     items = response.json()["items"]
     for item in items:
@@ -43,19 +43,19 @@ def test_list_employees_no_sensitive_fields():
 
 
 def test_list_employees_search():
-    response = client.get("/employees?search=Vikram")
+    response = client.get("/api/v1/employees?search=Vikram")
     assert response.status_code == 200
     items = response.json()["items"]
     assert len(items) >= 1
     assert any("Vikram" in emp["full_name"] for emp in items)
 
-    response_email = client.get("/employees?search=zenithnova.com")
+    response_email = client.get("/api/v1/employees?search=zenithnova.com")
     assert response_email.status_code == 200
     assert response_email.json()["total"] == 745
 
 
 def test_list_employees_department_filter():
-    response = client.get("/employees?department_id=D01&size=100")
+    response = client.get("/api/v1/employees?department_id=D01&size=100")
     assert response.status_code == 200
     items = response.json()["items"]
     for emp in items:
@@ -63,7 +63,7 @@ def test_list_employees_department_filter():
 
 
 def test_get_employee_success():
-    response = client.get("/employees/EMP0001")
+    response = client.get("/api/v1/employees/EMP0001")
     assert response.status_code == 200
     data = response.json()
     assert data["employee_id"] == "EMP0001"
@@ -73,7 +73,7 @@ def test_get_employee_success():
 
 
 def test_get_employee_not_found_404():
-    response = client.get("/employees/EMP999999")
+    response = client.get("/api/v1/employees/EMP999999")
     assert response.status_code == 404
     assert "not found" in response.json()["detail"].lower()
 
@@ -93,7 +93,7 @@ def test_create_employee_success():
         "city": "Bengaluru",
         "state": "Karnataka",
     }
-    response = client.post("/employees", json=payload)
+    response = client.post("/api/v1/employees", json=payload)
     assert response.status_code == 201
     created = response.json()
     assert created["full_name"] == "Arunachalam Muruganantham"
@@ -111,7 +111,7 @@ def test_create_employee_validation_errors_422():
         "role_id": "R01",
         "hire_date": "2026-09-01",
     }
-    r1 = client.post("/employees", json=bad_payload_name)
+    r1 = client.post("/api/v1/employees", json=bad_payload_name)
     assert r1.status_code == 422
 
     bad_payload_email = {
@@ -121,7 +121,7 @@ def test_create_employee_validation_errors_422():
         "role_id": "R01",
         "hire_date": "2026-09-01",
     }
-    r2 = client.post("/employees", json=bad_payload_email)
+    r2 = client.post("/api/v1/employees", json=bad_payload_email)
     assert r2.status_code == 422
 
     bad_payload_dept = {
@@ -131,7 +131,7 @@ def test_create_employee_validation_errors_422():
         "role_id": "R01",
         "hire_date": "2026-09-01",
     }
-    r3 = client.post("/employees", json=bad_payload_dept)
+    r3 = client.post("/api/v1/employees", json=bad_payload_dept)
     assert r3.status_code == 422
 
 
@@ -141,7 +141,7 @@ def test_update_employee_patch():
         "work_mode": "REMOTE",
         "phone": "+91-1122334455",
     }
-    response = client.patch("/employees/EMP0001", json=update_payload)
+    response = client.patch("/api/v1/employees/EMP0001", json=update_payload)
     assert response.status_code == 200
     updated = response.json()
     assert updated["work_location"] == "Hyderabad"
@@ -157,22 +157,22 @@ def test_soft_delete_preserves_history():
         "role_id": "R09",
         "hire_date": "2026-01-01",
     }
-    create_res = client.post("/employees", json=temp_payload)
+    create_res = client.post("/api/v1/employees", json=temp_payload)
     emp_id = create_res.json()["employee_id"]
 
-    del_res = client.delete(f"/employees/{emp_id}?exit_date=2026-09-30")
+    del_res = client.delete(f"/api/v1/employees/{emp_id}?exit_date=2026-09-30")
     assert del_res.status_code == 200
     deleted_data = del_res.json()
     assert deleted_data["is_active"] is False
     assert deleted_data["exit_date"] == "2026-09-30"
 
-    fetch_res = client.get(f"/employees/{emp_id}")
+    fetch_res = client.get(f"/api/v1/employees/{emp_id}")
     assert fetch_res.status_code == 200
     assert fetch_res.json()["is_active"] is False
 
 
 def test_get_team_direct_reports():
-    response = client.get("/employees/EMP0001/team")
+    response = client.get("/api/v1/employees/EMP0001/team")
     assert response.status_code == 200
     team = response.json()
     assert isinstance(team, list)
@@ -182,5 +182,5 @@ def test_get_team_direct_reports():
 
 
 def test_get_team_unknown_manager_404():
-    response = client.get("/employees/EMP9999/team")
+    response = client.get("/api/v1/employees/EMP9999/team")
     assert response.status_code == 404

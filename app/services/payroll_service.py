@@ -169,7 +169,7 @@ def process_run(db: Session, run_id: str) -> PayrollRun:
             pf_employer = calculate_percentage_deduction(
                 Decimal(row["basic"]), pf_rate, pf_ceiling
             ) if employee["pf_applicable"] == "Y" else ZERO
-            esi_eligible = employee["employment_type"] == "Permanent" and Decimal(row["monthly_fixed_gross"]) <= esi_limit
+            esi_eligible = employee["employment_type"].casefold() == "permanent" and Decimal(row["monthly_fixed_gross"]) <= esi_limit
             esi_employer = money(Decimal(row["gross_pay"]) * esi_rate) if esi_eligible else ZERO
             item = PayrollRunItem(
                 payroll_item_id=f"PRI-{uuid4().hex[:16].upper()}",

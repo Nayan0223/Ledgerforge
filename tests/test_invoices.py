@@ -37,7 +37,7 @@ def ledger_files(tmp_path, monkeypatch):
 
 
 def create_client(client_type="DOMESTIC"):
-    response = client.post("/clients", json={
+    response = client.post("/api/v1/clients", json={
         "client_id": f"TEST-{uuid4().hex[:10].upper()}",
         "client_name": f"Test Client {uuid4().hex[:6]}",
         "country": "IN" if client_type == "DOMESTIC" else "US",
@@ -58,7 +58,7 @@ def create_invoice(client_id, price="1000", due_date="2099-12-31", gst_rate=None
     }
     if gst_rate is not None:
         body["gst_rate_percent"] = str(gst_rate)
-    response = client.post("/invoices", json=body)
+    response = client.post("/api/v1/invoices", json=body)
     assert response.status_code == 201, response.text
     return response.json()
 
@@ -78,14 +78,14 @@ def test_invoice_gst_posting_partial_payment_and_final_payment(ledger_files):
     assert Decimal(invoice["gst_amount"]) == Decimal("180.00")
     assert Decimal(invoice["total_amount"]) == Decimal("1180.00")
 
-    sent = client.post(f"/invoices/{invoice['invoice_id']}/send?as_of=2026-10-30")
+    sent = client.post(f"/api/v1/invoices/{invoice['invoice_id']}/send?as_of=2026-10-30")
     assert sent.status_code == 200
     assert sent.json()["status"] == "SENT"
     assert sent.json()["ledger_entry_id"]
-    assert client.post(f"/invoices/{invoice['invoice_id']}/send?as_of=2026-10-30").status_code == 409
+    assert client.post(f"/api/v1/invoices/{invoice['invoice_id']}/send?as_of=2026-10-30").status_code == 409
 
     first = client.post(
-        f"/invoices/{invoice['invoice_id']}/payments?as_of=2026-10-30",
+        f"/api/v1/invoices/{invoice['invoice_id']}/payments?as_of=2026-10-30",
         json={"payment_date": "2026-10-20", "amount": "590.00", "payment_mode": "NEFT", "reference_no": "UTR-1"},
     )
     assert first.status_code == 200
@@ -93,13 +93,13 @@ def test_invoice_gst_posting_partial_payment_and_final_payment(ledger_files):
     assert Decimal(first.json()["balance_due"]) == Decimal("590.00")
 
     overpayment = client.post(
-        f"/invoices/{invoice['invoice_id']}/payments?as_of=2026-10-30",
+        f"/api/v1/invoices/{invoice['invoice_id']}/payments?as_of=2026-10-30",
         json={"payment_date": "2026-10-21", "amount": "590.01", "payment_mode": "NEFT"},
     )
     assert overpayment.status_code == 422
 
     final = client.post(
-        f"/invoices/{invoice['invoice_id']}/payments?as_of=2026-10-30",
+        f"/api/v1/invoices/{invoice['invoice_id']}/payments?as_of=2026-10-30",
         json={"payment_date": "2026-10-22", "amount": "590.00", "payment_mode": "RTGS", "reference_no": "UTR-2"},
     )
     assert final.status_code == 200
@@ -113,15 +113,15 @@ def test_invoice_gst_posting_partial_payment_and_final_payment(ledger_files):
 def test_draft_cancellation_does_not_post_and_sent_cancellation_reverses(ledger_files):
     business = create_client()
     draft = create_invoice(business["client_id"])
-    canceled_draft = client.post(f"/invoices/{draft['invoice_id']}/cancel?as_of=2026-10-30")
+    canceled_draft = client.post(f"/api/v1/invoices/{draft['invoice_id']}/cancel?as_of=2026-10-30")
     assert canceled_draft.status_code == 200
     assert canceled_draft.json()["status"] == "CANCELLED"
     assert canceled_draft.json()["ledger_entry_id"] is None
     assert journal_rows(ledger_files) == []
 
     sent_invoice = create_invoice(business["client_id"])
-    sent = client.post(f"/invoices/{sent_invoice['invoice_id']}/send?as_of=2026-10-30")
-    cancelled = client.post(f"/invoices/{sent_invoice['invoice_id']}/cancel?as_of=2026-10-30")
+    sent = client.post(f"/api/v1/invoices/{sent_invoice['invoice_id']}/send?as_of=2026-10-30")
+    cancelled = client.post(f"/api/v1/invoices/{sent_invoice['invoice_id']}/cancel?as_of=2026-10-30")
     assert sent.status_code == 200
     assert cancelled.status_code == 200
     assert cancelled.json()["status"] == "CANCELLED"
@@ -136,7 +136,7 @@ def test_draft_cancellation_does_not_post_and_sent_cancellation_reverses(ledger_
 def test_overdue_and_international_gst_statuses(ledger_files):
     domestic = create_client()
     invoice = create_invoice(domestic["client_id"], due_date="2026-10-29")
-    overdue = client.post(f"/invoices/{invoice['invoice_id']}/send?as_of=2026-10-30")
+    overdue = client.post(f"/api/v1/invoices/{invoice['invoice_id']}/send?as_of=2026-10-30")
     assert overdue.status_code == 200
     assert overdue.json()["status"] == "OVERDUE"
 
@@ -151,11 +151,11 @@ def test_receivables_list_shows_open_balances_by_client(ledger_files):
     for price in ["1000", "2000", "3000"]:
         business = create_client()
         invoice = create_invoice(business["client_id"], price=price, gst_rate=0)
-        sent = client.post(f"/invoices/{invoice['invoice_id']}/send?as_of=2026-10-30")
+        sent = client.post(f"/api/v1/invoices/{invoice['invoice_id']}/send?as_of=2026-10-30")
         assert sent.status_code == 200
         balances[business["client_id"]] = Decimal(price)
 
-    response = client.get("/receivables?as_of=2026-10-30")
+    response = client.get("/api/v1/receivables?as_of=2026-10-30")
     assert response.status_code == 200
     by_client = {row["client_id"]: Decimal(row["balance_due"]) for row in response.json()}
     for client_id, balance in balances.items():
