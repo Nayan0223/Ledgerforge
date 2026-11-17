@@ -1,5 +1,6 @@
 from fastapi import Depends, FastAPI
-from .routers import auth, departments, employees, expenses, financial_reports, invoices, payroll_history, payroll_runs, payslips, salary, statutory_reports, tax_rules, time_tracking
+from fastapi.responses import RedirectResponse
+from .routers import auth, departments, employees, expenses, financial_reports, invoices, payroll_history, payroll_runs, payslips, salary, statutory_reports, tax_rules, time_tracking, ui
 from .security import require_authenticated, require_roles
 
 API_V1_PREFIX = "/api/v1"
@@ -8,11 +9,10 @@ app = FastAPI(
     title="LedgerForge API",
     version="1.0.0-rc1",
     description="Payroll, accounting and employee data engine for Zenith Nova Technologies",
-    # Do not expose the generated API description anonymously; the application
-    # routes themselves are authenticated, and /api/v1/auth/login is the only public API.
-    docs_url=None,
+    # The docs describe the API; all business routes still require authentication.
+    docs_url="/docs",
     redoc_url=None,
-    openapi_url=None,
+    openapi_url=f"{API_V1_PREFIX}/openapi.json",
 )
 
 
@@ -35,3 +35,9 @@ app.include_router(statutory_reports.router, prefix=API_V1_PREFIX, dependencies=
 app.include_router(financial_reports.router, prefix=API_V1_PREFIX, dependencies=[Depends(require_roles("admin", "hr"))])
 
 app.include_router(payroll_history.router, prefix=API_V1_PREFIX, dependencies=[Depends(require_roles("admin", "hr"))])
+app.include_router(ui.router)
+
+
+@app.get("/", include_in_schema=False)
+def home():
+    return RedirectResponse(url="/ui", status_code=307)

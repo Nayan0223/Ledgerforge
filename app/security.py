@@ -1,7 +1,6 @@
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 import hashlib
-import hmac
 from typing import Callable
 from uuid import uuid4
 
@@ -38,7 +37,7 @@ def hash_password(password: str) -> str:
 def verify_password(password: str, password_hash: str) -> bool:
     try:
         prehash = hashlib.sha256(password.encode("utf-8")).digest()
-        return hmac.compare_digest(bcrypt.hashpw(prehash, password_hash.encode("ascii")).decode("ascii"), password_hash)
+        return bcrypt.checkpw(prehash, password_hash.encode("ascii"))
     except (ValueError, TypeError):
         return False
 

@@ -11,6 +11,8 @@ class Settings(BaseSettings):
     # Must be supplied through SECRET_KEY; an ephemeral fallback makes tokens
     # unpredictable across workers and can hide a broken production setup.
     secret_key: str = ""
+    cookie_secure: bool = False
+    app_env: str = "development"
     demo_today: date = date(2026, 9, 30)
 
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")

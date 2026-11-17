@@ -1,4 +1,5 @@
 import sys
+import os
 from datetime import date, datetime, time
 from decimal import Decimal
 from pathlib import Path
@@ -582,9 +583,9 @@ def load_all_data():
             employee_demo = db.get(Employee, "EMP0001")
             hr_demo = db.query(Employee).filter(Employee.role_id == "R23", Employee.is_active.is_(True)).first()
             demo_users = [
-                User(user_id="demo-admin", username="admin@zenithnova.com", password_hash=hash_password("AdminPass123!"), role="admin", employee_id=None, is_active=True),
-                User(user_id="demo-hr", username="hr@zenithnova.com", password_hash=hash_password("HrPass123!"), role="hr", employee_id=hr_demo.employee_id if hr_demo else None, is_active=hr_demo is not None),
-                User(user_id="demo-employee", username="employee@zenithnova.com", password_hash=hash_password("EmployeePass123!"), role="employee", employee_id=employee_demo.employee_id if employee_demo else None, is_active=employee_demo is not None and employee_demo.is_active),
+                User(user_id="demo-admin", username=os.getenv("SEED_ADMIN_USERNAME", "admin@zenithnova.com"), password_hash=hash_password(os.getenv("SEED_ADMIN_PASSWORD", "AdminPass123!")), role="admin", employee_id=None, is_active=True),
+                User(user_id="demo-hr", username=os.getenv("SEED_HR_USERNAME", "hr@zenithnova.com"), password_hash=hash_password(os.getenv("SEED_HR_PASSWORD", "HrPass123!")), role="hr", employee_id=hr_demo.employee_id if hr_demo else None, is_active=hr_demo is not None),
+                User(user_id="demo-employee", username=os.getenv("SEED_EMPLOYEE_USERNAME", "employee@zenithnova.com"), password_hash=hash_password(os.getenv("SEED_EMPLOYEE_PASSWORD", "EmployeePass123!")), role="employee", employee_id=employee_demo.employee_id if employee_demo else None, is_active=employee_demo is not None and employee_demo.is_active),
             ]
             db.add_all(demo_users)
             db.flush()
