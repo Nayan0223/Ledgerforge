@@ -2,48 +2,43 @@
 
 ## Hosting comparison and decision
 
-Prices and quotas checked on 17 November 2026. Free tiers are suitable for a demo, with service-specific limitations:
+Prices and quotas checked on 18 November 2026. Free tiers can host a demo, with service-specific limits:
 
 | Option | Sleeping behavior | Database limit / storage | Monthly price | Fit for LedgerForge |
 | --- | --- | --- | --- | --- |
-| Render Free | Web service sleeps after 15 idle minutes; wake is about one minute. Free workers and persistent disks are unavailable. | Free Postgres: 1 GB, expires after 30 days; no backups. Free Key Value is memory-only. | $0 | Good for a disposable web preview; does not preserve the SQLite accounting ledger or run the worker. |
+| Render Free | Web service sleeps after 15 idle minutes and can take about a minute to wake. A separate worker and persistent disk require paid compute. | Free Postgres: 1 GB, expires after 30 days, and has no backups. Free Key Value: 25 MB and loses data on restart. App files are ephemeral. | $0 | Chosen for the demo. The web process supervises the Celery worker in one service; the SQLite ledger and queue are not durable. |
 | Railway Hobby | Services run continuously unless Serverless is enabled; then inactivity detection is after 5 minutes without outbound traffic. | Up to 5 GB storage on Hobby. Run API and worker together so both use the same ledger volume; PostgreSQL and Redis can be separate services. | $5/month minimum, includes $5 usage; usage above that is extra. |
 | Neon Free (database only) | PostgreSQL compute scales to zero after inactivity (default 5 minutes). | 1 GB per project and 100 compute-hours/month under the current Free plan. | $0 | Useful hosted PostgreSQL paired with an app host, but it does not host the API, queue, or SQLite ledger file. |
 
-**Selected target: Railway Hobby** for a real release candidate. It can run the API, worker, PostgreSQL, and Redis while retaining the accounting ledger on a mounted volume. Set a usage limit before starting services; the $5 minimum is not a guaranteed total if resource usage exceeds the included credit. This target requires an authenticated Railway workspace and a billing-enabled Hobby plan. No account was available in the current desktop session, so no cloud resource has been created.
+**Selected target: Render Free** for a temporary public demo, as requested. The checked-in Blueprint creates a free web service, PostgreSQL, and Key Value in Singapore. The API process starts one Celery worker alongside Uvicorn because Render has no free background-worker service. This is demo-only: the web service sleeps after 15 idle minutes, the free database expires after 30 days and has no backups, free Key Value is in-memory, and the SQLite ledger is on ephemeral storage. A restart or redeploy can reset the accounting ledger and queued work. Do not use this deployment for real payroll or durable records. The Blueprint keeps all credentials in Render's secret settings and targets the current `main` branch. No Render account is connected in this workspace, so no public service has been created yet.
 
 **Release status:** local implementation is prepared, but this is not a live release yet. No public URL, live smoke output, live ledger check output, or phone verification exists until the hosting account is connected.
 
-Sources: [Render free service limits](https://render.com/docs/free), [Railway pricing](https://railway.com/pricing), [Railway usage billing](https://docs.railway.com/pricing/understanding-your-bill), [Railway Serverless behavior](https://docs.railway.com/deployments/serverless), [Neon Free plan](https://neon.com/blog/neon-free-plan-1-gb-per-project?a=d1d838a4-ed12-4a55-948f-01079b60dd68), [Neon scale-to-zero](https://neon.com/platforms).
+Sources: [Render free service limits](https://render.com/docs/free), [Render service behavior and ephemeral storage](https://render.com/docs/faq), [Render Blueprint reference](https://render.com/docs/blueprint-spec), [Render free plan pricing](https://render.com/pricing).
 
-## Railway setup
+## Render setup
 
-Connect the repository `https://github.com/Nayan0223/Ledgerforge` to Railway and select the release commit after the Day 17 changes are committed. The existing `v1.0.0-rc1` tag points to the earlier Day 16 commit, so deploying that tag would omit this UI and the production seed safeguards. Do not move the existing tag; cut a new candidate tag after review.
+Connect `https://github.com/Nayan0223/Ledgerforge` to Render and create a Blueprint from `render.yaml` on `main`. The existing `v1.0.0-rc1` tag points to commit `4369631`, before the Day 17 UI and later Day 18 changes. Deploying that tag would omit those updates, so keep the historical tag unchanged and deploy the current branch revision.
 
-Create PostgreSQL and Redis services in Railway, and set these variables on the app service:
+The Blueprint provisions PostgreSQL and Redis-compatible Key Value. Render generates `SECRET_KEY` and reads the database/queue connection strings from the provisioned services. In the Blueprint setup form, supply unique values for the three `SEED_*_PASSWORD` prompts. Do not use the demo passwords from `.env.example`.
+
+The app runs `python -m scripts.start_web_and_worker`; that command runs migrations and seeds the database before starting one worker and the API. `LEDGER_DB_PATH` points to `/tmp/ledgerforge_ledger.db`, which is ephemeral by design on this free plan. Keep one instance. Render exposes its assigned port through `PORT`; the startup script uses it. Render checks `/health` before routing requests.
+
+Once the Blueprint has deployed, copy the public `onrender.com` URL into the smoke command below and run it from a machine with the admin credentials in shell environment variables:
 
 ```text
 APP_ENV=production
 COOKIE_SECURE=true
-DATABASE_URL=<Railway PostgreSQL private connection URL>
-REDIS_URL=<Railway Redis private connection URL>
-SECRET_KEY=<long random value from the Railway secret manager>
-SEED_ADMIN_USERNAME=<chosen admin login>
-SEED_ADMIN_PASSWORD=<unique password from the Railway secret manager>
-SEED_HR_USERNAME=<chosen HR login>
-SEED_HR_PASSWORD=<unique password from the Railway secret manager>
-SEED_EMPLOYEE_USERNAME=<chosen employee login>
-SEED_EMPLOYEE_PASSWORD=<unique password from the Railway secret manager>
-DATA_DIR=data/csv
-PAYROLL_DATA_DIR=data/csv
-INVOICE_DATA_DIR=data/csv
-LEDGER_DB_PATH=/var/lib/ledgerforge/ledgerforge_ledger.db
-PAYROLL_CSV_CACHE=true
+DATABASE_URL=<provided by the Render PostgreSQL service>
+REDIS_URL=<provided by the Render Key Value service>
+SECRET_KEY=<generated by Render>
+SEED_ADMIN_PASSWORD=<enter a unique secret during Blueprint setup>
+SEED_HR_PASSWORD=<enter a unique secret during Blueprint setup>
+SEED_EMPLOYEE_PASSWORD=<enter a unique secret during Blueprint setup>
+LEDGER_DB_PATH=/tmp/ledgerforge_ledger.db
 ```
 
-Attach a persistent volume at `/var/lib/ledgerforge`. Use `python -m scripts.start_web_and_worker` as the app start command. It runs migrations and the idempotent seed before starting the web API and one Celery worker in the same container, so both processes use the same SQLite ledger volume. Keep one app replica until the accounting ledger is moved to a shared transactional database. Deploy only after checking that the hosted service accepts writes at the volume mount path.
-
-Do not configure `POSTGRES_PASSWORD` in the API source or image; use Railway's private database URL as a managed secret. The production loader refuses to seed unless the admin, HR, employee passwords, and `SECRET_KEY` are present. Local `.env.example` demo values are not production credentials.
+The production loader refuses to seed unless all three seed passwords and `SECRET_KEY` are present. The Render Blueprint prompts for the seed passwords and generates the signing key. No database or queue credentials are written to the repository.
 
 ## Smoke test and live ledger check
 

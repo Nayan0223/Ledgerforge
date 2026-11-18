@@ -1,0 +1,64 @@
+services:
+  - type: web
+    name: ledgerforge-api
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    dockerCommand: python -m scripts.start_web_and_worker
+    healthCheckPath: /health
+    maxShutdownDelaySeconds: 120
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: ledgerforge-db
+          property: connectionString
+      - key: REDIS_URL
+        fromService:
+          name: ledgerforge-queue
+          type: keyvalue
+          property: connectionString
+      - key: SECRET_KEY
+        generateValue: true
+      - key: SEED_ADMIN_USERNAME
+        value: admin@zenithnova.com
+      - key: SEED_ADMIN_PASSWORD
+        sync: false
+      - key: SEED_HR_USERNAME
+        value: hr@zenithnova.com
+      - key: SEED_HR_PASSWORD
+        sync: false
+      - key: SEED_EMPLOYEE_USERNAME
+        value: employee@zenithnova.com
+      - key: SEED_EMPLOYEE_PASSWORD
+        sync: false
+      - key: DATA_DIR
+        value: data/csv
+      - key: PAYROLL_DATA_DIR
+        value: data/csv
+      - key: INVOICE_DATA_DIR
+        value: data/csv
+      - key: LEDGER_DB_PATH
+        value: /tmp/ledgerforge_ledger.db
+      - key: PAYROLL_CSV_CACHE
+        value: "true"
+
+  - type: keyvalue
+    name: ledgerforge-queue
+    region: singapore
+    plan: free
+    ipAllowList: []
+    persistenceMode: off
+
+databases:
+  - name: ledgerforge-db
+    region: singapore
+    plan: free
+    databaseName: ledgerforge
+    user: ledgerforge
