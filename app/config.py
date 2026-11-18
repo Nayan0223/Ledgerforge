@@ -1,4 +1,6 @@
 from datetime import date
+
+from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -15,6 +17,18 @@ class Settings(BaseSettings):
     app_env: str = "development"
     payroll_csv_cache: bool = True
     demo_today: date = date(2026, 9, 30)
+
+    @field_validator("database_url")
+    @classmethod
+    def _use_psycopg2(cls, value: str) -> str:
+        # Managed hosts (Render, Heroku) hand out bare "postgresql://" URLs.
+        # SQLAlchemy 2.1 resolves those to the psycopg (v3) driver, but this
+        # project ships psycopg2, so pin the driver explicitly.
+        if value.startswith("postgres://"):
+            value = "postgresql://" + value[len("postgres://"):]
+        if value.startswith("postgresql://"):
+            value = "postgresql+psycopg2://" + value[len("postgresql://"):]
+        return value
 
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
