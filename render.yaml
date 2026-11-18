@@ -8,7 +8,6 @@ services:
     dockerContext: .
     dockerCommand: python -m scripts.start_web_and_worker
     healthCheckPath: /health
-    maxShutdownDelaySeconds: 120
     autoDeployTrigger: checksPass
     envVars:
       - key: APP_ENV
