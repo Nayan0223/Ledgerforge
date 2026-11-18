@@ -63,5 +63,5 @@ def test_payroll_history_job_endpoints_show_queue_and_progress(monkeypatch):
 
 
 def test_unversioned_api_is_not_exposed():
-    assert client.get("/health").status_code == 404
+    assert client.get("/health").status_code == 200
     assert client.get("/departments").status_code == 404

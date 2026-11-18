@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, status
+from fastapi import APIRouter, Depends, Query, status
 from sqlalchemy.orm import Session
 
 from app.database import get_db
@@ -8,6 +8,7 @@ from app.schemas import (
     PayrollRunOut,
     PayrollRunPay,
     PayrollRunReverse,
+    PageOut,
 )
 from app.services import payroll_service
 
@@ -20,9 +21,9 @@ def create_payroll_run(data: PayrollRunCreate, db: Session = Depends(get_db)):
     return payroll_service.create_run(db, data)
 
 
-@router.get("", response_model=list[PayrollRunOut])
-def list_payroll_runs(db: Session = Depends(get_db)):
-    return payroll_service.list_runs(db)
+@router.get("", response_model=PageOut[PayrollRunOut])
+def list_payroll_runs(page: int = Query(1, ge=1), size: int = Query(20, ge=1, le=100), db: Session = Depends(get_db)):
+    return payroll_service.list_runs(db, page, size)
 
 
 @router.get("/reconciliation")

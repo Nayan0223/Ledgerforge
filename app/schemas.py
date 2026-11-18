@@ -1,8 +1,18 @@
 from datetime import date, datetime, time
 from decimal import Decimal
-from typing import Literal
+from typing import Generic, Literal, TypeVar
 
 from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator
+
+PageItem = TypeVar("PageItem")
+
+
+class PageOut(BaseModel, Generic[PageItem]):
+    items: list[PageItem]
+    total: int
+    page: int
+    size: int
+    pages: int
 
 
 class LoginRequest(BaseModel):
@@ -61,6 +71,10 @@ class StatutoryReportOut(BaseModel):
     run_id: str
     run_status: str
     employees: list[StatutoryEmployeeRow]
+    employees_total: int
+    page: int
+    size: int
+    pages: int
     totals: StatutoryTotals
 
 

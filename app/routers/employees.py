@@ -3,7 +3,7 @@ from fastapi import APIRouter, Depends, Query, status
 from sqlalchemy.orm import Session
 
 from app.database import get_db
-from app.schemas import EmployeeCreate, EmployeeListOut, EmployeeOut, EmployeeUpdate
+from app.schemas import EmployeeCreate, EmployeeListOut, EmployeeOut, EmployeeUpdate, PageOut
 from app.services import employee_service
 from app.security import Principal, require_employee_or_staff, require_roles
 
@@ -69,11 +69,13 @@ def delete_employee(
     return employee_service.soft_delete_employee(db=db, employee_id=employee_id, exit_date=exit_date)
 
 
-@router.get("/{employee_id}/team", response_model=list[EmployeeOut], summary="Get manager's team")
+@router.get("/{employee_id}/team", response_model=PageOut[EmployeeOut], summary="Get manager's team")
 def get_team(
     employee_id: str,
     include_inactive: bool = Query(False, description="Whether to include resigned/inactive former reports"),
+    page: int = Query(1, ge=1),
+    size: int = Query(20, ge=1, le=100),
     db: Session = Depends(get_db),
     _principal: Principal = Depends(require_roles("admin", "hr")),
 ):
-    return employee_service.get_employee_team(db=db, employee_id=employee_id, include_inactive=include_inactive)
+    return employee_service.get_employee_team(db=db, employee_id=employee_id, include_inactive=include_inactive, page=page, size=size)

@@ -53,8 +53,9 @@ def test_salary_decimal_precision():
 def test_salary_revisions_history():
     response = client.get("/api/v1/employees/EMP0001/salary/revisions")
     assert response.status_code == 200
-    revisions = response.json()
-    assert isinstance(revisions, list)
+    result = response.json()
+    revisions = result["items"]
+    assert result["total"] >= 1
     assert len(revisions) >= 1
 
     rev = revisions[0]

@@ -13,6 +13,7 @@ from sqlalchemy.orm import Session, joinedload
 from app.config import settings
 from app.models import Department, Expense, Vendor
 from app.schemas import ExpenseCreate, ExpensePayment, VendorCreate
+from app.pagination import page_query
 
 
 ZERO = Decimal("0.00")
@@ -151,8 +152,8 @@ def create_vendor(db: Session, data: VendorCreate) -> Vendor:
     return vendor
 
 
-def list_vendors(db: Session) -> list[Vendor]:
-    return db.query(Vendor).order_by(Vendor.vendor_name).all()
+def list_vendors(db: Session, page: int = 1, size: int = 50) -> dict:
+    return page_query(db.query(Vendor).order_by(Vendor.vendor_name), page, size)
 
 
 def get_vendor(db: Session, vendor_id: str) -> Vendor:
@@ -197,13 +198,13 @@ def create_expense(db: Session, data: ExpenseCreate) -> Expense:
     return expense
 
 
-def list_expenses(db: Session, status_filter: str | None = None, vendor_id: str | None = None) -> list[Expense]:
+def list_expenses(db: Session, status_filter: str | None = None, vendor_id: str | None = None, page: int = 1, size: int = 20) -> dict:
     query = db.query(Expense).options(joinedload(Expense.vendor))
     if status_filter:
         query = query.filter(Expense.status == status_filter)
     if vendor_id:
         query = query.filter(Expense.vendor_id == vendor_id)
-    return query.order_by(Expense.expense_date.desc(), Expense.bill_reference).all()
+    return page_query(query.order_by(Expense.expense_date.desc(), Expense.bill_reference), page, size)
 
 
 def get_expense(db: Session, expense_id: str) -> Expense:

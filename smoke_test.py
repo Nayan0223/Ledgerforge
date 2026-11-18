@@ -34,6 +34,11 @@ def main() -> int:
         assert "swagger-ui" in docs.text.lower(), "API docs page did not render"
         print("PASS /docs is reachable")
 
+        health = client.get("/health")
+        health.raise_for_status()
+        assert health.json().get("database") == "ok", "database health check is not ok"
+        print("PASS /health checks the database")
+
         response = client.post("/api/v1/auth/login", json={"username": username, "password": password})
         response.raise_for_status()
         token = response.json()["access_token"]
@@ -49,7 +54,7 @@ def main() -> int:
         end = date(year, month, calendar.monthrange(year, month)[1])
         runs_response = client.get("/api/v1/payroll-runs")
         runs_response.raise_for_status()
-        run = next((item for item in runs_response.json() if item["period_start"] == start.isoformat()), None)
+        run = next((item for item in runs_response.json()["items"] if item["period_start"] == start.isoformat()), None)
         if run is None:
             created = client.post("/api/v1/payroll-runs", json={
                 "period_start": start.isoformat(),

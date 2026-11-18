@@ -55,7 +55,7 @@ def test_leave_day_count_skips_weekends_and_holiday_and_debits_balance():
     assert decided.status_code == 200
 
     balances = client.get("/api/v1/employees/EMP0002/leave-balances?year=2026")
-    casual = next(row for row in balances.json() if row["leave_type_id"] == "LT_CL")
+    casual = next(row for row in balances.json()["items"] if row["leave_type_id"] == "LT_CL")
     assert Decimal(casual["approved_days"]) == Decimal("2.00")
     assert Decimal(casual["available_days"]) == Decimal("10.00")
 

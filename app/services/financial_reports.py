@@ -2,6 +2,7 @@ import sqlite3
 from collections import defaultdict
 from datetime import date
 from decimal import Decimal, ROUND_HALF_UP
+from functools import lru_cache
 from pathlib import Path
 from urllib.parse import quote
 
@@ -97,6 +98,21 @@ def _signed_normal_balance(debits: Decimal, credits: Decimal, normal_balance: st
 def trial_balance(db_path: str | Path, start_date: date, end_date: date) -> dict:
     if start_date > end_date:
         raise ValueError("start_date must be on or before end_date")
+    path = Path(db_path).resolve()
+    stat = path.stat()
+    return _cached_trial_balance(str(path), stat.st_mtime_ns, stat.st_size, start_date, end_date)
+
+
+@lru_cache(maxsize=64)
+def _cached_trial_balance(
+    db_path: str,
+    modified_ns: int,
+    size_bytes: int,
+    start_date: date,
+    end_date: date,
+) -> dict:
+    # The file fingerprint invalidates cached results after any ledger write.
+    del modified_ns, size_bytes
     with connect_ledger(db_path) as connection:
         accounts, _ = _load_chart(connection)
         activity = _activity(connection, end_date, start_date)

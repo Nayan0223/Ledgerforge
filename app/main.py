@@ -1,6 +1,14 @@
-from fastapi import Depends, FastAPI
+import time
+from uuid import uuid4
+
+from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.responses import RedirectResponse
+from sqlalchemy import text
+from sqlalchemy.exc import SQLAlchemyError
+from sqlalchemy.orm import Session
 from .routers import auth, departments, employees, expenses, financial_reports, invoices, payroll_history, payroll_runs, payslips, salary, statutory_reports, tax_rules, time_tracking, ui
+from .database import get_db
+from .observability import get_request_logger
 from .security import require_authenticated, require_roles
 
 API_V1_PREFIX = "/api/v1"
@@ -14,10 +22,50 @@ app = FastAPI(
     redoc_url=None,
     openapi_url=f"{API_V1_PREFIX}/openapi.json",
 )
+request_logger = get_request_logger()
+
+
+@app.middleware("http")
+async def structured_request_log(request: Request, call_next):
+    started = time.perf_counter()
+    request_id = request.headers.get("x-request-id", "")[:80] or str(uuid4())
+    status_code = 500
+    try:
+        response = await call_next(request)
+        status_code = response.status_code
+        response.headers["X-Request-ID"] = request_id
+        return response
+    finally:
+        request_logger.info(
+            "http_request",
+            extra={
+                "event": "http_request",
+                "request_id": request_id,
+                "method": request.method,
+                "path": request.url.path,
+                "status_code": status_code,
+                "duration_ms": round((time.perf_counter() - started) * 1000, 3),
+            },
+        )
+
+
+def _check_database(db: Session) -> None:
+    try:
+        db.execute(text("SELECT 1"))
+    except SQLAlchemyError as exc:
+        db.rollback()
+        raise HTTPException(status_code=503, detail="Database health check failed") from exc
+
+
+@app.get("/health", tags=["system"], include_in_schema=False)
+def public_health(db: Session = Depends(get_db)):
+    _check_database(db)
+    return {"status": "ok", "database": "ok"}
 
 
 @app.get(f"{API_V1_PREFIX}/health", tags=["system"], dependencies=[Depends(require_authenticated)])
-def health():
+def health(db: Session = Depends(get_db)):
+    _check_database(db)
     return {"status": "ok", "service": "ledgerforge"}
 
 

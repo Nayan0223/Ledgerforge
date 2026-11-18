@@ -4,7 +4,7 @@ from sqlalchemy.orm import Session
 
 from app.config import settings
 from app.database import get_db
-from app.schemas import SalaryRevisionCreate, SalaryRevisionOut, SalaryStructureOut
+from app.schemas import PageOut, SalaryRevisionCreate, SalaryRevisionOut, SalaryStructureOut
 from app.services import salary_service
 from app.security import Principal, require_employee_or_staff, require_roles
 
@@ -23,14 +23,16 @@ def get_salary_structure(
     return salary_service.get_structure(employee_id=employee_id, as_of=target_date, db=db)
 
 
-@router.get("/revisions", response_model=list[SalaryRevisionOut], summary="Get salary revision history")
+@router.get("/revisions", response_model=PageOut[SalaryRevisionOut], summary="Get salary revision history")
 def list_salary_revisions(
     employee_id: str,
+    page: int = Query(1, ge=1),
+    size: int = Query(20, ge=1, le=100),
     db: Session = Depends(get_db),
     principal: Principal = Depends(require_roles("admin", "hr", "employee")),
 ):
     require_employee_or_staff(employee_id, principal)
-    return salary_service.get_revisions(employee_id=employee_id, db=db)
+    return salary_service.get_revisions(employee_id=employee_id, db=db, page=page, size=size)
 
 
 @router.post("/revisions", response_model=SalaryRevisionOut, status_code=status.HTTP_201_CREATED, summary="Revise employee salary")

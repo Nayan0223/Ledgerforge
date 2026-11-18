@@ -52,6 +52,12 @@ services:
       - "8000:8000"
     volumes:
       - ledger_data:/var/lib/ledgerforge
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
     depends_on:
       seed:
         condition: service_completed_successfully

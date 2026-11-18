@@ -5,6 +5,7 @@ from fastapi import HTTPException
 
 from app.models import Employee, SalaryComponent, SalaryRevision, SalaryStructure
 from app.schemas import SalaryComponentAmount, SalaryStructureOut, SalaryRevisionCreate
+from app.pagination import page_query
 
 
 def get_structure(employee_id: str, as_of: date, db: Session) -> SalaryStructureOut:
@@ -56,17 +57,17 @@ def get_structure(employee_id: str, as_of: date, db: Session) -> SalaryStructure
     )
 
 
-def get_revisions(employee_id: str, db: Session) -> list[SalaryRevision]:
+def get_revisions(employee_id: str, db: Session, page: int = 1, size: int = 20) -> dict:
     emp = db.get(Employee, employee_id)
     if not emp:
         raise HTTPException(status_code=404, detail=f"Employee '{employee_id}' not found")
 
-    return (
+    query = (
         db.query(SalaryRevision)
         .filter(SalaryRevision.employee_id == employee_id)
         .order_by(SalaryRevision.effective_date.desc(), SalaryRevision.created_at.desc())
-        .all()
     )
+    return page_query(query, page, size)
 
 
 def revise_salary(

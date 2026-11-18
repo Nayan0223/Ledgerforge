@@ -175,9 +175,9 @@ def test_get_team_direct_reports():
     response = client.get("/api/v1/employees/EMP0001/team")
     assert response.status_code == 200
     team = response.json()
-    assert isinstance(team, list)
-    assert len(team) > 0
-    for report in team:
+    assert team["total"] > 0
+    assert len(team["items"]) > 0
+    for report in team["items"]:
         assert report["manager_id"] == "EMP0001"
 
 

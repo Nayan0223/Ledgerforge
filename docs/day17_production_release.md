@@ -38,6 +38,7 @@ DATA_DIR=data/csv
 PAYROLL_DATA_DIR=data/csv
 INVOICE_DATA_DIR=data/csv
 LEDGER_DB_PATH=/var/lib/ledgerforge/ledgerforge_ledger.db
+PAYROLL_CSV_CACHE=true
 ```
 
 Attach a persistent volume at `/var/lib/ledgerforge`. Use `python -m scripts.start_web_and_worker` as the app start command. It runs migrations and the idempotent seed before starting the web API and one Celery worker in the same container, so both processes use the same SQLite ledger volume. Keep one app replica until the accounting ledger is moved to a shared transactional database. Deploy only after checking that the hosted service accepts writes at the volume mount path.

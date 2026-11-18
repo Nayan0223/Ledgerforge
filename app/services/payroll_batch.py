@@ -3,8 +3,10 @@ import csv
 from collections import defaultdict
 from datetime import date
 from decimal import Decimal
+from functools import lru_cache
 from pathlib import Path
 
+from app.config import settings
 from app.services.payroll_engine import (
     ZERO,
     calculate_festival_bonus,
@@ -15,9 +17,20 @@ from app.services.payroll_engine import (
 )
 
 
-def read_rows(path: Path) -> list[dict[str, str]]:
-    with path.open(newline="", encoding="utf-8-sig") as source:
+@lru_cache(maxsize=64)
+def _read_rows_cached(path: str, modified_ns: int, size_bytes: int) -> list[dict[str, str]]:
+    del modified_ns, size_bytes  # Included in the cache key to invalidate edited input files.
+    with Path(path).open(newline="", encoding="utf-8-sig") as source:
         return list(csv.DictReader(source))
+
+
+def read_rows(path: Path) -> list[dict[str, str]]:
+    resolved = path.resolve()
+    if not settings.payroll_csv_cache:
+        with resolved.open(newline="", encoding="utf-8-sig") as source:
+            return list(csv.DictReader(source))
+    stat = resolved.stat()
+    return _read_rows_cached(str(resolved), stat.st_mtime_ns, stat.st_size)
 
 
 def decimal(value: str | int | Decimal) -> Decimal:

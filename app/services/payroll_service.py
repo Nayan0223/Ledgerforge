@@ -13,6 +13,7 @@ from sqlalchemy.orm import Session, joinedload
 from app.config import settings
 from app.models import PayrollRun, PayrollRunItem
 from app.schemas import PayrollRunCreate
+from app.pagination import page_query
 
 
 ZERO = Decimal("0.00")
@@ -75,8 +76,9 @@ def get_run(db: Session, run_id: str) -> PayrollRun:
     return run
 
 
-def list_runs(db: Session) -> list[PayrollRun]:
-    return db.query(PayrollRun).order_by(PayrollRun.period_start.desc()).all()
+def list_runs(db: Session, page: int = 1, size: int = 20) -> dict:
+    query = db.query(PayrollRun).order_by(PayrollRun.period_start.desc())
+    return page_query(query, page, size)
 
 
 def create_run(db: Session, data: PayrollRunCreate) -> PayrollRun:

@@ -8,6 +8,7 @@ from sqlalchemy.orm import Session
 
 from app.models import AttendanceRecord, Employee, Holiday, LeaveBalance, LeaveRequest, LeaveType, Shift
 from app.schemas import AttendanceCreate, LeaveDecision, LeaveRequestCreate, LeaveTypeCreate, ShiftCreate
+from app.pagination import page_query
 
 
 def create_shift(db: Session, data: ShiftCreate) -> Shift:
@@ -24,8 +25,9 @@ def create_shift(db: Session, data: ShiftCreate) -> Shift:
     return shift
 
 
-def list_shifts(db: Session) -> list[Shift]:
-    return db.query(Shift).filter(Shift.is_active.is_(True)).order_by(Shift.shift_name).all()
+def list_shifts(db: Session, page: int = 1, size: int = 50) -> dict:
+    query = db.query(Shift).filter(Shift.is_active.is_(True)).order_by(Shift.shift_name)
+    return page_query(query, page, size)
 
 
 def create_attendance(db: Session, employee_id: str, data: AttendanceCreate) -> AttendanceRecord:
@@ -65,18 +67,19 @@ def create_attendance(db: Session, employee_id: str, data: AttendanceCreate) -> 
     return record
 
 
-def list_attendance(db: Session, employee_id: str, start_date: date, end_date: date) -> list[AttendanceRecord]:
+def list_attendance(db: Session, employee_id: str, start_date: date, end_date: date, page: int = 1, size: int = 50) -> dict:
     if not db.get(Employee, employee_id):
         raise HTTPException(status_code=404, detail=f"Employee '{employee_id}' not found")
     if start_date > end_date:
         raise HTTPException(status_code=422, detail="start_date must be on or before end_date")
-    return (
+    query = (
         db.query(AttendanceRecord)
         .filter(AttendanceRecord.employee_id == employee_id,
                 AttendanceRecord.attendance_date >= start_date,
                 AttendanceRecord.attendance_date <= end_date)
-        .order_by(AttendanceRecord.attendance_date).all()
+        .order_by(AttendanceRecord.attendance_date)
     )
+    return page_query(query, page, size)
 
 
 def _holiday_dates(db: Session, state: str, start_date: date, end_date: date) -> set[date]:
@@ -119,8 +122,9 @@ def create_leave_type(db: Session, data: LeaveTypeCreate) -> LeaveType:
     return leave_type
 
 
-def list_leave_types(db: Session) -> list[LeaveType]:
-    return db.query(LeaveType).filter(LeaveType.is_active.is_(True)).order_by(LeaveType.code).all()
+def list_leave_types(db: Session, page: int = 1, size: int = 50) -> dict:
+    query = db.query(LeaveType).filter(LeaveType.is_active.is_(True)).order_by(LeaveType.code)
+    return page_query(query, page, size)
 
 
 def _requested_leave_days(db: Session, employee: Employee, data: LeaveRequestCreate) -> Decimal:
@@ -173,7 +177,7 @@ def create_leave_request(db: Session, employee_id: str, data: LeaveRequestCreate
     return request
 
 
-def list_leave_requests(db: Session, employee_id: str, start_date: date | None = None, end_date: date | None = None) -> list[LeaveRequest]:
+def list_leave_requests(db: Session, employee_id: str, start_date: date | None = None, end_date: date | None = None, page: int = 1, size: int = 20) -> dict:
     if not db.get(Employee, employee_id):
         raise HTTPException(status_code=404, detail=f"Employee '{employee_id}' not found")
     query = db.query(LeaveRequest).filter(LeaveRequest.employee_id == employee_id)
@@ -181,7 +185,7 @@ def list_leave_requests(db: Session, employee_id: str, start_date: date | None =
         query = query.filter(LeaveRequest.end_date >= start_date)
     if end_date:
         query = query.filter(LeaveRequest.start_date <= end_date)
-    return query.order_by(LeaveRequest.start_date.desc()).all()
+    return page_query(query.order_by(LeaveRequest.start_date.desc()), page, size)
 
 
 def _get_or_create_balance(db: Session, employee: Employee, leave_type: LeaveType, year: int) -> LeaveBalance:
@@ -211,7 +215,8 @@ def leave_balances(db: Session, employee_id: str, year: int) -> list[dict]:
     if not employee:
         raise HTTPException(status_code=404, detail=f"Employee '{employee_id}' not found")
     output = []
-    for leave_type in list_leave_types(db):
+    leave_types = db.query(LeaveType).filter(LeaveType.is_active.is_(True)).order_by(LeaveType.code).all()
+    for leave_type in leave_types:
         balance = _get_or_create_balance(db, employee, leave_type, year)
         pending = db.query(LeaveRequest).filter(
             LeaveRequest.employee_id == employee_id,

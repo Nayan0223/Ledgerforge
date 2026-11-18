@@ -1,12 +1,14 @@
 import argparse
 import csv
 from datetime import date
+from functools import lru_cache
 from pathlib import Path
 from typing import Callable
 
 from app.config import settings
 from app.database import Base, SessionLocal, engine
 from app.schemas import PayrollRunApprove, PayrollRunCreate
+from app.models import PayrollRun
 from app.services.payroll_service import approve_run, create_run, pay_run, process_run
 
 
@@ -23,13 +25,21 @@ def process_all(data_dir: Path, progress_callback: Callable[[int, int, str], Non
         for index, source in enumerate(runs, start=1):
             if progress_callback:
                 progress_callback(index - 1, len(runs), source["run_id"])
-            run = create_run(db, PayrollRunCreate(
-                period_start=date.fromisoformat(source["period_start"]),
-                period_end=date.fromisoformat(source["period_end"]),
-                pay_date=date.fromisoformat(source["pay_date"]) if source.get("pay_date") else None,
-                run_by=source["run_by"],
-                idempotency_key=source["idempotency_key"],
-            ))
+            period_start = date.fromisoformat(source["period_start"])
+            period_end = date.fromisoformat(source["period_end"])
+            # A run may have been started manually or by a smoke test. Reuse it
+            # by its unique period so the history job can resume safely.
+            run = db.query(PayrollRun).filter_by(
+                period_start=period_start, period_end=period_end
+            ).first()
+            if run is None:
+                run = create_run(db, PayrollRunCreate(
+                    period_start=period_start,
+                    period_end=period_end,
+                    pay_date=date.fromisoformat(source["pay_date"]) if source.get("pay_date") else None,
+                    run_by=source["run_by"],
+                    idempotency_key=source["idempotency_key"],
+                ))
             run = process_run(db, run.run_id)
             run = approve_run(db, run.run_id, source["approved_by"])
             if source["status"] == "PAID":

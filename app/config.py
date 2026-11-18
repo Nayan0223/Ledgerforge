@@ -13,6 +13,7 @@ class Settings(BaseSettings):
     secret_key: str = ""
     cookie_secure: bool = False
     app_env: str = "development"
+    payroll_csv_cache: bool = True
     demo_today: date = date(2026, 9, 30)
 
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")

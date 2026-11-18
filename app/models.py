@@ -88,6 +88,7 @@ class Employee(Base):
     __tablename__ = "employees"
     __table_args__ = (
         Index("ix_employees_department_id", "department_id"),
+        Index("ix_employees_department_active_employee", "department_id", "is_active", "employee_id"),
         Index("ix_employees_manager_id", "manager_id"),
         Index("ix_employees_full_name", "full_name"),
         Index("ix_employees_employment_status", "employment_status"),

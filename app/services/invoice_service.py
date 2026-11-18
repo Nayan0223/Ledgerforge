@@ -6,11 +6,13 @@ from pathlib import Path
 from uuid import uuid4
 
 from fastapi import HTTPException
+from sqlalchemy import case
 from sqlalchemy.orm import Session, joinedload
 
 from app.config import settings
 from app.models import Client, Invoice, InvoiceItem, InvoicePayment
 from app.schemas import ClientCreate, InvoiceCreate, InvoicePaymentCreate
+from app.pagination import page_query
 
 
 ZERO = Decimal("0.00")
@@ -165,8 +167,8 @@ def create_client(db: Session, data: ClientCreate) -> Client:
     return client
 
 
-def list_clients(db: Session) -> list[Client]:
-    return db.query(Client).order_by(Client.client_name).all()
+def list_clients(db: Session, page: int = 1, size: int = 50) -> dict:
+    return page_query(db.query(Client).order_by(Client.client_name), page, size)
 
 
 def get_client(db: Session, client_id: str) -> Client:
@@ -246,12 +248,25 @@ def get_invoice(db: Session, invoice_id: str, as_of: date | None = None) -> Invo
     return invoice
 
 
-def list_invoices(db: Session, client_id: str | None, status_filter: str | None, as_of: date | None = None) -> list[Invoice]:
+def list_invoices(
+    db: Session, client_id: str | None, status_filter: str | None, as_of: date | None = None,
+    page: int = 1, size: int = 20,
+) -> dict:
     query = db.query(Invoice).options(joinedload(Invoice.items), joinedload(Invoice.payments))
     if client_id:
         query = query.filter(Invoice.client_id == client_id)
-    invoices = query.order_by(Invoice.invoice_date.desc(), Invoice.invoice_number).all()
     today = as_of or date.today()
+    if status_filter:
+        computed_status = case(
+            (Invoice.status.in_(("DRAFT", "CANCELLED")), Invoice.status),
+            (Invoice.balance_due <= ZERO, "PAID"),
+            (Invoice.due_date < today, "OVERDUE"),
+            (Invoice.amount_paid > ZERO, "PART_PAID"),
+            else_="SENT",
+        )
+        query = query.filter(computed_status == status_filter)
+    result = page_query(query.order_by(Invoice.invoice_date.desc(), Invoice.invoice_number), page, size)
+    invoices = result["items"]
     changed = False
     for invoice in invoices:
         updated_status = invoice_status(invoice, today)
@@ -260,7 +275,7 @@ def list_invoices(db: Session, client_id: str | None, status_filter: str | None,
             changed = True
     if changed:
         db.commit()
-    return [invoice for invoice in invoices if status_filter is None or invoice.status == status_filter]
+    return result
 
 
 def send_invoice(db: Session, invoice_id: str, as_of: date | None = None) -> Invoice:

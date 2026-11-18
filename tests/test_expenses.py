@@ -133,7 +133,7 @@ def test_likely_duplicate_detector_flags_matching_vendor_date_amount_and_descrip
     expected = {first["expense_id"], second["expense_id"]}
     assert any(
         {row["expense_id"], row["possible_duplicate_of"]} == expected
-        for row in response.json()
+        for row in response.json()["items"]
     )
 
 

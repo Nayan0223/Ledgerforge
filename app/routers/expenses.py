@@ -11,8 +11,10 @@ from app.schemas import (
     VendorCreate,
     VendorOut,
     VendorSpendOut,
+    PageOut,
 )
 from app.services import expense_service
+from app.pagination import page_values
 
 
 router = APIRouter(tags=["spending"])
@@ -23,9 +25,9 @@ def create_vendor(data: VendorCreate, db: Session = Depends(get_db)):
     return expense_service.create_vendor(db, data)
 
 
-@router.get("/vendors", response_model=list[VendorOut])
-def list_vendors(db: Session = Depends(get_db)):
-    return expense_service.list_vendors(db)
+@router.get("/vendors", response_model=PageOut[VendorOut])
+def list_vendors(page: int = Query(1, ge=1), size: int = Query(50, ge=1, le=100), db: Session = Depends(get_db)):
+    return expense_service.list_vendors(db, page, size)
 
 
 @router.post("/expenses", response_model=ExpenseOut, status_code=status.HTTP_201_CREATED)
@@ -33,28 +35,34 @@ def create_expense(data: ExpenseCreate, db: Session = Depends(get_db)):
     return expense_service.create_expense(db, data)
 
 
-@router.get("/expenses", response_model=list[ExpenseOut])
+@router.get("/expenses", response_model=PageOut[ExpenseOut])
 def list_expenses(
     status_filter: str | None = Query(None, alias="status", pattern="^(SUBMITTED|APPROVED|PAID)$"),
     vendor_id: str | None = Query(None),
+    page: int = Query(1, ge=1),
+    size: int = Query(20, ge=1, le=100),
     db: Session = Depends(get_db),
 ):
-    return expense_service.list_expenses(db, status_filter, vendor_id)
+    return expense_service.list_expenses(db, status_filter, vendor_id, page, size)
 
 
-@router.get("/expenses/duplicates")
-def likely_duplicate_expenses(db: Session = Depends(get_db)):
-    return expense_service.find_likely_duplicates(db)
+@router.get("/expenses/duplicates", response_model=PageOut[dict])
+def likely_duplicate_expenses(
+    page: int = Query(1, ge=1),
+    size: int = Query(20, ge=1, le=100),
+    db: Session = Depends(get_db),
+):
+    return page_values(expense_service.find_likely_duplicates(db), page, size)
 
 
-@router.get("/expenses/monthly-comparison", response_model=list[MonthlySpendComparisonOut])
-def monthly_comparison(db: Session = Depends(get_db)):
-    return expense_service.monthly_csv_comparison(db)
+@router.get("/expenses/monthly-comparison", response_model=PageOut[MonthlySpendComparisonOut])
+def monthly_comparison(page: int = Query(1, ge=1), size: int = Query(20, ge=1, le=100), db: Session = Depends(get_db)):
+    return page_values(expense_service.monthly_csv_comparison(db), page, size)
 
 
-@router.get("/expenses/vendor-spend", response_model=list[VendorSpendOut])
-def vendor_spend(db: Session = Depends(get_db)):
-    return expense_service.vendor_spend_report(db)
+@router.get("/expenses/vendor-spend", response_model=PageOut[VendorSpendOut])
+def vendor_spend(page: int = Query(1, ge=1), size: int = Query(20, ge=1, le=100), db: Session = Depends(get_db)):
+    return page_values(expense_service.vendor_spend_report(db), page, size)
 
 
 @router.post("/expenses/{expense_id}/approve", response_model=ExpenseOut)

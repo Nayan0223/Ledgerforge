@@ -6,6 +6,7 @@ from fastapi import HTTPException
 
 from app.models import Employee, Department, Role
 from app.schemas import EmployeeCreate, EmployeeUpdate, EmployeeListOut, EmployeeOut
+from app.pagination import page_query
 
 
 def _validate_manager_assignment(
@@ -191,11 +192,11 @@ def soft_delete_employee(db: Session, employee_id: str, exit_date: date | None =
     return emp
 
 
-def get_employee_team(db: Session, employee_id: str, include_inactive: bool = False) -> list[Employee]:
+def get_employee_team(db: Session, employee_id: str, include_inactive: bool = False, page: int = 1, size: int = 20) -> dict:
     get_employee(db, employee_id)
 
     query = db.query(Employee).filter(Employee.manager_id == employee_id)
     if not include_inactive:
         query = query.filter(Employee.is_active == True)
 
-    return query.order_by(Employee.full_name).all()
+    return page_query(query.order_by(Employee.full_name), page, size)

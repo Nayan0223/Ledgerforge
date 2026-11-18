@@ -9,6 +9,7 @@ from app.database import get_db
 from app.models import PayrollRun
 from app.schemas import StatutoryEmployeeRow, StatutoryReportOut, StatutoryTotals
 from app.security import Principal, require_roles
+from app.pagination import page_values
 
 
 router = APIRouter(prefix="/statutory-reports", tags=["statutory reports"])
@@ -18,6 +19,8 @@ ZERO = Decimal("0.00")
 @router.get("", response_model=StatutoryReportOut)
 def monthly_statutory_report(
     period: str = Query(..., min_length=7, max_length=7, pattern=r"^\d{4}-(0[1-9]|1[0-2])$"),
+    page: int = Query(1, ge=1),
+    size: int = Query(50, ge=1, le=100),
     db: Session = Depends(get_db),
     _principal: Principal = Depends(require_roles("admin", "hr")),
 ):
@@ -55,10 +58,15 @@ def monthly_statutory_report(
             total_values[key] += value
         employee_rows.append(StatutoryEmployeeRow(employee_id=item.employee_id, **values))
 
+    paginated_employees = page_values(employee_rows, page, size)
     return StatutoryReportOut(
         period=period,
         run_id=run.run_id,
         run_status=run.status,
-        employees=employee_rows,
+        employees=paginated_employees["items"],
+        employees_total=paginated_employees["total"],
+        page=paginated_employees["page"],
+        size=paginated_employees["size"],
+        pages=paginated_employees["pages"],
         totals=StatutoryTotals(**total_values),
     )

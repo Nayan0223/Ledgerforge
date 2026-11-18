@@ -7,6 +7,8 @@ from sqlalchemy.orm import Session
 from app.database import get_db
 from app.models import TaxSlab
 from app.schemas import TaxSlabOut, TaxSlabRateUpdate
+from app.schemas import PageOut
+from app.pagination import page_values
 from app.security import Principal, require_roles
 from app.services.tax_rules import active_slabs, financial_year_for
 
@@ -14,15 +16,17 @@ from app.services.tax_rules import active_slabs, financial_year_for
 router = APIRouter(prefix="/tax-rules", tags=["tax configuration"])
 
 
-@router.get("/slabs", response_model=list[TaxSlabOut])
+@router.get("/slabs", response_model=PageOut[TaxSlabOut])
 def list_tax_slabs(
     as_of: date | None = Query(None),
     regime: str = Query("NEW", min_length=1, max_length=20),
     financial_year: str | None = Query(None, min_length=8, max_length=12),
+    page: int = Query(1, ge=1),
+    size: int = Query(50, ge=1, le=100),
     db: Session = Depends(get_db),
     _principal: Principal = Depends(require_roles("admin", "hr")),
 ):
-    return active_slabs(db, as_of or date.today(), regime, financial_year)
+    return page_values(active_slabs(db, as_of or date.today(), regime, financial_year), page, size)
 
 
 @router.patch("/slabs/{slab_id}", response_model=TaxSlabOut)

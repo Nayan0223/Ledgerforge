@@ -17,8 +17,12 @@ def test_departments_after_seed():
     seed()
     response = client.get("/api/v1/departments")
     assert response.status_code == 200
-    depts = response.json()
+    depts = response.json()["items"]
     assert len(depts) == 11
+    first_page = client.get("/api/v1/departments?page=1&size=4").json()
+    assert first_page["total"] == 11
+    assert first_page["pages"] == 3
+    assert len(first_page["items"]) == 4
     d01 = client.get("/api/v1/departments/D01")
     assert d01.status_code == 200
     assert d01.json()["department_id"] == "D01"

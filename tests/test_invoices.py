@@ -157,6 +157,6 @@ def test_receivables_list_shows_open_balances_by_client(ledger_files):
 
     response = client.get("/api/v1/receivables?as_of=2026-10-30")
     assert response.status_code == 200
-    by_client = {row["client_id"]: Decimal(row["balance_due"]) for row in response.json()}
+    by_client = {row["client_id"]: Decimal(row["balance_due"]) for row in response.json()["items"]}
     for client_id, balance in balances.items():
         assert by_client[client_id] == balance
