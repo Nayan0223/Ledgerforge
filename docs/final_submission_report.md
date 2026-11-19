@@ -1,7 +1,7 @@
 # LedgerForge — final submission report
 
 **Prepared:** 2026-11-19  
-**Release:** `v1.0.0` (source release; see tag after publication)  
+**Release:** `v1.0.0` (source release)  
 **Live demo:** [https://ledgerforge-api-5ww3.onrender.com/ui](https://ledgerforge-api-5ww3.onrender.com/ui)
 
 ## Audit results
@@ -54,7 +54,7 @@ repository. To run live ledger validation, use the deployed container's
 - Architecture: [`architecture.md`](architecture.md)
 - Deployment limitations and setup: [`day17_production_release.md`](day17_production_release.md)
 - Demo run-of-show: [`task20_demo_script.md`](task20_demo_script.md)
-- Final Challenge: documented on its own branch in [`task20_final_challenge.md`](task20_final_challenge.md) after that branch is published.
+- Final Challenge: payroll-by-department summary on branch `codex/task20-final-challenge`, commit `8daceb7`; documented in [`task20_final_challenge.md`](task20_final_challenge.md). The endpoint file compiled and `git diff --check` passed. Behavior tests were not run. This branch is separate from the `v1.0.0` release.
 
 The release tag identifies the source delivered for review. This report does
 not certify a live payroll audit or a recorded demo. Before presenting to
