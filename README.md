@@ -3,80 +3,111 @@ LedgerForge
 
 **LedgerForge** is a payroll, accounting, and employee data system for **Zenith Nova Technologies**. It uses Python 3.12, FastAPI, SQLAlchemy, Alembic, and Pydantic.
 
-Run This Project in 10 Steps
-----------------------------
+## Start here
 
-Set up the project from a fresh checkout:
-
-Step 1: Clone the repository
+LedgerForge is a FastAPI payroll, HR, and accounting demo. The quickest complete
+setup uses Docker Compose, which starts PostgreSQL, Redis, the seeded API, and
+the payroll worker. You need Git and Docker Desktop (or Docker Engine with the
+Compose plugin).
 
 ```bash
 git clone https://github.com/Nayan0223/Ledgerforge.git
-cd ledgerforge
-```
-
-Step 2: Create a Python virtual environment
-
-```bash
-python3 -m venv .venv
-```
-
-Step 3: Activate the environment. On Windows, run `.venv\Scripts\activate`.
-
-```bash
-source .venv/bin/activate
-```
-
-Step 4: Install the project dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
-Step 5: Create your local environment file
-
-```bash
+cd Ledgerforge
 cp .env.example .env
+docker compose up --build
 ```
 
-Step 6: Generate the company and Phase 2 sample data
+Wait for the API at <http://localhost:8000/health> to return `{"status":"ok","database":"ok"}`.
+Open interactive API docs at <http://localhost:8000/docs>. The API uses a local
+demo admin account (`admin@zenithnova.com` / `AdminPass123!`); never reuse these
+demo credentials outside your own machine. See [environment variables and
+security](docs/phase4_day16_release_candidate.md#container-and-secret-handling)
+before deploying. Stop the stack with `Ctrl+C`, then run `docker compose down`.
 
-```bash
-python -m scripts.generate_data
-python -m scripts.generate_time_tracking_sample
-```
+For local development without Docker, use Python 3.12+, install
+`requirements.txt`, configure a PostgreSQL database and Redis, run `alembic
+upgrade head`, then `python -m scripts.seed_demo` and
+`uvicorn app.main:app --reload`. The Compose path is recommended because it
+configures these dependencies for you.
 
-Step 7: Apply the database migrations
+## Ten copy-paste API examples
 
-```bash
-alembic upgrade head
-```
+Run these in Bash or zsh after starting Compose. The token is kept in your
+current shell only. All examples use the seeded local demo account.
 
-Step 8: Load the project data
+1. Log in and save a bearer token:
 
-```bash
-python -m scripts.load_all
-```
+   ```bash
+   TOKEN=$(curl -fsS http://localhost:8000/api/v1/auth/login -H 'Content-Type: application/json' -d '{"username":"admin@zenithnova.com","password":"AdminPass123!"}' | python -c 'import json,sys; print(json.load(sys.stdin)["access_token"])')
+   ```
 
-Step 9: Run the data integrity checks
+2. Check the authenticated API and database:
 
-```bash
-python verify_ledgerforge.py
-```
+   ```bash
+   curl -fsS http://localhost:8000/api/v1/health -H "Authorization: Bearer $TOKEN"
+   ```
 
-Step 10: Run the test suite
+3. List the first two departments:
 
-```bash
-pytest -v
-```
+   ```bash
+   curl -fsS 'http://localhost:8000/api/v1/departments?page=1&size=2' -H "Authorization: Bearer $TOKEN"
+   ```
 
-To run the API locally (routes use the `/api/v1` prefix):
-```bash
-uvicorn app.main:app --reload
-```
-Interactive API documentation is disabled in this release candidate. Use `POST /api/v1/auth/login` to authenticate before calling protected routes.
+4. Search employees by department:
 
-For the containerized seeded release candidate, follow the [Phase 4 Day 16 guide](docs/phase4_day16_release_candidate.md).
+   ```bash
+   curl -fsS 'http://localhost:8000/api/v1/employees?department_id=D01&is_active=true&page=1&size=5' -H "Authorization: Bearer $TOKEN"
+   ```
+
+5. Read the seeded employee profile for `EMP0001`:
+
+   ```bash
+   curl -fsS http://localhost:8000/api/v1/employees/EMP0001 -H "Authorization: Bearer $TOKEN"
+   ```
+
+6. Download an employee CSV for hires in 2026:
+
+   ```bash
+   curl -fsS 'http://localhost:8000/api/v1/exports/employees?start_date=2026-01-01&end_date=2026-09-30' -H "Authorization: Bearer $TOKEN" -o employees.csv
+   ```
+
+7. Download employees changed since September 1, 2026:
+
+   ```bash
+   curl -fsS 'http://localhost:8000/api/v1/exports/employees?since=2026-09-01' -H "Authorization: Bearer $TOKEN" -o employees-changed.csv
+   ```
+
+8. Download April 2025 payroll details as an Excel workbook:
+
+   ```bash
+   # Run once on a fresh demo database to create the sample payroll history.
+   docker compose exec api python -m scripts.process_payroll_history
+   curl -fsS 'http://localhost:8000/api/v1/exports/payroll?start_date=2025-04-01&end_date=2025-04-30&format=xlsx' -H "Authorization: Bearer $TOKEN" -o payroll-april-2025.xlsx
+   ```
+
+9. Download April 2025 posted journal lines as CSV:
+
+   ```bash
+   curl -fsS 'http://localhost:8000/api/v1/exports/ledger?start_date=2025-04-01&end_date=2025-04-30' -H "Authorization: Bearer $TOKEN" -o ledger-april-2025.csv
+   ```
+
+10. Read the April 2025 trial balance:
+
+    ```bash
+    curl -fsS 'http://localhost:8000/api/v1/financial-reports/trial-balance?start_date=2025-04-01&end_date=2025-04-30' -H "Authorization: Bearer $TOKEN"
+    ```
+
+Exports are restricted to admin and HR roles. CSV responses stream in batches;
+Excel files are written in low-memory mode. Date range bounds are inclusive.
+For incremental exports, employee changes use `updated_at`, payroll returns the
+whole run snapshot when a lifecycle timestamp changed, and ledger uses the
+immutable journal entry date. See the [architecture diagram](docs/architecture.md),
+[API docs](http://localhost:8000/docs), and [changelog](CHANGELOG.md).
+
+To remove the local demo database and ledger volumes, use
+`docker compose down --volumes`; that permanently erases the local demo data.
+The full project handover and release notes are below, with the original
+phase-by-phase design and validation details.
 
 ---
 
@@ -167,6 +198,27 @@ API Endpoints Reference
 - `GET /payslips/{employee_id}/{run_id}/pdf` — Downloads the same figures as a formatted PDF.
 
 Set `PAYROLL_DATA_DIR` in your local `.env` to the folder containing the payroll input CSV files. For local API practice, create a short-lived signed token with `python -m scripts.make_payslip_token EMP-0011`, then paste the printed token into Swagger's Authorize box. See [`docs/phase2_day8_payslips.md`](docs/phase2_day8_payslips.md) for the PDF sample, authorization details, and three-row comparison.
+
+**6a. CSV and Excel exports (admin and HR)**
+- `GET /exports/employees?start_date=2026-01-01&end_date=2026-09-30` — Employee rows filtered by inclusive hire-date range.
+- `GET /exports/payroll?start_date=2025-04-01&end_date=2025-04-30` — One row per employee in payroll runs whose period start is in the range.
+- `GET /exports/ledger?start_date=2025-04-01&end_date=2025-04-30` — One row per line in posted journal entries dated in the range.
+- Add `since=YYYY-MM-DD` to any export for an inclusive incremental export. Employee exports use `updated_at`; payroll exports include the full run snapshot when its `updated_at` is at or after the cutoff; posted ledger entries are immutable, so ledger exports use the journal entry date.
+- CSV is the default and streams rows in batches. Add `format=xlsx` for an Excel workbook. The `start_date` and `end_date` bounds are inclusive and may be used with `since`.
+
+Every JSON API operation has an example for its request, parameters, or response in `/docs`; export operations include concrete CSV response samples. The README's ten commands above demonstrate common calls; see [`docs/architecture.md`](docs/architecture.md) for the system diagram and [`CHANGELOG.md`](CHANGELOG.md) for release notes.
+
+To reconcile an exported payroll run against the official answer-key file, save
+both CSVs locally and run:
+
+```bash
+python scripts/compare_payroll_export.py payroll-april-2025.csv /path/to/official-payroll.csv --run-id PR-2025-04
+```
+
+The command compares run and employee IDs plus gross pay, deductions, and net
+pay using exact decimal arithmetic. It exits non-zero and prints a short sample
+of missing, extra, or mismatched rows when a difference exists. Record the
+result alongside the independent [README reviewer notes](docs/task19_friend_review.md).
 
 **7. Clients, Invoices & Payments**
 - `POST/GET /clients` — Create and list clients.

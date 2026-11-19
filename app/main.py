@@ -6,10 +6,11 @@ from fastapi.responses import RedirectResponse
 from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
-from .routers import auth, departments, employees, expenses, financial_reports, invoices, payroll_history, payroll_runs, payslips, salary, statutory_reports, tax_rules, time_tracking, ui
+from .routers import auth, departments, employees, expenses, exports, financial_reports, invoices, payroll_history, payroll_runs, payslips, salary, statutory_reports, tax_rules, time_tracking, ui
 from .database import get_db
 from .observability import get_request_logger
 from .security import require_authenticated, require_roles
+from .openapi_examples import add_operation_examples
 
 API_V1_PREFIX = "/api/v1"
 
@@ -83,7 +84,26 @@ app.include_router(statutory_reports.router, prefix=API_V1_PREFIX, dependencies=
 app.include_router(financial_reports.router, prefix=API_V1_PREFIX, dependencies=[Depends(require_roles("admin", "hr"))])
 
 app.include_router(payroll_history.router, prefix=API_V1_PREFIX, dependencies=[Depends(require_roles("admin", "hr"))])
+app.include_router(exports.router, prefix=API_V1_PREFIX, dependencies=[Depends(require_roles("admin", "hr"))])
 app.include_router(ui.router)
+
+
+def _openapi_with_examples():
+    if app.openapi_schema:
+        return app.openapi_schema
+    from fastapi.openapi.utils import get_openapi
+
+    schema = get_openapi(
+        title=app.title,
+        version=app.version,
+        description=app.description,
+        routes=app.routes,
+    )
+    app.openapi_schema = add_operation_examples(schema)
+    return app.openapi_schema
+
+
+app.openapi = _openapi_with_examples
 
 
 @app.get("/", include_in_schema=False)

@@ -527,6 +527,7 @@ class PayrollRun(Base):
         CheckConstraint("status IN ('DRAFT', 'PROCESSED', 'APPROVED', 'PAID', 'REVERSED')", name="ck_payroll_runs_status"),
         CheckConstraint("employees_paid >= 0", name="ck_payroll_runs_employee_count_nonnegative"),
         Index("ix_payroll_runs_status_period", "status", "period_end"),
+        Index("ix_payroll_runs_updated_at", "updated_at"),
     )
 
     run_id: Mapped[str] = mapped_column(String(30), primary_key=True)
@@ -549,6 +550,9 @@ class PayrollRun(Base):
     reversal_entry_id: Mapped[str | None] = mapped_column(String(36), nullable=True)
     payment_reversal_entry_id: Mapped[str | None] = mapped_column(String(36), nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime, server_default=func.now(), nullable=False)
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime, server_default=func.now(), onupdate=func.now(), nullable=False
+    )
     processed_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
     approved_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
     paid_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
