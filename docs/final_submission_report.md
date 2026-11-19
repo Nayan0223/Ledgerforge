@@ -50,6 +50,9 @@ repository. To run live ledger validation, use the deployed container's
 ## Release and handover
 
 - Release notes: [`../RELEASE_NOTES.md`](../RELEASE_NOTES.md)
+- Phase 4 PDF report: [`../output/pdf/Python_Nayan_Bharodiya_Phase4_Report.pdf`](../output/pdf/Python_Nayan_Bharodiya_Phase4_Report.pdf)
+- Consolidated project PDF: [`../output/pdf/Python_Nayan_Bharodiya_Consolidated_Report.pdf`](../output/pdf/Python_Nayan_Bharodiya_Consolidated_Report.pdf)
+- Submission checklist: [`final_submission_checklist.md`](final_submission_checklist.md)
 - API setup and examples: [`../README.md`](../README.md)
 - Architecture: [`architecture.md`](architecture.md)
 - Deployment limitations and setup: [`day17_production_release.md`](day17_production_release.md)
