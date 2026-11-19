@@ -1,8 +1,7 @@
 # Task 20 Final Challenge
 
-This file is completed on the independent `codex/task20-final-challenge`
-branch. The branch adds a read-only payroll summary grouped by department for a
-selected run.
+Completed on the independent `codex/task20-final-challenge` branch. The branch
+adds a read-only payroll summary grouped by department for a selected run.
 
 ## Decision
 
@@ -13,9 +12,19 @@ calculation, approval, or payment behavior.
 
 ## Implementation
 
-See the branch diff and commit history for the endpoint and report shape. The
-summary takes a payroll run ID and groups its persisted payroll rows by
-department. It is protected by the existing payroll-report access policy.
+The endpoint is `GET /api/v1/payroll-runs/{run_id}/department-summary`. It
+groups the persisted payroll rows by department and returns employee count,
+gross pay, deductions, and net pay, plus run-level totals. Amounts are returned
+as two-decimal strings to avoid float rounding. Missing runs return 404; legacy
+department IDs without a matching HR department remain visible as
+“Unknown department.” It uses the existing payroll-report access policy.
+
+Example request:
+
+```bash
+curl -H "Authorization: Bearer $TOKEN" \
+  "$BASE_URL/api/v1/payroll-runs/PR-2025-04/department-summary"
+```
 
 ## Limits
 

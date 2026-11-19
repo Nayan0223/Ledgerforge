@@ -1,7 +1,11 @@
-from fastapi import APIRouter, Depends, Query, status
+from decimal import Decimal
+
+from fastapi import APIRouter, Depends, HTTPException, Query, status
+from sqlalchemy import func
 from sqlalchemy.orm import Session
 
 from app.database import get_db
+from app.models import Department, PayrollRun, PayrollRunItem
 from app.schemas import (
     PayrollRunApprove,
     PayrollRunCreate,
@@ -29,6 +33,80 @@ def list_payroll_runs(page: int = Query(1, ge=1), size: int = Query(20, ge=1, le
 @router.get("/reconciliation")
 def payroll_check2(db: Session = Depends(get_db)):
     return payroll_service.check2_reconciliation(db)
+
+
+@router.get(
+    "/{run_id}/department-summary",
+    summary="Summarize payroll by department",
+    description="Returns employee count and gross, deduction, and net totals by department for one payroll run.",
+    responses={200: {"content": {"application/json": {"example": {
+        "run_id": "PR-2025-04",
+        "period_start": "2025-04-01",
+        "period_end": "2025-04-30",
+        "status": "PAID",
+        "departments": [{
+            "department_id": "D01",
+            "department_name": "Engineering",
+            "employee_count": 42,
+            "gross_pay": "1234567.89",
+            "total_deductions": "234567.89",
+            "net_pay": "1000000.00",
+        }],
+        "totals": {
+            "employee_count": 42,
+            "gross_pay": "1234567.89",
+            "total_deductions": "234567.89",
+            "net_pay": "1000000.00",
+        },
+    }}}}},
+)
+def payroll_department_summary(run_id: str, db: Session = Depends(get_db)):
+    run = db.get(PayrollRun, run_id)
+    if run is None:
+        raise HTTPException(status_code=404, detail="Payroll run not found")
+
+    grouped = db.query(
+        PayrollRunItem.department_id,
+        Department.department_name,
+        func.count(PayrollRunItem.payroll_item_id),
+        func.sum(PayrollRunItem.gross_pay),
+        func.sum(PayrollRunItem.total_deductions),
+        func.sum(PayrollRunItem.net_pay),
+    ).outerjoin(
+        Department, Department.department_id == PayrollRunItem.department_id
+    ).filter(
+        PayrollRunItem.run_id == run_id
+    ).group_by(
+        PayrollRunItem.department_id, Department.department_name
+    ).order_by(
+        PayrollRunItem.department_id
+    ).all()
+
+    departments = []
+    for department_id, department_name, count, gross, deductions, net in grouped:
+        departments.append({
+            "department_id": department_id,
+            "department_name": department_name or "Unknown department",
+            "employee_count": count,
+            "gross_pay": format(Decimal(gross or 0), ".2f"),
+            "total_deductions": format(Decimal(deductions or 0), ".2f"),
+            "net_pay": format(Decimal(net or 0), ".2f"),
+        })
+
+    totals = {
+        "employee_count": sum(row["employee_count"] for row in departments),
+        "gross_pay": format(sum((Decimal(row["gross_pay"]) for row in departments), Decimal("0")), ".2f"),
+        "total_deductions": format(sum((Decimal(row["total_deductions"]) for row in departments), Decimal("0")), ".2f"),
+        "net_pay": format(sum((Decimal(row["net_pay"]) for row in departments), Decimal("0")), ".2f"),
+    }
+    return {
+        "run_id": run.run_id,
+        "period_start": run.period_start,
+        "period_end": run.period_end,
+        "status": run.status,
+        "departments": departments,
+        "totals": totals,
+    }
 
 
 @router.get("/{run_id}", response_model=PayrollRunOut)
