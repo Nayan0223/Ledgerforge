@@ -2,7 +2,7 @@
 
 Notable changes to LedgerForge are recorded here. Dates use ISO 8601 format.
 
-## [Unreleased]
+## [1.0.0] - 2026-11-19
 
 ### Added
 - Employee, payroll detail, and posted ledger line exports in CSV and XLSX.
