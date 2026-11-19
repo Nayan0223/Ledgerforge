@@ -183,11 +183,12 @@ five-minute presentation and confirming its unlisted link in a private browser.
 
 ## Final Challenge
 
-On the independent codex/task20-final-challenge branch, I added a read-only
-payroll-by-department summary. I chose this because HR and finance reviewers
-need headcount and gross, deduction, and net totals by cost center. The change
-does not modify payroll calculations or posting behavior. The route compiled,
-but behavior tests have not yet been run. It is not part of v1.0.0.
+The task20-final-challenge branch contains a read-only payroll-by-department
+summary for HR and finance reviewers who need headcount, gross, deduction, and
+net totals by cost center. The change does not modify payroll calculations or
+posting behavior. The route compiled, but behavior tests and author review
+remain pending; verify and explain the change yourself before claiming the
+independent challenge complete. It is not part of v1.0.0.
 
 ## What I would improve next
 
@@ -201,5 +202,5 @@ README walkthrough, and test the Final Challenge endpoint before merging it.
 - Repository: https://github.com/Nayan0223/Ledgerforge
 - v1.0.0: https://github.com/Nayan0223/Ledgerforge/tree/v1.0.0
 - phase-4: https://github.com/Nayan0223/Ledgerforge/tree/phase-4
-- Final Challenge: https://github.com/Nayan0223/Ledgerforge/tree/codex/task20-final-challenge
+- Final Challenge: https://github.com/Nayan0223/Ledgerforge/tree/task20-final-challenge
 - Demo video: Not recorded yet; add the tested unlisted video link after recording.

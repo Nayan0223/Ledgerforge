@@ -59,10 +59,12 @@ repository.
 
 ## Final Challenge and career lesson
 
-The independent branch codex/task20-final-challenge adds a read-only payroll
-summary by department. I chose it because reviewers need headcount, gross pay,
-deductions, and net pay by cost center before opening individual payslips. It
-compiled, but behavior tests have not yet been run.
+Branch task20-final-challenge contains a read-only payroll summary by
+department. Its rationale is to let reviewers compare headcount, gross pay,
+deductions, and net pay by cost center before opening individual payslips.
+The code compiled, but behavior tests and author review remain pending. Do not
+claim the independent challenge complete until you can explain and verify the
+change yourself.
 
 I would separate the accounting ledger from ephemeral service storage earlier,
 because a restart or redeploy on a free demo host can remove posted ledger
@@ -74,5 +76,5 @@ history even while the main payroll database is healthy.
 - GitHub repository: https://github.com/Nayan0223/Ledgerforge
 - Phase tag: https://github.com/Nayan0223/Ledgerforge/tree/phase-4
 - Release tag: https://github.com/Nayan0223/Ledgerforge/tree/v1.0.0
-- Final Challenge branch: https://github.com/Nayan0223/Ledgerforge/tree/codex/task20-final-challenge
+- Final Challenge branch: https://github.com/Nayan0223/Ledgerforge/tree/task20-final-challenge
 - Demo video: Not recorded yet; add the tested unlisted video link after recording.

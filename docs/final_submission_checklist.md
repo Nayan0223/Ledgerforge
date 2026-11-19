@@ -30,7 +30,7 @@ needs to be collected; it must not be described as complete.
 ## GitHub
 
 - [x] v1.0.0 release tag pushed.
-- [x] Final Challenge branch pushed: codex/task20-final-challenge.
+- [x] Final Challenge branch pushed: task20-final-challenge.
 - [x] Push the phase-4 tag after committing these final report artifacts.
 - [ ] Confirm repository, tag, and branch links open while signed out.
 
